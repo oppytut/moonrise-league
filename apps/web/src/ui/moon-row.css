@@ -1,0 +1,29 @@
+.moon-row {
+  display: grid;
+  gap: 2px;
+  --moon-lit: var(--you);
+}
+
+.moon-row[data-side="opponent"] {
+  --moon-lit: var(--opponent);
+}
+
+.moon {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+}
+
+.moon[data-state="win"] {
+  fill: var(--moon-lit);
+}
+
+.moon[data-state="loss"] {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 2;
+}
+
+.moon[data-state="pending"] {
+  fill: var(--control);
+}

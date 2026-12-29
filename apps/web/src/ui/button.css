@@ -1,0 +1,73 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-width: var(--touch);
+  min-height: var(--touch);
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--control);
+  border-radius: var(--radius-m);
+  background: transparent;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  transition:
+    background-color var(--motion),
+    transform var(--motion);
+}
+
+.button[data-block] {
+  width: 100%;
+}
+
+.button[data-variant="primary"] {
+  border-color: var(--you);
+  background: var(--you);
+  color: var(--on-you);
+}
+
+.button[data-variant="quiet"] {
+  border-color: transparent;
+}
+
+.button[aria-pressed="true"] {
+  position: relative;
+  background: var(--raised);
+}
+
+/* The same moon dot that marks a selected tab. It takes no space, so toggling never shifts the layout. */
+.button[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  bottom: 4px;
+  left: calc(50% - 2.5px);
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--you);
+}
+
+.button[data-variant="primary"][aria-pressed="true"] {
+  background: var(--you);
+}
+
+.button[data-variant="primary"][aria-pressed="true"]::after {
+  background: var(--on-you);
+}
+
+.button:disabled {
+  border-color: var(--hairline);
+  background: var(--surface);
+  color: var(--muted);
+}
+
+@media (hover: hover) {
+  .button:not([data-variant="primary"]):hover:enabled {
+    background: var(--raised);
+  }
+}
+
+.button:active:enabled {
+  transform: scale(0.97);
+}

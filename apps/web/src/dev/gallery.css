@@ -1,0 +1,16 @@
+.gallery-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gallery-list a,
+.gallery-back {
+  display: flex;
+  align-items: center;
+  min-height: var(--touch);
+}
+
+.gallery-list li {
+  border-bottom: 1px solid var(--hairline);
+}

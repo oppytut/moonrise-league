@@ -1,0 +1,16 @@
+.form-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  font-size: var(--text-s);
+  line-height: 1;
+  color: var(--muted);
+}
+
+.form-arrow[data-direction="up"] {
+  color: var(--up);
+}
+
+.form-arrow[data-direction="down"] {
+  color: var(--down);
+}

@@ -1,0 +1,47 @@
+/* A screen that must not scroll the page gets data-fit; it still grows when text is enlarged. */
+.shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(min-content, 1fr) auto;
+  min-height: 100dvh;
+}
+
+.shell[data-fit] {
+  height: 100dvh;
+}
+
+.shell > main {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  max-width: 720px;
+  margin-inline: auto;
+}
+
+.shell > main:focus {
+  outline: none;
+}
+
+@media (min-width: 1024px) {
+  .shell > main {
+    max-width: 1280px;
+  }
+}
+
+.site-footer {
+  border-top: 1px solid var(--hairline);
+  padding: var(--space-1) var(--space-4) calc(var(--space-1) + env(safe-area-inset-bottom));
+  color: var(--muted);
+  font-size: var(--text-xs);
+  line-height: 1rem;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.screen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-6) var(--space-4);
+}

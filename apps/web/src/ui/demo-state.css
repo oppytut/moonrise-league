@@ -1,0 +1,32 @@
+.demo-state {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  padding-block: var(--space-3);
+  border-top: 1px solid var(--hairline);
+}
+
+.demo-state__name {
+  color: var(--muted);
+  font-size: var(--text-s);
+  font-weight: 700;
+  font-stretch: 100%;
+}
+
+.demo-state__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+
+.demo-state--focus :is(button:not(.pill, .player-row, .tab-bar__tab), .pill .pill-face) {
+  outline: 2px solid var(--you);
+  outline-offset: 2px;
+}
+
+.demo-state--focus :is(button.player-row, .tab-bar__tab[aria-selected="true"]) {
+  outline: 2px solid var(--you);
+  outline-offset: -2px;
+}
