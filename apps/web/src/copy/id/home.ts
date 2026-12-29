@@ -68,7 +68,10 @@ export const home = {
   },
   mismatch: {
     title: "Musim tersimpan tidak bisa dilanjutkan",
-    body: "Aturan atau data pemain sudah berubah sejak musim itu disimpan, jadi hasilnya tidak bisa dihitung ulang dengan sama. Riwayat musim yang sudah selesai tetap bisa dibaca. Mulai musim baru di bawah.",
+    body: "Aturan atau data pemain sudah berubah sejak musim itu disimpan, jadi hasilnya tidak bisa dihitung ulang dengan sama. Riwayat musim yang sudah selesai tetap bisa dibaca.",
+    next: "Mulai musim baru di bawah.",
+    nextWithTeam: "Mulai musim baru di bawah, atau mainkan lagi tim yang sama di Latihan.",
+    practice: "Pakai tim ini di Latihan",
   },
   start: "Mulai musim baru",
   name: {

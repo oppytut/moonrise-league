@@ -1,13 +1,13 @@
-import { ENGINE_VERSION, type Mode } from "@moonrise/engine"
+import type { Action, Mode } from "@moonrise/engine"
 import { useState } from "react"
 import { appStore } from "../app-store.ts"
 import { PRODUCT_NAME } from "../brand.ts"
 import { type CatalogState, retryCatalog, useCatalog } from "../catalog.ts"
 import { home } from "../copy/id/home.ts"
 import { navigate, type RoutePath } from "../router.tsx"
+import { useRun } from "../run.ts"
 import { SampleBadge } from "../sample-badge.tsx"
-import { newConfig } from "../store/config.ts"
-import { type HistoryEntry, type SavedRun, stagesPlayed } from "../store/records.ts"
+import type { HistoryEntry, SavedRun } from "../store/records.ts"
 import { useStore } from "../store/use-store.ts"
 import { Button } from "../ui/button.tsx"
 import { MoonRow } from "../ui/moon-row.tsx"
@@ -18,9 +18,6 @@ import "./home.css"
 const MODES: readonly Mode[] = ["normal", "hard", "practice"]
 const EMPTY_SEASON_MOONS = 16
 const DAY_MS = 24 * 60 * 60 * 1000
-
-const sameSeason = (run: SavedRun, entry: HistoryEntry): boolean =>
-  run.config.draftSeed === entry.config.draftSeed && run.config.seasonSeed === entry.config.seasonSeed
 
 const bestSeason = (entries: readonly HistoryEntry[]): HistoryEntry | undefined =>
   [...entries].sort(
@@ -33,7 +30,8 @@ const screenOf = (run: SavedRun): RoutePath => {
 }
 
 export default function Home() {
-  const { ready, run, history, notices } = useStore(appStore)
+  const { ready, notices } = useStore(appStore)
+  const { run, resume, history, practiceTeam, begin } = useRun()
   const catalog = useCatalog()
   const [typedName, setTypedName] = useState<string | null>(null)
   const [pending, setPending] = useState<Mode | null>(null)
@@ -41,24 +39,12 @@ export default function Home() {
   const savedName = run?.name ?? history[0]?.name ?? ""
   const name = typedName ?? (savedName === home.name.fallback ? "" : savedName)
   const canStart = ready && catalog.status === "ready"
-  const finished =
-    run !== null && run.watched >= stagesPlayed(run.actions) && history.some((entry) => sameSeason(run, entry))
-  const outdated =
-    run !== null &&
-    catalog.status === "ready" &&
-    (run.config.catalogVersion !== catalog.digest || run.config.engineVersion !== ENGINE_VERSION)
-  const resumable = run !== null && !finished && !outdated ? run : null
-  const best = bestSeason(history.filter((entry) => resumable === null || !sameSeason(resumable, entry)))
 
-  const start = (mode: Mode) => {
-    if (catalog.status !== "ready") return
-    appStore.begin(
-      { config: newConfig(mode, catalog.digest), actions: [], name: name.trim() || home.name.fallback },
-      catalog.catalog,
-    )
+  const start = (mode: Mode, actions: readonly Action[] = []) => {
+    begin(mode, actions, name.trim() || home.name.fallback)
     navigate(mode === "practice" ? "/latihan" : "/draft")
   }
-  const choose = (mode: Mode) => (run && !finished ? setPending(mode) : start(mode))
+  const choose = (mode: Mode) => (resume === "none" || resume === "over" ? start(mode) : setPending(mode))
 
   return (
     <div className="screen home">
@@ -72,14 +58,20 @@ export default function Home() {
           <SampleBadge />
         </div>
         <p className="home__tagline">{home.tagline}</p>
-        <BestSeason entry={best} />
+        <BestSeason entry={bestSeason(history)} />
       </header>
 
       <div className="home__play">
-        {resumable && <ResumeCard run={resumable} disabled={!canStart} />}
-        {run && outdated && !finished && (
-          <Notice tone="warning" title={home.mismatch.title}>
-            {home.mismatch.body}
+        {run && resume === "resumable" && <ResumeCard run={run} disabled={!canStart} />}
+        {resume === "blocked" && (
+          <Notice
+            tone="warning"
+            title={home.mismatch.title}
+            action={
+              practiceTeam && <Button onClick={() => start("practice", practiceTeam)}>{home.mismatch.practice}</Button>
+            }
+          >
+            {home.mismatch.body} {practiceTeam ? home.mismatch.nextWithTeam : home.mismatch.next}
           </Notice>
         )}
         {notices.map((code) => (

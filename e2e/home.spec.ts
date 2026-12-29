@@ -1,4 +1,7 @@
+import { readFileSync } from "node:fs"
+import type { Catalog, Mode } from "@moonrise/engine"
 import { expect, type Page, test } from "@playwright/test"
+import { type PlayedRun, randomRun } from "../packages/engine/test/random-run.ts"
 
 const RUN_KEY = "moonrise.v1.run"
 const HISTORY_KEY = "moonrise.v1.history"
@@ -54,6 +57,23 @@ async function seedRun(page: Page, change: (run: Saved) => Saved) {
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible()
   return seeded
 }
+
+const catalog: Catalog = JSON.parse(
+  readFileSync(new URL("../packages/data/catalogs/sample.json", import.meta.url), "utf8"),
+)
+const finished = (mode: Mode): PlayedRun => randomRun(mode, `home-${mode}`, catalog)
+const stages = ({ actions }: Pick<PlayedRun, "actions">) => actions.filter(({ t }) => t === "play").length
+
+/** Opens home on a device that holds a run made by the real engine, as it is after the tab was closed. */
+async function openWithRun(page: Page, { config, actions }: Pick<PlayedRun, "config" | "actions">, watched: number) {
+  await open(page)
+  await seed(page, RUN_KEY, { v: 1, savedAt: Date.now(), config, actions, name: "Tari", watched })
+  await page.reload()
+  await expect(mode(page, "Normal")).toBeEnabled()
+}
+
+const readHistory = (page: Page): Promise<{ config: { draftSeed: string } }[]> =>
+  page.evaluate((key) => JSON.parse(localStorage.getItem(key) ?? "[]"), HISTORY_KEY)
 
 const noSidewaysScroll = async (page: Page) =>
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
@@ -130,12 +150,79 @@ test("a save from another catalog version cannot be resumed and home still works
     "Musim tersimpan tidak bisa dilanjutkan",
   )
   await expect(resume(page)).toHaveCount(0)
+  await expect(page.getByRole("button", { name: "Pakai tim ini di Latihan" })).toHaveCount(0)
   await capture(page, "home-mismatch")
 
   await mode(page, "Normal").click()
   await page.getByRole("button", { name: "Hapus, mulai Normal" }).click()
   await expect(page).toHaveURL(/#\/draft$/)
   expect((await readRun(page))?.config.catalogVersion).not.toBe("00000000")
+})
+
+test("a complete team from another catalog version can go on in Practice", async ({ page }) => {
+  const { config, actions, state } = finished("normal")
+  await openWithRun(page, { config: { ...config, catalogVersion: "00000000" }, actions }, 3)
+  await expect(page.getByRole("alert")).toContainText("mainkan lagi tim yang sama di Latihan")
+  await expect(resume(page)).toHaveCount(0)
+  await noSidewaysScroll(page)
+  await capture(page, "home-mismatch-team")
+
+  await page.getByRole("button", { name: "Pakai tim ini di Latihan" }).click()
+
+  await expect(page).toHaveURL(/#\/latihan$/)
+  const run = await readRun(page)
+  expect(run).toMatchObject({ config: { mode: "practice", catalogVersion: config.catalogVersion }, name: "Tari" })
+  expect(run?.actions.filter(({ t }) => t !== "league")).toEqual([
+    ...Object.entries(state.slots).map(([slot, playerId]) => ({ t: "set", slot, playerId })),
+    { t: "setCoach", coachId: state.coachId },
+  ])
+  await open(page)
+  await expect(resume(page)).toBeEnabled()
+})
+
+test("a save with an impossible action is explained and does not crash home", async ({ page }) => {
+  const problems: string[] = []
+  page.on("pageerror", (error) => problems.push(error.message))
+  const { config, actions } = finished("normal")
+  await openWithRun(page, { config, actions: [...actions, { t: "play" }] }, 0)
+  await expect(page.getByRole("alert")).toContainText("Musim tersimpan tidak bisa dilanjutkan")
+  await expect(resume(page)).toHaveCount(0)
+  expect(problems).toEqual([])
+})
+
+test("a finished season stays hidden behind the resume card until its last stage was shown", async ({ page }) => {
+  const run = finished("normal")
+  const me = run.state.table.find(({ teamId }) => teamId === "me")
+  const best = page.getByRole("img", { name: new RegExp(`^Musim terbaik: ${me?.won} menang, ${me?.lost} kalah`) })
+
+  await openWithRun(page, run, stages(run) - 1)
+  await expect(resume(page)).toBeEnabled()
+  await expect.poll(() => readHistory(page)).toMatchObject([{ config: run.config, name: "Tari" }])
+  await expect(page.getByRole("img", { name: /^Musim terbaik: 0 menang, 0 kalah/ })).toBeVisible()
+  await expect(best).toHaveCount(0)
+
+  await openWithRun(page, run, stages(run))
+  await expect(resume(page)).toHaveCount(0)
+  await expect(best).toBeVisible()
+  await expect(page.getByRole("alert")).toHaveCount(0)
+  expect(await readHistory(page)).toHaveLength(1)
+  await capture(page, "home-over")
+
+  await mode(page, "Sulit").click()
+  await expect(page).toHaveURL(/#\/draft$/)
+  expect(await readRun(page)).toMatchObject({ config: { mode: "hard" }, name: "Tari" })
+})
+
+test("a finished Practice season is hidden once it was shown and never reaches the history", async ({ page }) => {
+  const run = finished("practice")
+  await openWithRun(page, run, stages(run) - 1)
+  await expect(resume(page)).toBeEnabled()
+
+  await openWithRun(page, run, stages(run))
+  await expect(resume(page)).toHaveCount(0)
+  await mode(page, "Latihan").click()
+  await expect(page).toHaveURL(/#\/latihan$/)
+  expect(await readHistory(page)).toEqual([])
 })
 
 test("a broken save is reported and can be dismissed", async ({ page }) => {
