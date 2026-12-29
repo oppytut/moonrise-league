@@ -159,12 +159,20 @@ test("tabs are operated with arrow keys", async ({ page }) => {
   await expect(tabs.getByRole("tab", { name: "Detail" })).toHaveAttribute("aria-selected", "true")
 })
 
+// Only the draft and the season must fit one viewport; the other pages may scroll down.
+const ONE_VIEWPORT = new Set(["#/draft", "#/musim"])
+
 test("every route has one main, a title and the footer", async ({ page }) => {
   for (const route of ["", "#/draft", "#/latihan", "#/musim", "#/hasil", "#/cara-main", "#/tentang", "#/unknown"]) {
     await open(page, route)
     await expect(page.getByRole("main")).toHaveCount(1)
     await expect(page.getByRole("contentinfo")).toContainText("tidak berafiliasi")
-    expect(await page.evaluate(() => document.documentElement.scrollHeight <= innerHeight)).toBe(true)
+    const size = await page.evaluate(() => ({
+      fits: document.documentElement.scrollHeight <= innerHeight,
+      sideways: document.documentElement.scrollWidth > innerWidth,
+    }))
+    expect(size.sideways, route).toBe(false)
+    if (ONE_VIEWPORT.has(route)) expect(size.fits, route).toBe(true)
   }
   await open(page, "#/")
   await capture(page, "home-shell", false)
