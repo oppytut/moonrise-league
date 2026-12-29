@@ -15,7 +15,7 @@ export function TeamStrip({ state, catalog, parts, ratingsVisible }: TeamStripPr
   const penaltyOf = (playerId: string): -1 | -10 | undefined => {
     const part = parts.find((entry) => entry.kind === "penalty" && entry.playerId === playerId)
     if (!part) return undefined
-    return part.value10 === -20 ? -1 : -10
+    return part.value10 === -20 ? -10 : -1
   }
   return (
     <section className="draft__strip" aria-label={draft.team}>
