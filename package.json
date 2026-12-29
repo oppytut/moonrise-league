@@ -1,0 +1,32 @@
+{
+  "name": "moonrise-league",
+  "private": true,
+  "type": "module",
+  "license": "AGPL-3.0-or-later",
+  "packageManager": "pnpm@11.3.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @moonrise/web dev",
+    "check": "biome check . && tsc -p packages/engine && tsc -p packages/engine/test && tsc -p packages/data && tsc -p apps/web && tsc -p e2e",
+    "test": "vitest run",
+    "e2e": "playwright test",
+    "build": "pnpm --filter @moonrise/web build",
+    "test:balance": "vitest run -c packages/engine/balance/vitest.config.ts"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "catalog:",
+    "@moonrise/engine": "workspace:*",
+    "@playwright/test": "catalog:",
+    "@types/node": "catalog:",
+    "fast-check": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vitest": "catalog:"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/oppytut/moonrise-league.git"
+  }
+}
