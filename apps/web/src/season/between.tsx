@@ -1,0 +1,245 @@
+import { findTeam, ME, type RunState } from "@moonrise/engine"
+import { Play } from "lucide-react"
+import { useId, useMemo, useState } from "react"
+import { ovrText } from "../broadcast/model.ts"
+import { Standings } from "../broadcast/table-panels.tsx"
+import { useMedia } from "../broadcast/use-media.ts"
+import { broadcastCopy } from "../copy/id/broadcast.ts"
+import { season as copy } from "../copy/id/season.ts"
+import { StoreNotices } from "../draft/store-notices.tsx"
+import { navigate } from "../router.tsx"
+import { ActionBar } from "../ui/action-bar.tsx"
+import { Button } from "../ui/button.tsx"
+import { MoonRow } from "../ui/moon-row.tsx"
+import { TabBar, type TabItem, tabIds } from "../ui/tab-bar.tsx"
+import { Bracket } from "./bracket-view.tsx"
+import { CheckpointSheet } from "./checkpoint.tsx"
+import { SeasonHeader } from "./header.tsx"
+import { Lineup } from "./lineup.tsx"
+import {
+  baseOvr10,
+  checkpointKey,
+  type Exit,
+  type NextStage,
+  nextStage,
+  outlook,
+  positionOf,
+  reserveForm,
+  type StageKind,
+  seasonStages,
+  stageKind,
+  swapOffers,
+} from "./model.ts"
+import { seasonNames } from "./names.ts"
+import { OvrSheet } from "./ovr-sheet.tsx"
+import type { SeasonViewProps } from "./season-flow.tsx"
+
+type Tab = "lineup" | "table" | "bracket"
+
+export function Between(props: SeasonViewProps) {
+  const { state, legal, run, catalog, dispatch, markWatched } = props
+  const stageId = state.stage ?? ""
+  const kind = stageKind(stageId)
+  const isWide = useMedia("(min-width: 1024px)")
+  const idBase = useId()
+  const [chosenTab, setTab] = useState<Tab | null>(null)
+  const [keptKey, setKeptKey] = useState<string | null>(null)
+  const [ovrOpen, setOvrOpen] = useState(false)
+
+  const view = useMemo(() => outlook(state, catalog), [state, catalog])
+  const next = useMemo(() => nextStage(state, catalog), [state, catalog])
+  const reserve = useMemo(() => reserveForm(state, catalog, legal.swaps), [state, catalog, legal])
+  const names = useMemo(() => seasonNames(catalog, state.coachId, run.name), [catalog, state.coachId, run.name])
+  const offers = swapOffers(state.slots, legal.swaps)
+  const key = checkpointKey(state)
+  const isOut = view.exit !== null
+  const position = positionOf(state.table, ME)
+  const ovr10 = next.ovr10 ?? baseOvr10(state, catalog)
+
+  const finish = () => {
+    let current = state
+    while (current.phase !== "done") current = dispatch({ t: "play" })
+    markWatched(seasonStages(state, catalog).length)
+    navigate("/hasil")
+  }
+
+  const tabs: readonly TabItem<Tab>[] = [
+    ...(kind === "week" ? [] : [{ id: "bracket", label: copy.tabs.bracket } as const]),
+    { id: "lineup", label: copy.tabs.lineup },
+    { id: "table", label: copy.tabs.table },
+  ]
+  const tab = chosenTab ?? (kind === "week" ? "lineup" : "bracket")
+
+  const lineup = (
+    <Lineup state={state} catalog={catalog} parts={next.parts} reserveForm={reserve}>
+      {offers.length > 0 && <Button onClick={() => setKeptKey(null)}>{copy.lineup.advice}</Button>}
+    </Lineup>
+  )
+  const table =
+    state.table.length === 0 ? (
+      <p className="musim-note musim-table">{copy.table.empty}</p>
+    ) : (
+      <section className="musim-table" aria-label={copy.table.title}>
+        <Standings table={{ before: state.table, after: state.table }} names={names} isStageShown />
+      </section>
+    )
+  const bracket = kind !== "week" && <Bracket kind={kind} state={state} next={next.series} catalog={catalog} />
+  const status = (
+    <section className="musim__status">
+      <div className="musim__moons">
+        <MoonRow total={view.moonTotal} results={view.moons} label={copy.moons} />
+      </div>
+      <dl className="musim-stats">
+        <div>
+          <dt>{copy.stats.position}</dt>
+          <dd>{position ? copy.stats.positionValue(position.rank, position.of) : copy.stats.none}</dd>
+        </div>
+        <div>
+          <dt>{copy.stats.record}</dt>
+          <dd>{position ? `${position.won}\u2013${position.lost}` : copy.stats.none}</dd>
+        </div>
+        <div>
+          <dt>{copy.stats.ovr}</dt>
+          <dd>
+            <button
+              type="button"
+              className="musim-stats__ovr"
+              aria-label={`${copy.stats.ovr} ${ovrText(ovr10)}. ${copy.stats.ovrHint}`}
+              disabled={next.parts.length === 0}
+              onClick={() => setOvrOpen(true)}
+            >
+              {ovrText(ovr10)}
+            </button>
+          </dd>
+        </div>
+      </dl>
+      {view.exit ? <OutCard exit={view.exit} /> : <NextCard next={next} state={state} catalog={catalog} />}
+    </section>
+  )
+
+  return (
+    <div className="musim" data-view="between" data-kind={kind} data-stage={stageId} data-out={isOut || undefined}>
+      <SeasonHeader title={broadcastCopy.stage(stageId)} state={state} catalog={catalog} />
+      <StoreNotices />
+      {isWide ? (
+        <div className="musim__body musim__body--wide">
+          <div className="musim__column">
+            {status}
+            {kind !== "week" && lineup}
+          </div>
+          {kind === "week" ? (
+            <>
+              <div className="musim__column">{lineup}</div>
+              <div className="musim__column">{table}</div>
+            </>
+          ) : (
+            <div className="musim__column musim__column--bracket">{bracket}</div>
+          )}
+        </div>
+      ) : (
+        <div className="musim__body">
+          {status}
+          <TabBar label={copy.tabs.label} idBase={idBase} tabs={tabs} active={tab} onSelect={setTab} />
+          {/* biome-ignore lint/a11y/noNoninteractiveTabindex: a scrolling tab panel must be reachable by keyboard */}
+          <div className="musim__panel" role="tabpanel" tabIndex={0} {...panelIds(idBase, tab)}>
+            {tab === "lineup" && lineup}
+            {tab === "table" && table}
+            {tab === "bracket" && bracket}
+          </div>
+        </div>
+      )}
+      <div className="musim__bar">
+        <ActionBar hint={copy.saved}>
+          {isOut ? (
+            <Button variant="primary" onClick={finish}>
+              {copy.out.action}
+            </Button>
+          ) : (
+            <Button variant="primary" onClick={() => dispatch({ t: "play" })}>
+              <Play aria-hidden size={18} />
+              {playLabel(kind, stageId, next)}
+            </Button>
+          )}
+        </ActionBar>
+      </div>
+      <CheckpointSheet
+        open={offers.length > 0 && keptKey !== key}
+        offers={offers}
+        state={state}
+        catalog={catalog}
+        parts={next.parts}
+        reserveForm={reserve}
+        onSwap={(role) => dispatch({ t: "swap", role })}
+        onKeep={() => setKeptKey(key)}
+      />
+      <OvrSheet
+        open={ovrOpen}
+        ovr10={ovr10}
+        parts={next.parts}
+        catalog={catalog}
+        state={state}
+        onClose={() => setOvrOpen(false)}
+      />
+    </div>
+  )
+}
+
+const panelIds = (idBase: string, tab: Tab) => ({
+  id: tabIds(idBase, tab).panel,
+  "aria-labelledby": tabIds(idBase, tab).tab,
+})
+
+function playLabel(kind: StageKind, stageId: string, next: NextStage): string {
+  if (next.matches.length === 0) return copy.play.watch
+  switch (kind) {
+    case "week":
+      return copy.play.week(stageId)
+    case "playoffs":
+      return copy.play.playoffs
+    case "event":
+      return copy.play.event
+  }
+}
+
+function NextCard({ next, state, catalog }: { next: NextStage; state: RunState; catalog: SeasonViewProps["catalog"] }) {
+  const season = catalog.seasons.find(({ id }) => id === state.seasonId)
+  return (
+    <section className="musim-next">
+      <h2>{copy.next.title}</h2>
+      {next.matches.length === 0 ? (
+        <p className="musim-note">{copy.next.none}</p>
+      ) : (
+        <ul>
+          {next.matches.map(({ seriesId, opponentId, opponentOvr10, bestOf }) => {
+            const team = findTeam(catalog, opponentId)
+            const position = positionOf(state.table, opponentId)
+            const details = [
+              copy.next.bestOf(bestOf),
+              copy.next.ovr(ovrText(opponentOvr10)),
+              season?.teamIds.includes(opponentId)
+                ? position && copy.next.rank(position.rank, position.won, position.lost)
+                : team.region,
+            ].filter(Boolean)
+            return (
+              <li key={seriesId}>
+                <span className="musim-next__shape" aria-hidden="true" />
+                <strong>{team.name}</strong>
+                <span>{details.join(" \u00b7 ")}</span>
+              </li>
+            )
+          })}
+        </ul>
+      )}
+    </section>
+  )
+}
+
+function OutCard({ exit }: { exit: Exit }) {
+  return (
+    <section className="musim-out">
+      <h2>{copy.out.title}</h2>
+      <p>{copy.out[exit.kind](exit.place)}</p>
+      <p className="musim-note">{copy.out.rest}</p>
+    </section>
+  )
+}
