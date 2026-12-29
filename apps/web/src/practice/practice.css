@@ -1,0 +1,484 @@
+.practice {
+  flex: 1;
+  gap: var(--space-4);
+  width: 100%;
+  max-width: 64rem;
+  margin-inline: auto;
+  padding: var(--space-2) var(--space-4) 0;
+}
+
+.practice__head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.practice__home {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: var(--space-1);
+  min-height: var(--touch);
+  border-radius: var(--radius-s);
+  color: var(--muted);
+  font-size: var(--text-s);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.practice__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.practice__head p,
+.practice__status,
+.practice__begin p {
+  color: var(--muted);
+  font-size: var(--text-s);
+}
+
+.practice__begin {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.practice__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+/* On one column the start bar must stick to the bottom of the whole page, not of a side box. */
+.practice__side {
+  display: contents;
+}
+
+.practice-team,
+.practice-league {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.practice__side > .action-bar {
+  margin: auto calc(-1 * var(--space-4)) 0;
+}
+
+.practice-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.practice-chips .stat-chip {
+  flex: 1 1 5rem;
+}
+
+.practice-parts {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.practice-parts li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-block: var(--space-1);
+  border-top: 1px solid var(--hairline);
+}
+
+.practice-slots {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.practice-slots li {
+  container-type: inline-size;
+}
+
+.practice-slot {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr) auto 1.25rem;
+  grid-template-areas: "role main stat action";
+  align-items: center;
+  column-gap: var(--space-2);
+  width: 100%;
+  min-height: 56px;
+  padding: var(--space-1) var(--space-2);
+  border: 1px dashed var(--control);
+  border-radius: var(--radius-m);
+  background: transparent;
+  line-height: 1.25;
+  text-align: start;
+  transition: background-color var(--motion);
+}
+
+.practice-slot[data-filled] {
+  border-style: solid;
+  background: var(--surface);
+}
+
+@media (hover: hover) {
+  .practice-slot:hover {
+    background: var(--raised);
+  }
+}
+
+.practice-slot:active {
+  background: var(--raised);
+}
+
+.practice-slot__role {
+  grid-area: role;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  color: var(--muted);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.practice-slot__main {
+  grid-area: main;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.practice-slot__name {
+  overflow-wrap: anywhere;
+  font-weight: 700;
+}
+
+.practice-slot:not([data-filled]) .practice-slot__name {
+  color: var(--muted);
+  font-weight: 450;
+}
+
+.practice-slot__meta {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-2);
+  color: var(--muted);
+  font-size: var(--text-s);
+}
+
+.practice-slot__penalty {
+  color: var(--down);
+  font-variant-numeric: tabular-nums;
+}
+
+.practice-slot__stat {
+  grid-area: stat;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.practice-slot__stat .rating {
+  font-size: var(--text-l);
+  line-height: 1.1;
+}
+
+.practice-slot__label {
+  color: var(--muted);
+  font-size: var(--text-s);
+}
+
+.practice-slot__action {
+  grid-area: action;
+  color: var(--muted);
+}
+
+/* rem in a container query follows the root size, so enlarged text moves the numbers under the name. */
+@container (max-width: 18rem) {
+  .practice-slot {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "role main action"
+      "role stat action";
+  }
+
+  .practice-slot__stat {
+    flex-flow: row wrap;
+    align-items: baseline;
+    justify-content: flex-start;
+    column-gap: var(--space-2);
+  }
+}
+
+.practice-league__seasons {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(8rem, 100%), 1fr));
+  column-gap: var(--space-2);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.practice-league__seasons legend {
+  padding: 0;
+  color: var(--muted);
+  font-size: var(--text-s);
+  font-weight: 700;
+}
+
+.practice-league__hint {
+  color: var(--muted);
+  font-size: var(--text-s);
+}
+
+.picker__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+  color: var(--muted);
+  font-size: var(--text-s);
+  font-weight: 700;
+}
+
+.picker__field select,
+.picker__input {
+  width: 100%;
+  min-height: var(--touch);
+  border: 1px solid var(--control);
+  border-radius: var(--radius-m);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--text-m);
+  font-weight: 450;
+}
+
+.picker__field select {
+  padding: 0 var(--space-2);
+}
+
+.picker__input {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding-inline: var(--space-3);
+}
+
+.picker__input:focus-within {
+  outline: 2px solid var(--you);
+  outline-offset: 2px;
+}
+
+.picker__input svg {
+  flex: none;
+  color: var(--muted);
+}
+
+.picker__input input {
+  flex: 1;
+  min-width: 0;
+  min-height: calc(var(--touch) - 2px);
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+}
+
+.picker__input input::placeholder {
+  color: var(--muted);
+}
+
+/* The sheet has no size option, so the picker asks for the full height from here. */
+.sheet:has(.picker) {
+  height: 100dvh;
+  max-height: 100dvh;
+  border: 0;
+  border-radius: 0;
+}
+
+@media (min-width: 1024px) {
+  .sheet:has(.picker) {
+    height: calc(100dvh - 2 * var(--space-6));
+    max-height: calc(100dvh - 2 * var(--space-6));
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-l);
+  }
+}
+
+.sheet:has(.picker) .sheet__body {
+  container-type: size;
+  padding: 0;
+  scroll-padding-top: 9rem;
+}
+
+.picker__filters {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--hairline);
+  background: var(--surface);
+}
+
+/* With large text or a short screen, filters that stay put would leave no room for the list. */
+@container (max-height: 28rem) {
+  .picker__filters {
+    position: static;
+  }
+}
+
+.picker__filters > * {
+  flex: 1 1 8rem;
+}
+
+.picker__filters > .picker__search {
+  flex-basis: 100%;
+}
+
+.picker__note,
+.picker__count {
+  max-width: none;
+  padding: var(--space-2) var(--space-4) 0;
+  color: var(--muted);
+  font-size: var(--text-s);
+}
+
+.picker__count {
+  padding-bottom: var(--space-1);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.picker__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.picker__list li {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 52px;
+}
+
+.picker__list .player-row {
+  padding-inline: var(--space-4);
+}
+
+/* A disabled row puts the reason and the team on separate lines. */
+.picker__list .player-row__meta {
+  white-space: pre-line;
+}
+
+.picker__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-4);
+}
+
+.coach-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: 48px;
+  padding: var(--space-2) var(--space-4);
+  border: 0;
+  border-bottom: 1px solid var(--hairline);
+  background: transparent;
+  line-height: 1.3;
+  text-align: start;
+}
+
+.coach-row:focus-visible {
+  outline-offset: -2px;
+}
+
+@media (hover: hover) {
+  .coach-row:hover {
+    background: var(--raised);
+  }
+}
+
+.coach-row:active,
+.coach-row[aria-pressed="true"] {
+  background: var(--raised);
+}
+
+.coach-row__main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.coach-row__name {
+  font-weight: 700;
+}
+
+.coach-row__team,
+.coach-row__skill {
+  color: var(--muted);
+  font-size: var(--text-s);
+}
+
+.coach-row__skill strong {
+  color: var(--text);
+}
+
+.coach-row__check {
+  display: flex;
+  flex: none;
+  width: 20px;
+  color: var(--you);
+}
+
+@media (min-width: 1024px) {
+  .practice__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 22rem);
+    align-content: start;
+    align-items: start;
+    gap: var(--space-8);
+  }
+
+  .practice__side {
+    position: sticky;
+    top: var(--space-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .practice__side > .action-bar {
+    position: static;
+    margin: 0;
+    padding: var(--space-4) 0;
+  }
+
+  .practice__side .action-bar__hint {
+    flex-basis: 100%;
+  }
+
+  .practice__side .action-bar__actions > * {
+    flex: 1 1 auto;
+  }
+}
