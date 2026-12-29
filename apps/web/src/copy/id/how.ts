@@ -1,3 +1,5 @@
+import { coachSkills } from "./coach.ts"
+
 export interface Table {
   readonly head: readonly [string, string]
   readonly rows: readonly (readonly [string, string])[]
@@ -15,7 +17,7 @@ const topics: readonly Topic[] = [
   {
     title: "Alur satu musim",
     text: [
-      "Ini game menyusun tim esports. Pertandingan antara dua tim disebut seri, dan satu seri berisi beberapa gim. Kamu tidak memainkan gimnya. Tugasmu menyusun tim: lima pemain inti, satu cadangan, dan satu pelatih.",
+      "Ini game menyusun tim esports. Pertandingan antara dua tim disebut seri, dan satu seri berisi beberapa game. Kamu tidak memainkan gimnya. Tugasmu menyusun tim: lima pemain inti, satu cadangan, dan satu pelatih.",
       "Lima pemain inti punya lima peran: EXP Lane, Jungler, Mid Lane, Gold Lane, dan Roamer. Setelah tim jadi, kamu ikut liga. Kalau lolos, lanjut ke playoff. Dua finalis playoff lalu tampil di Kejuaraan Purnama.",
     ],
   },
@@ -78,7 +80,7 @@ const topics: readonly Topic[] = [
   },
   {
     title: "Peluang menang",
-    text: ["Tim dengan OVR lebih tinggi lebih sering menang, tapi kejutan tetap bisa terjadi. Untuk tiap gim:"],
+    text: ["Tim dengan OVR lebih tinggi lebih sering menang, tapi kejutan tetap bisa terjadi. Untuk tiap game:"],
     table: {
       head: ["Selisih OVR", "Peluang tim yang unggul"],
       rows: [
@@ -90,7 +92,7 @@ const topics: readonly Topic[] = [
         ["10", "sekitar 84%"],
       ],
     },
-    after: ["Bo3 artinya siapa lebih dulu menang 2 gim. Di Bo5 perlu 3 kemenangan, di Bo7 perlu 4."],
+    after: ["Bo3 artinya siapa lebih dulu menang 2 game. Di Bo5 perlu 3 kemenangan, di Bo7 perlu 4."],
   },
   {
     title: "Form",
@@ -151,16 +153,7 @@ const topics: readonly Topic[] = [
     ],
     table: {
       head: ["Keahlian", "Efek"],
-      rows: [
-        ["Start Kencang", "+1,0 OVR di pekan 1\u20133"],
-        ["Penentu", "+2,0 OVR di gim terakhir yang mungkin dalam satu seri"],
-        ["Anti Unggulan", "+1,5 OVR kalau OVR lawan minimal 3,0 lebih tinggi sebelum bonus ini"],
-        ["Mode Playoff", "+1,0 OVR di playoff liga"],
-        ["Bangkit", "+1,5 OVR kalau seri timmu sebelumnya di musim ini kalah"],
-        ["Tangan Dingin", "Form negatif pemain inti dibagi dua, pecahan dibuang"],
-        ["Pencari Bakat", "Pemain inti berating 78 ke bawah mendapat +2 rating"],
-        ["Panggung Dunia", "+1,5 OVR di Kejuaraan Purnama"],
-      ],
+      rows: Object.values(coachSkills).map(({ name, effect }) => [name, effect]),
     },
   },
   {
@@ -172,9 +165,9 @@ const topics: readonly Topic[] = [
     ],
     points: [
       "jumlah seri menang",
-      "selisih gim menang dan kalah",
+      "selisih game menang dan kalah",
       "seri menang di antara tim yang masih sama",
-      "selisih gim di antara tim yang masih sama",
+      "selisih game di antara tim yang masih sama",
       "undian",
     ],
   },

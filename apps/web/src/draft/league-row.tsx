@@ -1,0 +1,84 @@
+import { type Catalog, drawnTeamId, findTeam, type SeasonEntry } from "@moonrise/engine"
+import { ArrowLeftRight } from "lucide-react"
+import { useState } from "react"
+import { draft } from "../copy/id/draft.ts"
+import { Button } from "../ui/button.tsx"
+import { Pill } from "../ui/pill.tsx"
+import { Sheet } from "../ui/sheet.tsx"
+import { seasonName } from "./team.ts"
+
+export interface LeagueRowProps {
+  readonly catalog: Catalog
+  readonly draftSeed: string
+  readonly seasonId: string
+  readonly teamId: string
+  readonly disabled: boolean
+  readonly onChange: (seasonId: string, teamId: string) => void
+}
+
+export function LeagueRow({ catalog, draftSeed, seasonId, teamId, disabled, onChange }: LeagueRowProps) {
+  const [open, setOpen] = useState(false)
+  const season = catalog.seasons.find(({ id }) => id === seasonId)
+  const team = findTeam(catalog, teamId)
+  // Picking the season that is already chosen must not throw away a team the player chose.
+  const chooseSeason = (next: SeasonEntry) => {
+    if (next.id !== seasonId) onChange(next.id, drawnTeamId(draftSeed, next))
+  }
+  const seasonPills = catalog.seasons.map((entry) => (
+    <Pill key={entry.id} selected={entry.id === seasonId} disabled={disabled} onSelect={() => chooseSeason(entry)}>
+      <span className="visually-hidden">{draft.league.label} </span>
+      {entry.number}
+    </Pill>
+  ))
+
+  return (
+    <div className="draft__league">
+      <span className="draft__league-label" aria-hidden="true">
+        {draft.league.label}
+      </span>
+      <div className="draft__seasons">{seasonPills}</div>
+      <button
+        type="button"
+        className="draft__replaced"
+        disabled={disabled}
+        aria-haspopup="dialog"
+        aria-label={draft.league.change(team.name)}
+        onClick={() => setOpen(true)}
+      >
+        <span>
+          <ArrowLeftRight aria-hidden size={16} />
+          {team.short}
+        </span>
+      </button>
+
+      <Sheet
+        open={open}
+        title={draft.league.sheetTitle}
+        onClose={() => setOpen(false)}
+        footer={
+          <Button variant="primary" onClick={() => setOpen(false)}>
+            {draft.league.done}
+          </Button>
+        }
+      >
+        <div className="league-sheet">
+          <p>{draft.league.note}</p>
+          <h3>{draft.league.seasons}</h3>
+          <div className="league-sheet__pills">{seasonPills}</div>
+          <h3>{draft.league.teams}</h3>
+          <p className="league-sheet__season">{seasonName(catalog, seasonId)}</p>
+          <div className="league-sheet__pills">
+            {season?.teamIds.map((id) => (
+              <Pill key={id} selected={id === teamId} disabled={disabled} onSelect={() => onChange(seasonId, id)}>
+                {findTeam(catalog, id).name}
+                {id === drawnTeamId(draftSeed, season) && (
+                  <span className="league-sheet__proposal">{draft.league.proposal}</span>
+                )}
+              </Pill>
+            ))}
+          </div>
+        </div>
+      </Sheet>
+    </div>
+  )
+}

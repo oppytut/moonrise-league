@@ -1,0 +1,138 @@
+.orbit {
+  flex: 0 1 auto;
+  width: min(13rem, 100%);
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 1;
+  overflow: visible;
+}
+
+.orbit__dot {
+  fill: var(--hairline);
+  transition:
+    fill var(--motion),
+    transform var(--motion);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.orbit__dot[data-lit="tail"] {
+  fill: var(--control);
+  transform: scale(1.25);
+}
+
+.orbit__dot[data-lit="head"] {
+  fill: var(--you);
+  transform: scale(1.9);
+}
+
+.orbit__moon {
+  fill: var(--surface);
+  stroke: var(--control);
+  stroke-width: 1.5;
+}
+
+.orbit__crescent {
+  fill: var(--you);
+}
+
+.orbit__sweep {
+  fill: var(--you);
+  animation-name: moon-sweep;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+}
+
+@keyframes moon-sweep {
+  from {
+    transform: translateX(128px);
+  }
+
+  to {
+    transform: translateX(-128px);
+  }
+}
+
+.orbit__full {
+  fill: var(--you);
+  transform-origin: 100px 100px;
+  animation: moon-land 250ms ease-out;
+}
+
+@keyframes moon-land {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+}
+
+.orbit__pulse {
+  fill: none;
+  stroke: var(--you);
+  stroke-width: 2;
+  opacity: 0;
+  transform-origin: 100px 100px;
+  animation: moon-pulse 500ms ease-out;
+}
+
+@keyframes moon-pulse {
+  from {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(1.3);
+  }
+}
+
+.orbit__code {
+  fill: var(--on-you);
+  font-size: 2.25rem;
+  font-weight: 800;
+  font-stretch: 125%;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.wheel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: var(--space-3) var(--space-4);
+  border: 0;
+  background: none;
+}
+
+.wheel__caption {
+  min-height: 2rem;
+  color: var(--muted);
+  font-size: var(--text-xl);
+  font-weight: 800;
+  font-stretch: 125%;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+}
+
+.wheel__caption[data-landed] {
+  color: var(--text);
+  font-size: var(--text-l);
+}
+
+.wheel__hint {
+  color: var(--muted);
+  font-size: var(--text-s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit__full,
+  .orbit__pulse {
+    animation: none;
+  }
+}
