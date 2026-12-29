@@ -30,8 +30,8 @@ test("digest rejects values outside canonical JSON with a TypeError", () => {
   expect(() => digest(sparse)).toThrow(TypeError)
 })
 
-test("digest ignores key order at every depth", () => {
-  fc.assert(
+test("digest ignores key order at every depth", async () => {
+  await fc.assert(
     fc.property(
       fc.uniqueArray(fc.tuple(fc.string({ maxLength: 8 }), fc.integer({ min: -1000, max: 1000 })), {
         minLength: 1,
@@ -48,8 +48,8 @@ test("digest ignores key order at every depth", () => {
   )
 })
 
-test("changing any one value changes the digest", () => {
-  fc.assert(
+test("changing any one value changes the digest", async () => {
+  await fc.assert(
     fc.property(
       fc.uniqueArray(fc.tuple(fc.string({ maxLength: 8 }), fc.integer({ min: -1000, max: 1000 })), {
         minLength: 1,

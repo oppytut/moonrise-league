@@ -66,8 +66,8 @@ test("int(1) is always 0 and int(4294967296) is accepted", () => {
   expect(stream("moonrise").int(4294967296)).toBeGreaterThanOrEqual(0)
 })
 
-test("next() yields unsigned 32-bit integers", () => {
-  fc.assert(
+test("next() yields unsigned 32-bit integers", async () => {
+  await fc.assert(
     fc.property(seedArb, pathArb, (seed, path) => {
       const rng = stream(seed, ...path)
       for (const value of take(rng, 16)) {
@@ -80,8 +80,8 @@ test("next() yields unsigned 32-bit integers", () => {
   )
 })
 
-test("int(n) stays in 0..n-1", () => {
-  fc.assert(
+test("int(n) stays in 0..n-1", async () => {
+  await fc.assert(
     fc.property(seedArb, fc.integer({ min: 1, max: 4294967296 }), (seed, n) => {
       const rng = stream(seed)
       for (let draw = 0; draw < 16; draw++) {
@@ -95,8 +95,8 @@ test("int(n) stays in 0..n-1", () => {
   )
 })
 
-test("shuffle keeps every element, returns a new array and leaves its input alone", () => {
-  fc.assert(
+test("shuffle keeps every element, returns a new array and leaves its input alone", async () => {
+  await fc.assert(
     fc.property(seedArb, fc.array(fc.integer({ min: -50, max: 50 }), { maxLength: 30 }), (seed, items) => {
       const before = [...items]
       const out = stream(seed).shuffle(items)
@@ -108,8 +108,8 @@ test("shuffle keeps every element, returns a new array and leaves its input alon
   )
 })
 
-test("the same seed and path always give the same values", () => {
-  fc.assert(
+test("the same seed and path always give the same values", async () => {
+  await fc.assert(
     fc.property(seedArb, pathArb, (seed, path) => {
       expect(take(stream(seed, ...path), 8)).toEqual(take(stream(seed, ...path), 8))
     }),
