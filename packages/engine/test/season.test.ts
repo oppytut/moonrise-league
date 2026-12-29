@@ -23,7 +23,7 @@ import {
   type Slot,
 } from "../src/types.ts"
 
-const catalog: Catalog = JSON.parse(readFileSync(new URL("../../data/catalogs/sample.json", import.meta.url), "utf8"))
+const catalog: Catalog = JSON.parse(readFileSync(new URL("./fixtures/catalog.json", import.meta.url), "utf8"))
 const SLOTS: readonly Slot[] = [...ROLES, "SUB"]
 
 interface Setup {

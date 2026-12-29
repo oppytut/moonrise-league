@@ -49,7 +49,7 @@ vi.setConfig({ testTimeout: 60_000 })
 const START = 1_800_000_000_000
 const MODES: readonly Mode[] = ["normal", "hard", "practice"]
 const catalog: Catalog = JSON.parse(
-  readFileSync(new URL("../../../packages/data/catalogs/sample.json", import.meta.url), "utf8"),
+  readFileSync(new URL("../../../packages/engine/test/fixtures/catalog.json", import.meta.url), "utf8"),
 )
 const loaded = (data: Catalog): ReadyCatalog => ({ status: "ready", catalog: data, digest: digest(data) })
 const sample = loaded(catalog)

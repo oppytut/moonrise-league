@@ -1,0 +1,39 @@
+{
+  "config": {
+    "mode": "practice",
+    "draftSeed": "golden-practice-8-1-draft",
+    "seasonSeed": "golden-practice-8-1-season",
+    "engineVersion": "1.0.0",
+    "catalogVersion": "2df88dac"
+  },
+  "actions": [
+    { "t": "league", "seasonId": "s2", "teamId": "s2-rimba-tujuh" },
+    { "t": "set", "slot": "EXP", "playerId": "s1-bsl-gluduk" },
+    { "t": "set", "slot": "JGL", "playerId": "s1-bsl-pancaroba" },
+    { "t": "set", "slot": "MID", "playerId": "s1-bsl-lembab" },
+    { "t": "set", "slot": "GOLD", "playerId": "s1-bsl-sliwer" },
+    { "t": "set", "slot": "ROAM", "playerId": "s1-bsl-mangsa" },
+    { "t": "set", "slot": "SUB", "playerId": "s1-bsl-deruu" },
+    { "t": "setCoach", "coachId": "s1-bsl-coach" },
+    { "t": "start" },
+    { "t": "play" },
+    { "t": "play" },
+    { "t": "play" },
+    { "t": "play" },
+    { "t": "play" },
+    { "t": "play" },
+    { "t": "play" },
+    { "t": "play" },
+    { "t": "play" },
+    { "t": "play" },
+    { "t": "play" },
+    { "t": "play" },
+    { "t": "play" },
+    { "t": "play" },
+    { "t": "play" },
+    { "t": "play" },
+    { "t": "play" },
+    { "t": "play" }
+  ],
+  "digest": "7cb6c643"
+}

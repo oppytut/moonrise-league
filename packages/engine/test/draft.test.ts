@@ -19,7 +19,7 @@ import {
 
 vi.setConfig({ testTimeout: 60_000 })
 
-const sample: Catalog = JSON.parse(readFileSync(new URL("../../data/catalogs/sample.json", import.meta.url), "utf8"))
+const sample: Catalog = JSON.parse(readFileSync(new URL("./fixtures/catalog.json", import.meta.url), "utf8"))
 const real: Catalog = { ...sample, kind: "real" }
 const teams = leagueTeams(sample)
 const guests = sample.seasons.flatMap((season) => season.event.inviteeIds.map((id) => findTeam(sample, id)))
@@ -394,8 +394,8 @@ describe("hidden ratings", () => {
 
   test("penalties are shown for every open slot", () => {
     const { options } = legalDraft(begin("practice"), sample)
-    const option = options.find(({ playerId }) => playerId === "s1-bsl-sliwer")
-    const expected = { EXP: 0, JGL: -10, MID: -1, GOLD: -10, ROAM: -10, SUB: 0 }
+    const option = options.find(({ playerId }) => playerId === "s1-bsl-lesus")
+    const expected = { EXP: -10, JGL: -10, MID: -1, GOLD: -10, ROAM: 0, SUB: 0 }
     expect(option?.slots).toEqual(SLOTS.map((slot) => ({ slot, penalty: expected[slot] })))
   })
 })

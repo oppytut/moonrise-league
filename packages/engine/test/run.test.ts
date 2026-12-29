@@ -29,7 +29,7 @@ import { describe, expect, expectTypeOf, test } from "vitest"
 import { randomRun } from "./random-run.ts"
 
 const { createRun, digest, legal, reduce, replay } = engine
-const catalog: Catalog = JSON.parse(readFileSync(new URL("../../data/catalogs/sample.json", import.meta.url), "utf8"))
+const catalog: Catalog = JSON.parse(readFileSync(new URL("./fixtures/catalog.json", import.meta.url), "utf8"))
 const MODES: readonly Mode[] = ["normal", "hard", "practice"]
 const config: RunConfig = {
   mode: "normal",

@@ -5,7 +5,7 @@ import { buildSquads, type Member } from "./squads.ts"
 
 type TeamFile = CatalogFile["teams"][number]
 
-const SAMPLE_SEED = "moonrise-sample-1"
+const SAMPLE_SEED = "moonrise-sample-3"
 const LEAGUE = { id: "liga-notmoon", name: "Liga Notmoon" }
 const STRENGTH = [88, 86.5, 85.5, 84, 83, 82, 80.5, 79, 77.5]
 const INVITED_STRENGTH = [88, 87, 86, 85, 84, 83]
