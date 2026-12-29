@@ -1,0 +1,1512 @@
+{
+  "seed": "demo-season-0",
+  "stageId": "w6",
+  "series": {
+    "id": "w6-6",
+    "stageId": "w6",
+    "teamIds": ["s4-badai-selatan", "me"],
+    "ovr10": [846, 852],
+    "lineups": [
+      {
+        "EXP": "s4-bsl-lampionz",
+        "JGL": "s4-bsl-lembab",
+        "MID": "s4-bsl-lesus",
+        "GOLD": "s4-bsl-balonku",
+        "ROAM": "s4-bsl-udan"
+      },
+      {
+        "EXP": "s4-rtj-meranti",
+        "JGL": "s4-rsb-bantalan",
+        "MID": "s4-lys-kelasi",
+        "GOLD": "s4-aks-jukung",
+        "ROAM": "s4-rsb-ronda"
+      }
+    ],
+    "bestOf": 3,
+    "games": [
+      {
+        "no": 1,
+        "winner": 0,
+        "tone": "normal",
+        "seconds": 920,
+        "events": [
+          { "k": "kill", "at": 80, "fight": 0, "side": 1, "killer": "GOLD", "victim": "EXP", "assists": ["ROAM"] },
+          { "k": "turtle", "at": 142, "side": 1 },
+          {
+            "k": "kill",
+            "at": 190,
+            "fight": 1,
+            "side": 1,
+            "killer": "GOLD",
+            "victim": "GOLD",
+            "assists": ["JGL", "MID", "ROAM"]
+          },
+          {
+            "k": "kill",
+            "at": 192,
+            "fight": 1,
+            "side": 0,
+            "killer": "ROAM",
+            "victim": "GOLD",
+            "assists": ["EXP", "JGL"]
+          },
+          {
+            "k": "kill",
+            "at": 195,
+            "fight": 1,
+            "side": 1,
+            "killer": "MID",
+            "victim": "EXP",
+            "assists": ["JGL", "GOLD"]
+          },
+          {
+            "k": "kill",
+            "at": 197,
+            "fight": 1,
+            "side": 0,
+            "killer": "MID",
+            "victim": "MID",
+            "assists": ["EXP", "JGL", "ROAM"]
+          },
+          {
+            "k": "kill",
+            "at": 201,
+            "fight": 1,
+            "side": 0,
+            "killer": "ROAM",
+            "victim": "JGL",
+            "assists": ["EXP", "GOLD"]
+          },
+          { "k": "turtle", "at": 294, "side": 0 },
+          {
+            "k": "kill",
+            "at": 300,
+            "fight": 2,
+            "side": 0,
+            "killer": "JGL",
+            "victim": "ROAM",
+            "assists": ["EXP", "MID", "ROAM"]
+          },
+          { "k": "kill", "at": 305, "fight": 2, "side": 1, "killer": "GOLD", "victim": "ROAM", "assists": ["ROAM"] },
+          {
+            "k": "kill",
+            "at": 309,
+            "fight": 2,
+            "side": 1,
+            "killer": "GOLD",
+            "victim": "JGL",
+            "assists": ["JGL", "ROAM"]
+          },
+          {
+            "k": "kill",
+            "at": 311,
+            "fight": 2,
+            "side": 1,
+            "killer": "GOLD",
+            "victim": "GOLD",
+            "assists": ["JGL", "MID", "ROAM"]
+          },
+          {
+            "k": "kill",
+            "at": 410,
+            "fight": 3,
+            "side": 1,
+            "killer": "GOLD",
+            "victim": "ROAM",
+            "assists": ["EXP", "JGL", "MID"]
+          },
+          { "k": "turtle", "at": 464, "side": 1 },
+          { "k": "lord", "at": 499, "side": 1 },
+          {
+            "k": "kill",
+            "at": 520,
+            "fight": 4,
+            "side": 0,
+            "killer": "EXP",
+            "victim": "EXP",
+            "assists": ["MID", "GOLD", "ROAM"]
+          },
+          {
+            "k": "kill",
+            "at": 522,
+            "fight": 4,
+            "side": 0,
+            "killer": "ROAM",
+            "victim": "GOLD",
+            "assists": ["JGL", "MID", "GOLD"]
+          },
+          {
+            "k": "kill",
+            "at": 630,
+            "fight": 5,
+            "side": 1,
+            "killer": "MID",
+            "victim": "JGL",
+            "assists": ["GOLD", "ROAM"]
+          },
+          { "k": "lord", "at": 696, "side": 1 },
+          { "k": "tower", "at": 697, "side": 0 },
+          { "k": "kill", "at": 740, "fight": 6, "side": 0, "killer": "MID", "victim": "ROAM", "assists": ["JGL"] },
+          { "k": "tower", "at": 758, "side": 0 },
+          { "k": "tower", "at": 848, "side": 0 },
+          {
+            "k": "kill",
+            "at": 850,
+            "fight": 7,
+            "side": 0,
+            "killer": "MID",
+            "victim": "JGL",
+            "assists": ["EXP", "GOLD", "ROAM"]
+          },
+          { "k": "lord", "at": 871, "side": 0 },
+          { "k": "tower", "at": 916, "side": 0 },
+          { "k": "base", "at": 920, "side": 0 }
+        ],
+        "mvp": "MID"
+      },
+      {
+        "no": 2,
+        "winner": 1,
+        "tone": "normal",
+        "seconds": 1060,
+        "events": [
+          {
+            "k": "kill",
+            "at": 50,
+            "fight": 0,
+            "side": 1,
+            "killer": "GOLD",
+            "victim": "ROAM",
+            "assists": ["EXP", "JGL", "MID", "ROAM"]
+          },
+          { "k": "turtle", "at": 146, "side": 1 },
+          {
+            "k": "kill",
+            "at": 167,
+            "fight": 1,
+            "side": 1,
+            "killer": "MID",
+            "victim": "MID",
+            "assists": ["EXP", "JGL", "ROAM"]
+          },
+          {
+            "k": "kill",
+            "at": 169,
+            "fight": 1,
+            "side": 0,
+            "killer": "EXP",
+            "victim": "GOLD",
+            "assists": ["JGL", "GOLD"]
+          },
+          {
+            "k": "kill",
+            "at": 174,
+            "fight": 1,
+            "side": 0,
+            "killer": "ROAM",
+            "victim": "ROAM",
+            "assists": ["EXP", "JGL"]
+          },
+          {
+            "k": "kill",
+            "at": 285,
+            "fight": 2,
+            "side": 1,
+            "killer": "GOLD",
+            "victim": "EXP",
+            "assists": ["JGL", "MID", "ROAM"]
+          },
+          {
+            "k": "kill",
+            "at": 289,
+            "fight": 2,
+            "side": 1,
+            "killer": "ROAM",
+            "victim": "JGL",
+            "assists": ["JGL", "MID", "GOLD"]
+          },
+          { "k": "turtle", "at": 305, "side": 0 },
+          { "k": "kill", "at": 402, "fight": 3, "side": 1, "killer": "JGL", "victim": "JGL", "assists": ["ROAM"] },
+          {
+            "k": "kill",
+            "at": 406,
+            "fight": 3,
+            "side": 0,
+            "killer": "MID",
+            "victim": "GOLD",
+            "assists": ["JGL", "ROAM"]
+          },
+          {
+            "k": "kill",
+            "at": 411,
+            "fight": 3,
+            "side": 1,
+            "killer": "JGL",
+            "victim": "GOLD",
+            "assists": ["EXP", "MID", "ROAM"]
+          },
+          { "k": "kill", "at": 415, "fight": 3, "side": 0, "killer": "MID", "victim": "MID", "assists": ["JGL"] },
+          {
+            "k": "kill",
+            "at": 417,
+            "fight": 3,
+            "side": 0,
+            "killer": "ROAM",
+            "victim": "JGL",
+            "assists": ["JGL", "MID", "GOLD"]
+          },
+          { "k": "kill", "at": 419, "fight": 3, "side": 0, "killer": "MID", "victim": "ROAM", "assists": ["ROAM"] },
+          { "k": "turtle", "at": 455, "side": 0 },
+          { "k": "lord", "at": 515, "side": 0 },
+          {
+            "k": "kill",
+            "at": 520,
+            "fight": 4,
+            "side": 0,
+            "killer": "MID",
+            "victim": "JGL",
+            "assists": ["JGL", "ROAM"]
+          },
+          {
+            "k": "kill",
+            "at": 523,
+            "fight": 4,
+            "side": 1,
+            "killer": "MID",
+            "victim": "ROAM",
+            "assists": ["GOLD", "ROAM"]
+          },
+          { "k": "kill", "at": 525, "fight": 4, "side": 1, "killer": "GOLD", "victim": "MID", "assists": ["ROAM"] },
+          {
+            "k": "kill",
+            "at": 637,
+            "fight": 5,
+            "side": 1,
+            "killer": "MID",
+            "victim": "JGL",
+            "assists": ["EXP", "ROAM"]
+          },
+          {
+            "k": "kill",
+            "at": 639,
+            "fight": 5,
+            "side": 1,
+            "killer": "JGL",
+            "victim": "GOLD",
+            "assists": ["EXP", "MID", "ROAM"]
+          },
+          {
+            "k": "kill",
+            "at": 643,
+            "fight": 5,
+            "side": 1,
+            "killer": "EXP",
+            "victim": "EXP",
+            "assists": ["JGL", "MID", "GOLD", "ROAM"]
+          },
+          { "k": "lord", "at": 694, "side": 1 },
+          {
+            "k": "kill",
+            "at": 755,
+            "fight": 6,
+            "side": 1,
+            "killer": "GOLD",
+            "victim": "JGL",
+            "assists": ["JGL", "MID"]
+          },
+          {
+            "k": "kill",
+            "at": 758,
+            "fight": 6,
+            "side": 0,
+            "killer": "EXP",
+            "victim": "ROAM",
+            "assists": ["JGL", "MID", "GOLD", "ROAM"]
+          },
+          { "k": "kill", "at": 761, "fight": 6, "side": 1, "killer": "MID", "victim": "ROAM", "assists": [] },
+          {
+            "k": "kill",
+            "at": 764,
+            "fight": 6,
+            "side": 0,
+            "killer": "MID",
+            "victim": "MID",
+            "assists": ["JGL", "ROAM"]
+          },
+          {
+            "k": "kill",
+            "at": 766,
+            "fight": 6,
+            "side": 0,
+            "killer": "GOLD",
+            "victim": "JGL",
+            "assists": ["MID", "ROAM"]
+          },
+          {
+            "k": "kill",
+            "at": 769,
+            "fight": 6,
+            "side": 0,
+            "killer": "MID",
+            "victim": "GOLD",
+            "assists": ["EXP", "ROAM"]
+          },
+          { "k": "tower", "at": 858, "side": 1 },
+          {
+            "k": "kill",
+            "at": 872,
+            "fight": 7,
+            "side": 1,
+            "killer": "GOLD",
+            "victim": "ROAM",
+            "assists": ["EXP", "ROAM"]
+          },
+          {
+            "k": "kill",
+            "at": 878,
+            "fight": 7,
+            "side": 1,
+            "killer": "GOLD",
+            "victim": "GOLD",
+            "assists": ["JGL", "MID"]
+          },
+          { "k": "lord", "at": 890, "side": 0 },
+          { "k": "tower", "at": 918, "side": 1 },
+          {
+            "k": "kill",
+            "at": 990,
+            "fight": 8,
+            "side": 1,
+            "killer": "JGL",
+            "victim": "ROAM",
+            "assists": ["MID", "ROAM"]
+          },
+          {
+            "k": "kill",
+            "at": 993,
+            "fight": 8,
+            "side": 1,
+            "killer": "MID",
+            "victim": "GOLD",
+            "assists": ["JGL", "GOLD", "ROAM"]
+          },
+          { "k": "tower", "at": 1049, "side": 1 },
+          { "k": "base", "at": 1060, "side": 1 }
+        ],
+        "mvp": "MID"
+      },
+      {
+        "no": 3,
+        "winner": 0,
+        "tone": "close",
+        "seconds": 1057,
+        "events": [
+          {
+            "k": "kill",
+            "at": 78,
+            "fight": 0,
+            "side": 1,
+            "killer": "EXP",
+            "victim": "ROAM",
+            "assists": ["MID", "ROAM"]
+          },
+          { "k": "turtle", "at": 144, "side": 1 },
+          {
+            "k": "kill",
+            "at": 160,
+            "fight": 1,
+            "side": 0,
+            "killer": "ROAM",
+            "victim": "JGL",
+            "assists": ["EXP", "JGL", "GOLD"]
+          },
+          {
+            "k": "kill",
+            "at": 162,
+            "fight": 1,
+            "side": 1,
+            "killer": "GOLD",
+            "victim": "MID",
+            "assists": ["EXP", "JGL", "ROAM"]
+          },
+          { "k": "kill", "at": 168, "fight": 1, "side": 1, "killer": "EXP", "victim": "GOLD", "assists": ["ROAM"] },
+          {
+            "k": "kill",
+            "at": 243,
+            "fight": 2,
+            "side": 1,
+            "killer": "JGL",
+            "victim": "ROAM",
+            "assists": ["MID", "ROAM"]
+          },
+          {
+            "k": "kill",
+            "at": 246,
+            "fight": 2,
+            "side": 1,
+            "killer": "JGL",
+            "victim": "MID",
+            "assists": ["EXP", "MID", "GOLD", "ROAM"]
+          },
+          { "k": "turtle", "at": 305, "side": 1 },
+          {
+            "k": "kill",
+            "at": 325,
+            "fight": 3,
+            "side": 0,
+            "killer": "GOLD",
+            "victim": "ROAM",
+            "assists": ["EXP", "JGL", "ROAM"]
+          },
+          {
+            "k": "kill",
+            "at": 327,
+            "fight": 3,
+            "side": 1,
+            "killer": "EXP",
+            "victim": "JGL",
+            "assists": ["JGL", "MID", "ROAM"]
+          },
+          {
+            "k": "kill",
+            "at": 330,
+            "fight": 3,
+            "side": 1,
+            "killer": "GOLD",
+            "victim": "MID",
+            "assists": ["EXP", "MID", "ROAM"]
+          },
+          {
+            "k": "kill",
+            "at": 408,
+            "fight": 4,
+            "side": 0,
+            "killer": "MID",
+            "victim": "MID",
+            "assists": ["EXP", "JGL", "ROAM"]
+          },
+          { "k": "turtle", "at": 473, "side": 0 },
+          {
+            "k": "kill",
+            "at": 491,
+            "fight": 5,
+            "side": 0,
+            "killer": "EXP",
+            "victim": "EXP",
+            "assists": ["MID", "ROAM"]
+          },
+          {
+            "k": "kill",
+            "at": 494,
+            "fight": 5,
+            "side": 0,
+            "killer": "EXP",
+            "victim": "MID",
+            "assists": ["JGL", "GOLD", "ROAM"]
+          },
+          {
+            "k": "kill",
+            "at": 496,
+            "fight": 5,
+            "side": 0,
+            "killer": "EXP",
+            "victim": "JGL",
+            "assists": ["JGL", "ROAM"]
+          },
+          {
+            "k": "kill",
+            "at": 499,
+            "fight": 5,
+            "side": 0,
+            "killer": "EXP",
+            "victim": "ROAM",
+            "assists": ["MID", "GOLD"]
+          },
+          { "k": "lord", "at": 504, "side": 0 },
+          {
+            "k": "kill",
+            "at": 573,
+            "fight": 6,
+            "side": 0,
+            "killer": "GOLD",
+            "victim": "ROAM",
+            "assists": ["MID", "ROAM"]
+          },
+          {
+            "k": "kill",
+            "at": 656,
+            "fight": 7,
+            "side": 1,
+            "killer": "MID",
+            "victim": "JGL",
+            "assists": ["EXP", "JGL", "ROAM"]
+          },
+          {
+            "k": "kill",
+            "at": 659,
+            "fight": 7,
+            "side": 1,
+            "killer": "MID",
+            "victim": "ROAM",
+            "assists": ["JGL", "GOLD", "ROAM"]
+          },
+          {
+            "k": "kill",
+            "at": 661,
+            "fight": 7,
+            "side": 1,
+            "killer": "MID",
+            "victim": "MID",
+            "assists": ["EXP", "JGL", "GOLD", "ROAM"]
+          },
+          {
+            "k": "kill",
+            "at": 664,
+            "fight": 7,
+            "side": 1,
+            "killer": "MID",
+            "victim": "GOLD",
+            "assists": ["JGL", "ROAM"]
+          },
+          {
+            "k": "kill",
+            "at": 667,
+            "fight": 7,
+            "side": 1,
+            "killer": "MID",
+            "victim": "EXP",
+            "assists": ["EXP", "JGL", "ROAM"]
+          },
+          { "k": "lord", "at": 685, "side": 0 },
+          {
+            "k": "kill",
+            "at": 739,
+            "fight": 8,
+            "side": 0,
+            "killer": "JGL",
+            "victim": "JGL",
+            "assists": ["EXP", "GOLD", "ROAM"]
+          },
+          {
+            "k": "kill",
+            "at": 741,
+            "fight": 8,
+            "side": 0,
+            "killer": "JGL",
+            "victim": "EXP",
+            "assists": ["GOLD", "ROAM"]
+          },
+          {
+            "k": "kill",
+            "at": 745,
+            "fight": 8,
+            "side": 0,
+            "killer": "GOLD",
+            "victim": "GOLD",
+            "assists": ["EXP", "JGL"]
+          },
+          {
+            "k": "kill",
+            "at": 748,
+            "fight": 8,
+            "side": 0,
+            "killer": "MID",
+            "victim": "MID",
+            "assists": ["EXP", "ROAM"]
+          },
+          {
+            "k": "kill",
+            "at": 821,
+            "fight": 9,
+            "side": 0,
+            "killer": "JGL",
+            "victim": "MID",
+            "assists": ["EXP", "GOLD", "ROAM"]
+          },
+          { "k": "lord", "at": 880, "side": 0 },
+          {
+            "k": "kill",
+            "at": 904,
+            "fight": 10,
+            "side": 0,
+            "killer": "MID",
+            "victim": "ROAM",
+            "assists": ["EXP", "JGL", "ROAM"]
+          },
+          {
+            "k": "kill",
+            "at": 908,
+            "fight": 10,
+            "side": 0,
+            "killer": "MID",
+            "victim": "EXP",
+            "assists": ["EXP", "JGL", "GOLD", "ROAM"]
+          },
+          { "k": "tower", "at": 911, "side": 0 },
+          {
+            "k": "kill",
+            "at": 912,
+            "fight": 10,
+            "side": 0,
+            "killer": "MID",
+            "victim": "MID",
+            "assists": ["EXP", "GOLD", "ROAM"]
+          },
+          { "k": "tower", "at": 964, "side": 0 },
+          { "k": "kill", "at": 987, "fight": 11, "side": 1, "killer": "MID", "victim": "ROAM", "assists": ["JGL"] },
+          {
+            "k": "kill",
+            "at": 991,
+            "fight": 11,
+            "side": 0,
+            "killer": "EXP",
+            "victim": "JGL",
+            "assists": ["MID", "GOLD", "ROAM"]
+          },
+          {
+            "k": "kill",
+            "at": 994,
+            "fight": 11,
+            "side": 0,
+            "killer": "JGL",
+            "victim": "ROAM",
+            "assists": ["GOLD", "ROAM"]
+          },
+          { "k": "base", "at": 1057, "side": 0 }
+        ],
+        "mvp": "EXP"
+      }
+    ],
+    "winner": 0
+  },
+  "form": [
+    { "EXP": 0, "JGL": -1, "MID": 1, "GOLD": 1, "ROAM": 1 },
+    { "EXP": -1, "JGL": 1, "MID": -1, "GOLD": 1, "ROAM": 0 }
+  ],
+  "earlier": {
+    "series": {
+      "id": "w6-1",
+      "stageId": "w6",
+      "teamIds": ["s4-layar-samudra", "me"],
+      "ovr10": [818, 852],
+      "lineups": [
+        {
+          "EXP": "s4-lys-palka",
+          "JGL": "s4-lys-tambat",
+          "MID": "s4-lys-kelasi",
+          "GOLD": "s4-lys-kemudi",
+          "ROAM": "s4-lys-tapir"
+        },
+        {
+          "EXP": "s4-rtj-meranti",
+          "JGL": "s4-rsb-bantalan",
+          "MID": "s4-lys-kelasi",
+          "GOLD": "s4-aks-jukung",
+          "ROAM": "s4-rsb-ronda"
+        }
+      ],
+      "bestOf": 3,
+      "games": [
+        {
+          "no": 1,
+          "winner": 1,
+          "tone": "normal",
+          "seconds": 880,
+          "events": [
+            { "k": "kill", "at": 54, "fight": 0, "side": 1, "killer": "GOLD", "victim": "GOLD", "assists": [] },
+            { "k": "turtle", "at": 132, "side": 0 },
+            {
+              "k": "kill",
+              "at": 148,
+              "fight": 1,
+              "side": 0,
+              "killer": "ROAM",
+              "victim": "MID",
+              "assists": ["JGL", "GOLD"]
+            },
+            { "k": "kill", "at": 153, "fight": 1, "side": 1, "killer": "ROAM", "victim": "ROAM", "assists": ["MID"] },
+            {
+              "k": "kill",
+              "at": 156,
+              "fight": 1,
+              "side": 1,
+              "killer": "EXP",
+              "victim": "EXP",
+              "assists": ["JGL", "MID", "GOLD", "ROAM"]
+            },
+            { "k": "kill", "at": 161, "fight": 1, "side": 1, "killer": "GOLD", "victim": "MID", "assists": ["MID"] },
+            { "k": "kill", "at": 243, "fight": 2, "side": 1, "killer": "EXP", "victim": "GOLD", "assists": ["ROAM"] },
+            { "k": "turtle", "at": 290, "side": 0 },
+            {
+              "k": "kill",
+              "at": 337,
+              "fight": 3,
+              "side": 1,
+              "killer": "GOLD",
+              "victim": "EXP",
+              "assists": ["MID", "ROAM"]
+            },
+            {
+              "k": "kill",
+              "at": 343,
+              "fight": 3,
+              "side": 0,
+              "killer": "JGL",
+              "victim": "EXP",
+              "assists": ["EXP", "GOLD"]
+            },
+            {
+              "k": "kill",
+              "at": 346,
+              "fight": 3,
+              "side": 1,
+              "killer": "JGL",
+              "victim": "JGL",
+              "assists": ["MID", "GOLD", "ROAM"]
+            },
+            {
+              "k": "kill",
+              "at": 352,
+              "fight": 3,
+              "side": 0,
+              "killer": "ROAM",
+              "victim": "ROAM",
+              "assists": ["EXP", "JGL", "GOLD"]
+            },
+            {
+              "k": "kill",
+              "at": 355,
+              "fight": 3,
+              "side": 1,
+              "killer": "JGL",
+              "victim": "ROAM",
+              "assists": ["MID", "ROAM"]
+            },
+            {
+              "k": "kill",
+              "at": 359,
+              "fight": 3,
+              "side": 0,
+              "killer": "MID",
+              "victim": "MID",
+              "assists": ["JGL", "GOLD", "ROAM"]
+            },
+            {
+              "k": "kill",
+              "at": 365,
+              "fight": 3,
+              "side": 0,
+              "killer": "GOLD",
+              "victim": "GOLD",
+              "assists": ["JGL", "ROAM"]
+            },
+            { "k": "kill", "at": 432, "fight": 4, "side": 1, "killer": "MID", "victim": "GOLD", "assists": [] },
+            { "k": "turtle", "at": 458, "side": 0 },
+            { "k": "lord", "at": 520, "side": 0 },
+            { "k": "kill", "at": 526, "fight": 5, "side": 1, "killer": "EXP", "victim": "ROAM", "assists": ["ROAM"] },
+            {
+              "k": "kill",
+              "at": 529,
+              "fight": 5,
+              "side": 1,
+              "killer": "EXP",
+              "victim": "MID",
+              "assists": ["JGL", "MID", "ROAM"]
+            },
+            { "k": "kill", "at": 621, "fight": 6, "side": 0, "killer": "ROAM", "victim": "GOLD", "assists": ["EXP"] },
+            {
+              "k": "kill",
+              "at": 625,
+              "fight": 6,
+              "side": 0,
+              "killer": "ROAM",
+              "victim": "JGL",
+              "assists": ["MID", "GOLD"]
+            },
+            {
+              "k": "kill",
+              "at": 628,
+              "fight": 6,
+              "side": 0,
+              "killer": "JGL",
+              "victim": "EXP",
+              "assists": ["GOLD", "ROAM"]
+            },
+            { "k": "tower", "at": 687, "side": 1 },
+            { "k": "lord", "at": 708, "side": 0 },
+            {
+              "k": "kill",
+              "at": 715,
+              "fight": 7,
+              "side": 0,
+              "killer": "ROAM",
+              "victim": "ROAM",
+              "assists": ["EXP", "JGL", "GOLD"]
+            },
+            {
+              "k": "kill",
+              "at": 720,
+              "fight": 7,
+              "side": 1,
+              "killer": "GOLD",
+              "victim": "MID",
+              "assists": ["EXP", "MID", "ROAM"]
+            },
+            {
+              "k": "kill",
+              "at": 722,
+              "fight": 7,
+              "side": 1,
+              "killer": "MID",
+              "victim": "ROAM",
+              "assists": ["JGL", "ROAM"]
+            },
+            { "k": "tower", "at": 731, "side": 1 },
+            { "k": "tower", "at": 808, "side": 1 },
+            {
+              "k": "kill",
+              "at": 810,
+              "fight": 8,
+              "side": 0,
+              "killer": "MID",
+              "victim": "EXP",
+              "assists": ["EXP", "JGL"]
+            },
+            {
+              "k": "kill",
+              "at": 813,
+              "fight": 8,
+              "side": 1,
+              "killer": "JGL",
+              "victim": "EXP",
+              "assists": ["MID", "ROAM"]
+            },
+            {
+              "k": "kill",
+              "at": 819,
+              "fight": 8,
+              "side": 1,
+              "killer": "GOLD",
+              "victim": "MID",
+              "assists": ["MID", "ROAM"]
+            },
+            { "k": "tower", "at": 858, "side": 1 },
+            { "k": "base", "at": 880, "side": 1 }
+          ],
+          "mvp": "MID"
+        },
+        {
+          "no": 2,
+          "winner": 1,
+          "tone": "close",
+          "seconds": 1166,
+          "events": [
+            {
+              "k": "kill",
+              "at": 76,
+              "fight": 0,
+              "side": 1,
+              "killer": "JGL",
+              "victim": "ROAM",
+              "assists": ["EXP", "MID", "ROAM"]
+            },
+            { "k": "turtle", "at": 150, "side": 0 },
+            {
+              "k": "kill",
+              "at": 203,
+              "fight": 1,
+              "side": 0,
+              "killer": "GOLD",
+              "victim": "JGL",
+              "assists": ["EXP", "JGL", "ROAM"]
+            },
+            { "k": "kill", "at": 206, "fight": 1, "side": 1, "killer": "EXP", "victim": "JGL", "assists": ["ROAM"] },
+            {
+              "k": "kill",
+              "at": 210,
+              "fight": 1,
+              "side": 0,
+              "killer": "GOLD",
+              "victim": "ROAM",
+              "assists": ["EXP", "JGL", "MID", "ROAM"]
+            },
+            {
+              "k": "kill",
+              "at": 214,
+              "fight": 1,
+              "side": 1,
+              "killer": "GOLD",
+              "victim": "ROAM",
+              "assists": ["MID", "ROAM"]
+            },
+            {
+              "k": "kill",
+              "at": 218,
+              "fight": 1,
+              "side": 1,
+              "killer": "MID",
+              "victim": "MID",
+              "assists": ["JGL", "ROAM"]
+            },
+            { "k": "turtle", "at": 316, "side": 1 },
+            {
+              "k": "kill",
+              "at": 331,
+              "fight": 2,
+              "side": 0,
+              "killer": "GOLD",
+              "victim": "GOLD",
+              "assists": ["JGL", "ROAM"]
+            },
+            { "k": "kill", "at": 336, "fight": 2, "side": 1, "killer": "JGL", "victim": "JGL", "assists": ["GOLD"] },
+            {
+              "k": "kill",
+              "at": 342,
+              "fight": 2,
+              "side": 0,
+              "killer": "GOLD",
+              "victim": "JGL",
+              "assists": ["EXP", "ROAM"]
+            },
+            {
+              "k": "kill",
+              "at": 347,
+              "fight": 2,
+              "side": 1,
+              "killer": "EXP",
+              "victim": "MID",
+              "assists": ["JGL", "MID", "ROAM"]
+            },
+            {
+              "k": "kill",
+              "at": 350,
+              "fight": 2,
+              "side": 0,
+              "killer": "GOLD",
+              "victim": "ROAM",
+              "assists": ["JGL", "MID"]
+            },
+            {
+              "k": "kill",
+              "at": 353,
+              "fight": 2,
+              "side": 1,
+              "killer": "EXP",
+              "victim": "EXP",
+              "assists": ["JGL", "MID", "GOLD", "ROAM"]
+            },
+            {
+              "k": "kill",
+              "at": 358,
+              "fight": 2,
+              "side": 1,
+              "killer": "EXP",
+              "victim": "GOLD",
+              "assists": ["JGL", "ROAM"]
+            },
+            {
+              "k": "kill",
+              "at": 458,
+              "fight": 3,
+              "side": 1,
+              "killer": "EXP",
+              "victim": "GOLD",
+              "assists": ["JGL", "MID", "ROAM"]
+            },
+            { "k": "kill", "at": 464, "fight": 3, "side": 1, "killer": "ROAM", "victim": "EXP", "assists": ["JGL"] },
+            {
+              "k": "kill",
+              "at": 467,
+              "fight": 3,
+              "side": 1,
+              "killer": "MID",
+              "victim": "MID",
+              "assists": ["JGL", "ROAM"]
+            },
+            { "k": "turtle", "at": 477, "side": 1 },
+            { "k": "lord", "at": 503, "side": 1 },
+            {
+              "k": "kill",
+              "at": 586,
+              "fight": 4,
+              "side": 1,
+              "killer": "GOLD",
+              "victim": "GOLD",
+              "assists": ["JGL", "MID"]
+            },
+            {
+              "k": "kill",
+              "at": 588,
+              "fight": 4,
+              "side": 1,
+              "killer": "ROAM",
+              "victim": "JGL",
+              "assists": ["JGL", "MID"]
+            },
+            {
+              "k": "kill",
+              "at": 593,
+              "fight": 4,
+              "side": 1,
+              "killer": "GOLD",
+              "victim": "MID",
+              "assists": ["EXP", "JGL", "ROAM"]
+            },
+            { "k": "kill", "at": 595, "fight": 4, "side": 1, "killer": "GOLD", "victim": "ROAM", "assists": [] },
+            { "k": "lord", "at": 703, "side": 0 },
+            { "k": "kill", "at": 713, "fight": 5, "side": 0, "killer": "GOLD", "victim": "JGL", "assists": [] },
+            {
+              "k": "kill",
+              "at": 716,
+              "fight": 5,
+              "side": 1,
+              "killer": "EXP",
+              "victim": "ROAM",
+              "assists": ["JGL", "MID", "ROAM"]
+            },
+            {
+              "k": "kill",
+              "at": 718,
+              "fight": 5,
+              "side": 1,
+              "killer": "EXP",
+              "victim": "EXP",
+              "assists": ["JGL", "ROAM"]
+            },
+            {
+              "k": "kill",
+              "at": 841,
+              "fight": 6,
+              "side": 0,
+              "killer": "GOLD",
+              "victim": "ROAM",
+              "assists": ["JGL", "ROAM"]
+            },
+            {
+              "k": "kill",
+              "at": 844,
+              "fight": 6,
+              "side": 1,
+              "killer": "JGL",
+              "victim": "GOLD",
+              "assists": ["EXP", "ROAM"]
+            },
+            {
+              "k": "kill",
+              "at": 850,
+              "fight": 6,
+              "side": 1,
+              "killer": "MID",
+              "victim": "MID",
+              "assists": ["JGL", "ROAM"]
+            },
+            { "k": "lord", "at": 895, "side": 1 },
+            { "k": "tower", "at": 924, "side": 1 },
+            { "k": "kill", "at": 968, "fight": 7, "side": 1, "killer": "JGL", "victim": "JGL", "assists": ["ROAM"] },
+            {
+              "k": "kill",
+              "at": 974,
+              "fight": 7,
+              "side": 1,
+              "killer": "GOLD",
+              "victim": "ROAM",
+              "assists": ["JGL", "MID", "ROAM"]
+            },
+            { "k": "kill", "at": 976, "fight": 7, "side": 1, "killer": "GOLD", "victim": "EXP", "assists": ["ROAM"] },
+            { "k": "tower", "at": 1032, "side": 1 },
+            { "k": "tower", "at": 1086, "side": 1 },
+            { "k": "lord", "at": 1091, "side": 1 },
+            {
+              "k": "kill",
+              "at": 1096,
+              "fight": 8,
+              "side": 0,
+              "killer": "ROAM",
+              "victim": "ROAM",
+              "assists": ["EXP", "JGL"]
+            },
+            { "k": "kill", "at": 1101, "fight": 8, "side": 1, "killer": "MID", "victim": "ROAM", "assists": ["JGL"] },
+            {
+              "k": "kill",
+              "at": 1103,
+              "fight": 8,
+              "side": 1,
+              "killer": "JGL",
+              "victim": "GOLD",
+              "assists": ["EXP", "GOLD", "ROAM"]
+            },
+            { "k": "kill", "at": 1106, "fight": 8, "side": 1, "killer": "MID", "victim": "EXP", "assists": ["ROAM"] },
+            { "k": "base", "at": 1166, "side": 1 }
+          ],
+          "mvp": "JGL"
+        }
+      ],
+      "winner": 1
+    },
+    "form": [
+      { "EXP": 1, "JGL": 2, "MID": -1, "GOLD": 1, "ROAM": -1 },
+      { "EXP": -1, "JGL": 1, "MID": -1, "GOLD": 1, "ROAM": 0 }
+    ]
+  },
+  "results": [
+    {
+      "id": "w6-0",
+      "stageId": "w6",
+      "teamIds": ["s4-kelas-sore", "s4-regu-subuh"],
+      "ovr10": [858, 844],
+      "lineups": [
+        {
+          "EXP": "s4-kls-mapel",
+          "JGL": "s4-kls-bakwan",
+          "MID": "s4-kls-bolpen",
+          "GOLD": "s4-kls-ulangan",
+          "ROAM": "s4-kls-kunci12"
+        },
+        {
+          "EXP": "s4-rsb-kentongan",
+          "JGL": "s4-rsb-bantalan",
+          "MID": "s4-rsb-cakwe",
+          "GOLD": "s4-rsb-posko",
+          "ROAM": "s4-rsb-ronda"
+        }
+      ],
+      "bestOf": 3,
+      "games": [
+        { "no": 1, "winner": 1, "tone": "normal", "seconds": 886, "events": [], "mvp": "JGL" },
+        { "no": 2, "winner": 0, "tone": "normal", "seconds": 846, "events": [], "mvp": "GOLD" },
+        { "no": 3, "winner": 1, "tone": "close", "seconds": 1048, "events": [], "mvp": "JGL" }
+      ],
+      "winner": 1
+    },
+    {
+      "id": "w6-2",
+      "stageId": "w6",
+      "teamIds": ["s4-bengkel-juara", "s4-rimba-tujuh"],
+      "ovr10": [768, 874],
+      "lineups": [
+        {
+          "EXP": "s4-bkj-pancaroba",
+          "JGL": "s4-bkj-velg",
+          "MID": "s4-bkj-tangki",
+          "GOLD": "s4-bkj-platina",
+          "ROAM": "s4-bkj-depoo"
+        },
+        {
+          "EXP": "s4-rtj-meranti",
+          "JGL": "s4-rtj-belukar",
+          "MID": "s4-rtj-landak",
+          "GOLD": "s4-rtj-trenggil",
+          "ROAM": "s4-rtj-binturong"
+        }
+      ],
+      "bestOf": 3,
+      "games": [
+        { "no": 1, "winner": 1, "tone": "close", "seconds": 1230, "events": [], "mvp": "JGL" },
+        { "no": 2, "winner": 1, "tone": "stomp", "seconds": 765, "events": [], "mvp": "JGL" }
+      ],
+      "winner": 1
+    },
+    {
+      "id": "w6-3",
+      "stageId": "w6",
+      "teamIds": ["s4-badai-selatan", "s4-arus-kapuas"],
+      "ovr10": [846, 856],
+      "lineups": [
+        {
+          "EXP": "s4-bsl-lampionz",
+          "JGL": "s4-bsl-lembab",
+          "MID": "s4-bsl-lesus",
+          "GOLD": "s4-bsl-balonku",
+          "ROAM": "s4-bsl-udan"
+        },
+        {
+          "EXP": "s4-aks-lanting",
+          "JGL": "s4-aks-enggang",
+          "MID": "s4-aks-seluang",
+          "GOLD": "s4-aks-bekantan",
+          "ROAM": "s4-aks-batang"
+        }
+      ],
+      "bestOf": 3,
+      "games": [
+        { "no": 1, "winner": 0, "tone": "comeback", "seconds": 1263, "events": [], "mvp": "JGL" },
+        { "no": 2, "winner": 0, "tone": "close", "seconds": 1236, "events": [], "mvp": "MID" }
+      ],
+      "winner": 0
+    },
+    {
+      "id": "w6-4",
+      "stageId": "w6",
+      "teamIds": ["s4-pasar-malam", "s4-regu-subuh"],
+      "ovr10": [928, 844],
+      "lineups": [
+        {
+          "EXP": "s4-psr-topeng",
+          "JGL": "s4-psr-komidi",
+          "MID": "s4-psr-bianglala",
+          "GOLD": "s4-psr-harumanis",
+          "ROAM": "s4-psr-jangkar"
+        },
+        {
+          "EXP": "s4-rsb-kentongan",
+          "JGL": "s4-rsb-bantalan",
+          "MID": "s4-rsb-cakwe",
+          "GOLD": "s4-rsb-posko",
+          "ROAM": "s4-rsb-ronda"
+        }
+      ],
+      "bestOf": 3,
+      "games": [
+        { "no": 1, "winner": 1, "tone": "comeback", "seconds": 1205, "events": [], "mvp": "JGL" },
+        { "no": 2, "winner": 0, "tone": "comeback", "seconds": 1453, "events": [], "mvp": "EXP" },
+        { "no": 3, "winner": 0, "tone": "comeback", "seconds": 1195, "events": [], "mvp": "JGL" }
+      ],
+      "winner": 0
+    },
+    {
+      "id": "w6-5",
+      "stageId": "w6",
+      "teamIds": ["s4-layar-samudra", "s4-kelas-sore"],
+      "ovr10": [818, 858],
+      "lineups": [
+        {
+          "EXP": "s4-lys-palka",
+          "JGL": "s4-lys-tambat",
+          "MID": "s4-lys-kelasi",
+          "GOLD": "s4-lys-kemudi",
+          "ROAM": "s4-lys-tapir"
+        },
+        {
+          "EXP": "s4-kls-mapel",
+          "JGL": "s4-kls-bakwan",
+          "MID": "s4-kls-bolpen",
+          "GOLD": "s4-kls-ulangan",
+          "ROAM": "s4-kls-kunci12"
+        }
+      ],
+      "bestOf": 3,
+      "games": [
+        { "no": 1, "winner": 0, "tone": "normal", "seconds": 874, "events": [], "mvp": "JGL" },
+        { "no": 2, "winner": 1, "tone": "normal", "seconds": 927, "events": [], "mvp": "MID" },
+        { "no": 3, "winner": 0, "tone": "comeback", "seconds": 1123, "events": [], "mvp": "MID" }
+      ],
+      "winner": 0
+    },
+    {
+      "id": "w6-7",
+      "stageId": "w6",
+      "teamIds": ["s4-arus-kapuas", "s4-rimba-tujuh"],
+      "ovr10": [856, 874],
+      "lineups": [
+        {
+          "EXP": "s4-aks-lanting",
+          "JGL": "s4-aks-enggang",
+          "MID": "s4-aks-seluang",
+          "GOLD": "s4-aks-bekantan",
+          "ROAM": "s4-aks-batang"
+        },
+        {
+          "EXP": "s4-rtj-meranti",
+          "JGL": "s4-rtj-belukar",
+          "MID": "s4-rtj-landak",
+          "GOLD": "s4-rtj-trenggil",
+          "ROAM": "s4-rtj-binturong"
+        }
+      ],
+      "bestOf": 3,
+      "games": [
+        { "no": 1, "winner": 1, "tone": "normal", "seconds": 802, "events": [], "mvp": "MID" },
+        { "no": 2, "winner": 0, "tone": "normal", "seconds": 789, "events": [], "mvp": "JGL" },
+        { "no": 3, "winner": 1, "tone": "normal", "seconds": 784, "events": [], "mvp": "ROAM" }
+      ],
+      "winner": 1
+    }
+  ],
+  "table": {
+    "before": [
+      { "teamId": "s4-pasar-malam", "won": 7, "lost": 2, "gameDiff": 10, "decidedBy": "wins" },
+      { "teamId": "s4-rimba-tujuh", "won": 6, "lost": 3, "gameDiff": 4, "decidedBy": "wins" },
+      { "teamId": "me", "won": 5, "lost": 4, "gameDiff": 4, "decidedBy": "wins" },
+      { "teamId": "s4-kelas-sore", "won": 5, "lost": 4, "gameDiff": 2, "decidedBy": "games" },
+      { "teamId": "s4-badai-selatan", "won": 5, "lost": 4, "gameDiff": 0, "decidedBy": "games" },
+      { "teamId": "s4-arus-kapuas", "won": 5, "lost": 4, "gameDiff": -1, "decidedBy": "games" },
+      { "teamId": "s4-regu-subuh", "won": 4, "lost": 4, "gameDiff": 1, "decidedBy": "wins" },
+      { "teamId": "s4-layar-samudra", "won": 3, "lost": 6, "gameDiff": -5, "decidedBy": "wins" },
+      { "teamId": "s4-bengkel-juara", "won": 0, "lost": 9, "gameDiff": -15, "decidedBy": "wins" }
+    ],
+    "after": [
+      { "teamId": "s4-pasar-malam", "won": 8, "lost": 2, "gameDiff": 11, "decidedBy": "games" },
+      { "teamId": "s4-rimba-tujuh", "won": 8, "lost": 3, "gameDiff": 7, "decidedBy": "games" },
+      { "teamId": "s4-badai-selatan", "won": 7, "lost": 4, "gameDiff": 3, "decidedBy": "wins" },
+      { "teamId": "me", "won": 6, "lost": 5, "gameDiff": 5, "decidedBy": "wins" },
+      { "teamId": "s4-regu-subuh", "won": 5, "lost": 5, "gameDiff": 1, "decidedBy": "wins" },
+      { "teamId": "s4-kelas-sore", "won": 5, "lost": 6, "gameDiff": 0, "decidedBy": "games" },
+      { "teamId": "s4-arus-kapuas", "won": 5, "lost": 6, "gameDiff": -4, "decidedBy": "games" },
+      { "teamId": "s4-layar-samudra", "won": 4, "lost": 7, "gameDiff": -6, "decidedBy": "wins" },
+      { "teamId": "s4-bengkel-juara", "won": 0, "lost": 10, "gameDiff": -17, "decidedBy": "wins" }
+    ]
+  },
+  "stats": {
+    "before": [
+      {
+        "teamId": "me",
+        "playerId": "s4-rtj-meranti",
+        "role": "EXP",
+        "games": 22,
+        "kills": 35,
+        "deaths": 49,
+        "assists": 91,
+        "mvps": 1
+      },
+      {
+        "teamId": "me",
+        "playerId": "s4-rsb-bantalan",
+        "role": "JGL",
+        "games": 22,
+        "kills": 61,
+        "deaths": 45,
+        "assists": 79,
+        "mvps": 3
+      },
+      {
+        "teamId": "me",
+        "playerId": "s4-lys-kelasi",
+        "role": "MID",
+        "games": 22,
+        "kills": 47,
+        "deaths": 37,
+        "assists": 114,
+        "mvps": 4
+      },
+      {
+        "teamId": "me",
+        "playerId": "s4-aks-jukung",
+        "role": "GOLD",
+        "games": 22,
+        "kills": 76,
+        "deaths": 46,
+        "assists": 57,
+        "mvps": 3
+      },
+      {
+        "teamId": "me",
+        "playerId": "s4-rsb-ronda",
+        "role": "ROAM",
+        "games": 22,
+        "kills": 22,
+        "deaths": 45,
+        "assists": 167,
+        "mvps": 2
+      }
+    ],
+    "after": [
+      {
+        "teamId": "me",
+        "playerId": "s4-rtj-meranti",
+        "role": "EXP",
+        "games": 27,
+        "kills": 50,
+        "deaths": 56,
+        "assists": 109,
+        "mvps": 1
+      },
+      {
+        "teamId": "me",
+        "playerId": "s4-rsb-bantalan",
+        "role": "JGL",
+        "games": 27,
+        "kills": 75,
+        "deaths": 58,
+        "assists": 118,
+        "mvps": 4
+      },
+      {
+        "teamId": "me",
+        "playerId": "s4-lys-kelasi",
+        "role": "MID",
+        "games": 27,
+        "kills": 67,
+        "deaths": 47,
+        "assists": 150,
+        "mvps": 6
+      },
+      {
+        "teamId": "me",
+        "playerId": "s4-aks-jukung",
+        "role": "GOLD",
+        "games": 27,
+        "kills": 101,
+        "deaths": 55,
+        "assists": 71,
+        "mvps": 3
+      },
+      {
+        "teamId": "me",
+        "playerId": "s4-rsb-ronda",
+        "role": "ROAM",
+        "games": 27,
+        "kills": 26,
+        "deaths": 61,
+        "assists": 228,
+        "mvps": 2
+      }
+    ]
+  },
+  "names": {
+    "teams": {
+      "s4-kelas-sore": { "name": "Kelas Sore", "short": "KLS" },
+      "s4-regu-subuh": { "name": "Regu Subuh", "short": "RSB" },
+      "s4-layar-samudra": { "name": "Layar Samudra", "short": "LYS" },
+      "me": { "name": "Tim Rembulan", "short": "REM" },
+      "s4-bengkel-juara": { "name": "Bengkel Juara", "short": "BKJ" },
+      "s4-rimba-tujuh": { "name": "Rimba Tujuh", "short": "RTJ" },
+      "s4-badai-selatan": { "name": "Badai Selatan", "short": "BSL" },
+      "s4-arus-kapuas": { "name": "Arus Kapuas", "short": "AKS" },
+      "s4-pasar-malam": { "name": "Pasar Malam", "short": "PSR" }
+    },
+    "players": {
+      "s4-kls-mapel": "Mapel",
+      "s4-kls-bakwan": "Bakwan",
+      "s4-kls-bolpen": "Bolpen",
+      "s4-kls-ulangan": "Ulangan",
+      "s4-kls-kunci12": "Kunci12",
+      "s4-rsb-kentongan": "Kentongan",
+      "s4-rsb-bantalan": "Bantalan",
+      "s4-rsb-cakwe": "Cakwe",
+      "s4-rsb-posko": "Posko",
+      "s4-rsb-ronda": "Ronda",
+      "s4-lys-palka": "Palka",
+      "s4-lys-tambat": "Tambat",
+      "s4-lys-kelasi": "Kelasi",
+      "s4-lys-kemudi": "Kemudi",
+      "s4-lys-tapir": "Tapir",
+      "s4-rtj-meranti": "Meranti",
+      "s4-aks-jukung": "Jukung",
+      "s4-bkj-pancaroba": "Pancaroba",
+      "s4-bkj-velg": "Velg",
+      "s4-bkj-tangki": "Tangki",
+      "s4-bkj-platina": "Platina",
+      "s4-bkj-depoo": "Depoo",
+      "s4-rtj-belukar": "Belukar",
+      "s4-rtj-landak": "Landak",
+      "s4-rtj-trenggil": "Trenggil",
+      "s4-rtj-binturong": "Binturong",
+      "s4-bsl-lampionz": "Lampionz",
+      "s4-bsl-lembab": "Lembab",
+      "s4-bsl-lesus": "Lesus",
+      "s4-bsl-balonku": "Balonku",
+      "s4-bsl-udan": "Udan",
+      "s4-aks-lanting": "Lanting",
+      "s4-aks-enggang": "Enggang",
+      "s4-aks-seluang": "Seluang",
+      "s4-aks-bekantan": "Bekantan",
+      "s4-aks-batang": "Batang",
+      "s4-psr-topeng": "Topeng",
+      "s4-psr-komidi": "Komidi",
+      "s4-psr-bianglala": "Bianglala",
+      "s4-psr-harumanis": "Harumanis",
+      "s4-psr-jangkar": "Jangkar"
+    },
+    "coach": "Mas Prapto"
+  }
+}

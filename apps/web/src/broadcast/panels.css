@@ -1,0 +1,145 @@
+.bc-side {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.bc-panel {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--space-2) var(--space-3);
+
+  &:focus-visible {
+    outline-offset: -2px;
+  }
+
+  > * {
+    flex: none;
+  }
+}
+
+.bc-heading {
+  margin-top: var(--space-2);
+  font-size: var(--text-m);
+}
+
+.bc-note {
+  color: var(--muted);
+}
+
+.bc-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-stretch: 75%;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+
+  caption {
+    padding-bottom: var(--space-1);
+    text-align: left;
+    font-weight: 700;
+  }
+
+  th,
+  td {
+    padding: 6px var(--space-1);
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  thead th {
+    color: var(--muted);
+    font-size: var(--text-xs);
+    font-weight: 700;
+  }
+
+  tbody th {
+    font-weight: 450;
+  }
+
+  .bc-table__name {
+    text-align: left;
+
+    [data-glyph] {
+      margin-right: 6px;
+      vertical-align: -1px;
+      color: var(--muted);
+    }
+  }
+
+  tr[data-mine] {
+    background: color-mix(in srgb, var(--you) 12%, transparent);
+
+    th {
+      font-weight: 800;
+    }
+  }
+
+  .bc-table__cut td {
+    padding: var(--space-1);
+    border-bottom: 2px dashed var(--control);
+    color: var(--text);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    text-align: center;
+  }
+}
+
+.bc-tag {
+  margin-left: 6px;
+  color: var(--you);
+  font-size: var(--text-xs);
+  font-weight: 800;
+}
+
+.bc-table__reason {
+  display: block;
+  color: var(--muted);
+  font-size: var(--text-xs);
+  font-weight: 450;
+}
+
+.bc-results li {
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.bc-results__team {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  color: var(--muted);
+
+  &[data-won="true"] {
+    color: var(--text);
+    font-weight: 800;
+  }
+}
+
+.bc-events li {
+  display: grid;
+  grid-template-columns: 3.2rem minmax(0, 1fr);
+  gap: var(--space-2);
+  padding: var(--space-1) 0;
+
+  .num {
+    color: var(--side);
+  }
+}
+
+.bc-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+  }
+}

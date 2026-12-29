@@ -1,0 +1,482 @@
+/* Heights follow C15; rows use min-height so enlarged text grows the page instead of clipping. */
+.bc {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  width: 100%;
+  font-size: var(--text-s);
+
+  p,
+  h1,
+  h2,
+  ul,
+  ol {
+    margin: 0;
+  }
+
+  ul,
+  ol {
+    padding: 0;
+    list-style: none;
+  }
+
+  [data-mine="true"] {
+    --side: var(--you);
+  }
+
+  [data-mine="false"] {
+    --side: var(--opponent);
+  }
+}
+
+.bc-shape {
+  display: inline-block;
+  flex: none;
+  width: 10px;
+  height: 10px;
+}
+
+[data-mine="true"] .bc-shape {
+  border-radius: 50%;
+  background: var(--you);
+}
+
+[data-mine="false"] .bc-shape {
+  border: 2px solid var(--opponent);
+  border-radius: 2px;
+}
+
+.bc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  border-bottom: 1px solid var(--hairline);
+
+  h1 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: var(--space-2);
+    font-size: var(--text-m);
+
+    span {
+      color: var(--muted);
+      font-size: var(--text-s);
+      font-weight: 450;
+      font-stretch: 100%;
+    }
+  }
+}
+
+.bc-head__series {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: var(--text-l);
+
+  .bc-head__label {
+    color: var(--muted);
+    font-size: var(--text-s);
+    font-weight: 450;
+  }
+
+  [data-mine] {
+    color: var(--side);
+  }
+}
+
+.bc-score {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 60px;
+  padding: var(--space-1) var(--space-3);
+  line-height: 1.2;
+  container-type: inline-size;
+}
+
+.bc-team {
+  min-width: 0;
+
+  &[data-mine="false"] {
+    text-align: right;
+  }
+}
+
+.bc-team__name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  color: var(--side);
+  font-size: var(--text-m);
+  font-weight: 800;
+  font-stretch: 125%;
+
+  abbr {
+    text-decoration: none;
+  }
+}
+
+.bc-team[data-mine="false"] .bc-team__name {
+  flex-direction: row-reverse;
+}
+
+.bc-team__full {
+  display: none;
+  overflow: hidden;
+  color: var(--text);
+  font-size: var(--text-s);
+  font-weight: 450;
+  font-stretch: 100%;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bc-team__ovr {
+  font-size: var(--text-s);
+}
+
+.bc-team__cohesion {
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+
+.bc-score__center {
+  text-align: center;
+}
+
+.bc-score__kills {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-2);
+  font-size: var(--text-xl);
+  line-height: 1.1;
+
+  [data-mine] {
+    min-width: 1.4em;
+    color: var(--side);
+  }
+}
+
+.bc-score__clock {
+  color: var(--muted);
+}
+
+.bc-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-height: 44px;
+  padding: 0 var(--space-1);
+
+  .button {
+    padding: 0 var(--space-2);
+    font-size: var(--text-s);
+    white-space: nowrap;
+  }
+
+  .bc-controls__play {
+    padding: 0;
+  }
+
+  .bc-controls__skip {
+    gap: var(--space-1);
+  }
+}
+
+.bc-speeds {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  border: 0;
+
+  .button {
+    border-radius: 0;
+    border-right-width: 0;
+  }
+
+  .button:first-of-type {
+    border-radius: var(--radius-m) 0 0 var(--radius-m);
+  }
+
+  .button:last-of-type {
+    border-right-width: 1px;
+    border-radius: 0 var(--radius-m) var(--radius-m) 0;
+  }
+
+  .button:focus-visible {
+    position: relative;
+    outline-offset: -3px;
+  }
+}
+
+.bc-body {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  min-height: 370px;
+}
+
+.bc-match {
+  display: grid;
+  flex: 1;
+  grid-template-areas:
+    "arena arena"
+    "legend legend"
+    "mine theirs";
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto auto;
+  column-gap: var(--space-2);
+  min-height: 0;
+  padding: 0 var(--space-1);
+  container-type: inline-size;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.bc-legend-line {
+  display: flex;
+  flex-wrap: wrap;
+  grid-area: legend;
+  justify-content: center;
+  column-gap: var(--space-3);
+  color: var(--muted);
+  font-size: var(--text-xs);
+  line-height: 16px;
+
+  [data-direction] {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+  }
+
+  [data-direction="up"] {
+    color: var(--up);
+  }
+
+  [data-direction="down"] {
+    color: var(--down);
+  }
+}
+
+.bc-roster {
+  min-width: 0;
+  font-stretch: 75%;
+
+  &[data-mine="true"] {
+    grid-area: mine;
+  }
+
+  &[data-mine="false"] {
+    grid-area: theirs;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 12px 2.4rem minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 3px;
+    min-height: 18px;
+    color: var(--side);
+    line-height: 18px;
+  }
+
+  .form-arrow {
+    justify-content: flex-end;
+    min-width: 1.6rem;
+  }
+}
+
+.bc-roster__head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--side);
+  font-size: var(--text-s);
+  line-height: 18px;
+}
+
+.bc-roster__role {
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+
+.bc-roster__name {
+  overflow: hidden;
+  color: var(--text);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bc-roster__kda {
+  display: none;
+  grid-column: 3 / -1;
+  color: var(--muted);
+  font-size: var(--text-xs);
+  font-stretch: 100%;
+}
+
+/* Enlarged text: rem grows, so columns that sit side by side no longer fit. */
+@container (max-width: 20rem) {
+  .bc-score > .bc-score__center {
+    grid-row: 1;
+    grid-column: 1 / -1;
+  }
+
+  .bc-score > .bc-team {
+    grid-row: 2;
+  }
+
+  .bc-score > .bc-team[data-mine="false"] {
+    grid-column: 3;
+  }
+
+  .bc-match > .bc-roster,
+  .bc-match > .bc-legend-line {
+    grid-area: auto;
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-height: 800px) {
+  .bc-roster li {
+    padding-block: 2px;
+  }
+
+  .bc-roster__kda {
+    display: block;
+  }
+}
+
+.bc-ticker {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 36px;
+  padding: 0 var(--space-3);
+  border-top: 1px solid var(--hairline);
+  background: var(--surface);
+
+  p[data-testid="ticker"] {
+    display: -webkit-box;
+    overflow: hidden;
+    line-height: 17px;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  &:not([data-mine]) .bc-shape {
+    display: none;
+  }
+}
+
+.bc-demo {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  grid-template-rows: minmax(min-content, 1fr) auto;
+  overflow: auto;
+  background: var(--ink);
+}
+
+.bc-demo__screen {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 0;
+  max-width: 720px;
+  margin-inline: auto;
+
+  @media (min-width: 1024px) {
+    max-width: 1280px;
+  }
+}
+
+@media (min-width: 390px) and (min-height: 700px) {
+  .bc-head {
+    min-height: 48px;
+  }
+
+  .bc-score {
+    min-height: 72px;
+  }
+
+  .bc-ticker {
+    min-height: 40px;
+  }
+
+  .bc-roster li {
+    min-height: 24px;
+    line-height: 20px;
+  }
+
+  .bc-roster__kda {
+    line-height: 14px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .bc-head {
+    min-height: 48px;
+  }
+
+  .bc-score {
+    grid-template-columns: minmax(0, 320px) minmax(160px, auto) minmax(0, 320px);
+    justify-content: center;
+    min-height: 72px;
+  }
+
+  .bc-team__full {
+    display: inline;
+  }
+
+  .bc-body {
+    flex-direction: row;
+    flex-basis: 440px;
+    gap: var(--space-2);
+  }
+
+  .bc-match {
+    flex: 0 1 916px;
+    grid-template-areas:
+      "mine arena theirs"
+      "mine legend theirs";
+    grid-template-columns: minmax(180px, 240px) minmax(0, 420px) minmax(180px, 240px);
+    grid-template-rows: minmax(0, 1fr) auto;
+    padding: 0 var(--space-2);
+  }
+
+  .bc-roster {
+    align-self: center;
+    font-stretch: 100%;
+
+    li {
+      min-height: 44px;
+      border-bottom: 1px solid var(--hairline);
+    }
+  }
+
+  .bc-roster__kda {
+    display: block;
+  }
+
+  .bc-side {
+    border-left: 1px solid var(--hairline);
+  }
+
+  .bc-ticker {
+    justify-content: center;
+    min-height: 40px;
+  }
+}

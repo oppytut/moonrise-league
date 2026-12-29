@@ -1,0 +1,147 @@
+.bc-arena {
+  position: relative;
+  display: grid;
+  grid-area: arena;
+  place-items: center;
+  min-width: 0;
+  min-height: 240px;
+  container-type: size;
+}
+
+.bc-map {
+  position: relative;
+  width: min(100cqw, 100cqh, 300px);
+  height: min(100cqw, 100cqh, 300px);
+  container-type: size;
+
+  > svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke-linecap: round;
+  }
+}
+
+.bc-map__ground {
+  fill: var(--surface);
+  stroke: var(--hairline);
+  stroke-width: 0.6;
+}
+
+.bc-map__crater {
+  stroke: var(--hairline);
+  stroke-width: 0.6;
+}
+
+.bc-map__river {
+  stroke: var(--raised);
+  stroke-width: 7;
+}
+
+.bc-map__lane {
+  stroke: var(--raised);
+  stroke-width: 4;
+}
+
+.bc-map__track {
+  stroke: var(--control);
+  stroke-width: 0.9;
+  stroke-dasharray: 0.1 2.8;
+}
+
+.bc-map__pit {
+  fill: var(--ink);
+  stroke: var(--control);
+  stroke-width: 0.6;
+}
+
+.bc-map__pit-rim {
+  stroke: var(--hairline);
+  stroke-width: 0.8;
+  stroke-dasharray: 1 2;
+}
+
+.bc-map__label {
+  fill: var(--muted);
+  font-size: 3.6px;
+  font-weight: 800;
+  font-stretch: 75%;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.bc-map__home {
+  fill: var(--you);
+}
+
+.bc-map__mare {
+  fill: color-mix(in srgb, var(--you) 78%, var(--ink));
+}
+
+.bc-map__away {
+  fill: var(--ink);
+  stroke: var(--opponent);
+  stroke-width: 0.8;
+}
+
+.bc-map__crescent {
+  fill: var(--opponent);
+}
+
+.bc-marker {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: 5.8cqw;
+  height: 5.8cqw;
+  margin: -2.9cqw 0 0 -2.9cqw;
+  will-change: transform;
+
+  &[data-faded] {
+    z-index: 0;
+  }
+}
+
+.bc-marker__face {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  transition: opacity var(--motion);
+
+  svg {
+    width: 72%;
+    height: 72%;
+  }
+}
+
+.bc-marker[data-faded] .bc-marker__face {
+  opacity: 0.28;
+}
+
+.bc-marker[data-mine="true"] .bc-marker__face {
+  border-radius: 50%;
+  background: var(--you);
+  color: var(--on-you);
+}
+
+.bc-marker[data-mine="false"] .bc-marker__face {
+  border: 1.5px solid var(--opponent);
+  border-radius: 2px;
+  background: var(--ink);
+  color: var(--opponent);
+
+  svg {
+    width: 82%;
+    height: 82%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .bc-map {
+    width: min(100cqw, 100cqh, 420px);
+    height: min(100cqw, 100cqh, 420px);
+  }
+}
