@@ -1,4 +1,1113 @@
 {
   "schema": 1,
-  "value": 15
+  "version": "sample-1",
+  "kind": "sample",
+  "license": "CC0-1.0",
+  "attribution": "Semua pemain, pelatih, dan tim di data contoh ini adalah rekaan.",
+  "leagues": [{ "id": "liga-notmoon", "name": "Liga Notmoon" }],
+  "seasons": [
+    {
+      "id": "s1",
+      "leagueId": "liga-notmoon",
+      "number": 1,
+      "year": 2025,
+      "teamIds": ["s1-badai-selatan", "s1-gerbong-utara", "s1-bengkel-juara", "s1-arus-kapuas", "s1-regu-subuh", "s1-layar-samudra", "s1-rimba-tujuh", "s1-pasar-malam"],
+      "event": { "name": "Kejuaraan Purnama", "format": "de8", "inviteeIds": ["s1-quay-eleven", "s1-inle-herons", "s1-tonle-nine", "s1-cerrado-azul", "s1-quipu-club", "s1-songthaew-five"] }
+    },
+    {
+      "id": "s2",
+      "leagueId": "liga-notmoon",
+      "number": 2,
+      "year": 2025,
+      "teamIds": ["s2-badai-selatan", "s2-gerbong-utara", "s2-bengkel-juara", "s2-arus-kapuas", "s2-regu-subuh", "s2-layar-samudra", "s2-rimba-tujuh", "s2-pasar-malam"],
+      "event": { "name": "Kejuaraan Purnama", "format": "de8", "inviteeIds": ["s2-talahib-crew", "s2-teluk-wau", "s2-tonle-nine", "s2-cerrado-azul", "s2-quipu-club", "s2-songthaew-five"] }
+    },
+    {
+      "id": "s3",
+      "leagueId": "liga-notmoon",
+      "number": 3,
+      "year": 2026,
+      "teamIds": ["s3-badai-selatan", "s3-gerbong-utara", "s3-bengkel-juara", "s3-arus-kapuas", "s3-regu-subuh", "s3-layar-samudra", "s3-rimba-tujuh", "s3-pasar-malam", "s3-kelas-sore"],
+      "event": { "name": "Kejuaraan Purnama", "format": "de8", "inviteeIds": ["s3-talahib-crew", "s3-teluk-wau", "s3-quay-eleven", "s3-inle-herons", "s3-quipu-club", "s3-songthaew-five"] }
+    },
+    {
+      "id": "s4",
+      "leagueId": "liga-notmoon",
+      "number": 4,
+      "year": 2026,
+      "teamIds": ["s4-badai-selatan", "s4-gerbong-utara", "s4-bengkel-juara", "s4-arus-kapuas", "s4-regu-subuh", "s4-layar-samudra", "s4-rimba-tujuh", "s4-pasar-malam", "s4-kelas-sore"],
+      "event": { "name": "Kejuaraan Purnama", "format": "de8", "inviteeIds": ["s4-talahib-crew", "s4-teluk-wau", "s4-quay-eleven", "s4-inle-herons", "s4-tonle-nine", "s4-cerrado-azul"] }
+    }
+  ],
+  "teams": [
+    {
+      "id": "s1-badai-selatan",
+      "orgId": "badai-selatan",
+      "seasonId": "s1",
+      "name": "Badai Selatan",
+      "short": "BSL",
+      "region": "Indonesia",
+      "record": { "w": 5, "l": 9 },
+      "players": [
+        { "id": "s1-bsl-sliwer", "personId": "sliwer", "name": "Sliwer", "teamId": "s1-badai-selatan", "role": "EXP", "alt": ["MID"], "rating": 75, "starter": true },
+        { "id": "s1-bsl-lembab", "personId": "lembab", "name": "Lembab", "teamId": "s1-badai-selatan", "role": "JGL", "alt": ["MID"], "rating": 81, "starter": true },
+        { "id": "s1-bsl-rintik", "personId": "rintik", "name": "Rintik", "teamId": "s1-badai-selatan", "role": "MID", "alt": [], "rating": 74, "starter": true },
+        { "id": "s1-bsl-gerimis", "personId": "gerimis", "name": "Gerimis", "teamId": "s1-badai-selatan", "role": "GOLD", "alt": [], "rating": 77, "starter": true },
+        { "id": "s1-bsl-udan", "personId": "udan", "name": "Udan", "teamId": "s1-badai-selatan", "role": "ROAM", "alt": ["EXP"], "rating": 77, "starter": true },
+        { "id": "s1-bsl-pancaroba", "personId": "pancaroba", "name": "Pancaroba", "teamId": "s1-badai-selatan", "role": "EXP", "alt": [], "rating": 72, "starter": false }
+      ],
+      "coach": { "id": "s1-bsl-coach", "personId": "bang-tigor", "name": "Bang Tigor", "teamId": "s1-badai-selatan", "skill": "fast_start" }
+    },
+    {
+      "id": "s1-gerbong-utara",
+      "orgId": "gerbong-utara",
+      "seasonId": "s1",
+      "name": "Gerbong Utara",
+      "short": "GRU",
+      "region": "Indonesia",
+      "record": { "w": 4, "l": 10 },
+      "players": [
+        { "id": "s1-gru-wesel", "personId": "wesel", "name": "Wesel", "teamId": "s1-gerbong-utara", "role": "EXP", "alt": [], "rating": 84, "starter": true },
+        { "id": "s1-gru-bantalan", "personId": "bantalan", "name": "Bantalan", "teamId": "s1-gerbong-utara", "role": "JGL", "alt": [], "rating": 82, "starter": true },
+        { "id": "s1-gru-karcis", "personId": "karcis", "name": "Karcis", "teamId": "s1-gerbong-utara", "role": "MID", "alt": ["JGL"], "rating": 85, "starter": true },
+        { "id": "s1-gru-sinyall", "personId": "sinyall", "name": "Sinyall", "teamId": "s1-gerbong-utara", "role": "GOLD", "alt": [], "rating": 80, "starter": true },
+        { "id": "s1-gru-depoo", "personId": "depoo", "name": "Depoo", "teamId": "s1-gerbong-utara", "role": "ROAM", "alt": [], "rating": 85, "starter": true },
+        { "id": "s1-gru-kondektur", "personId": "kondektur", "name": "Kondektur", "teamId": "s1-gerbong-utara", "role": "GOLD", "alt": [], "rating": 74, "starter": false }
+      ],
+      "coach": { "id": "s1-gru-coach", "personId": "pakde-harjo", "name": "Pakde Harjo", "teamId": "s1-gerbong-utara", "skill": "closer" }
+    },
+    {
+      "id": "s1-bengkel-juara",
+      "orgId": "bengkel-juara",
+      "seasonId": "s1",
+      "name": "Bengkel Juara",
+      "short": "BKJ",
+      "region": "Indonesia",
+      "record": { "w": 13, "l": 1 },
+      "players": [
+        { "id": "s1-bkj-dongkrak", "personId": "dongkrak", "name": "Dongkrak", "teamId": "s1-bengkel-juara", "role": "EXP", "alt": [], "rating": 88, "starter": true },
+        { "id": "s1-bkj-spooring", "personId": "spooring", "name": "Spooring", "teamId": "s1-bengkel-juara", "role": "JGL", "alt": [], "rating": 94, "starter": true },
+        { "id": "s1-bkj-sekrup", "personId": "sekrup", "name": "Sekrup", "teamId": "s1-bengkel-juara", "role": "MID", "alt": [], "rating": 90, "starter": true },
+        { "id": "s1-bkj-ragum", "personId": "ragum", "name": "Ragum", "teamId": "s1-bengkel-juara", "role": "GOLD", "alt": [], "rating": 92, "starter": true },
+        { "id": "s1-bkj-kunci12", "personId": "kunci12", "name": "Kunci12", "teamId": "s1-bengkel-juara", "role": "ROAM", "alt": [], "rating": 94, "starter": true },
+        { "id": "s1-bkj-platina", "personId": "platina", "name": "Platina", "teamId": "s1-bengkel-juara", "role": "GOLD", "alt": [], "rating": 89, "starter": false }
+      ],
+      "coach": { "id": "s1-bkj-coach", "personId": "cak-sukri", "name": "Cak Sukri", "teamId": "s1-bengkel-juara", "skill": "giant_slayer" }
+    },
+    {
+      "id": "s1-arus-kapuas",
+      "orgId": "arus-kapuas",
+      "seasonId": "s1",
+      "name": "Arus Kapuas",
+      "short": "AKS",
+      "region": "Indonesia",
+      "record": { "w": 9, "l": 5 },
+      "players": [
+        { "id": "s1-aks-lanting", "personId": "lanting", "name": "Lanting", "teamId": "s1-arus-kapuas", "role": "EXP", "alt": [], "rating": 87, "starter": true },
+        { "id": "s1-aks-enggang", "personId": "enggang", "name": "Enggang", "teamId": "s1-arus-kapuas", "role": "JGL", "alt": [], "rating": 80, "starter": true },
+        { "id": "s1-aks-seluang", "personId": "seluang", "name": "Seluang", "teamId": "s1-arus-kapuas", "role": "MID", "alt": [], "rating": 87, "starter": true },
+        { "id": "s1-aks-kelotok", "personId": "kelotok", "name": "Kelotok", "teamId": "s1-arus-kapuas", "role": "GOLD", "alt": ["ROAM"], "rating": 86, "starter": true },
+        { "id": "s1-aks-toman", "personId": "toman", "name": "Toman", "teamId": "s1-arus-kapuas", "role": "ROAM", "alt": [], "rating": 88, "starter": true },
+        { "id": "s1-aks-jeram", "personId": "jeram", "name": "Jeram", "teamId": "s1-arus-kapuas", "role": "EXP", "alt": [], "rating": 83, "starter": false }
+      ],
+      "coach": { "id": "s1-aks-coach", "personId": "om-baskoro", "name": "Om Baskoro", "teamId": "s1-arus-kapuas", "skill": "playoff_mode" }
+    },
+    {
+      "id": "s1-regu-subuh",
+      "orgId": "regu-subuh",
+      "seasonId": "s1",
+      "name": "Regu Subuh",
+      "short": "RSB",
+      "region": "Indonesia",
+      "record": { "w": 9, "l": 5 },
+      "players": [
+        { "id": "s1-rsb-kentongan", "personId": "kentongan", "name": "Kentongan", "teamId": "s1-regu-subuh", "role": "EXP", "alt": [], "rating": 89, "starter": true },
+        { "id": "s1-rsb-bakwan", "personId": "bakwan", "name": "Bakwan", "teamId": "s1-regu-subuh", "role": "JGL", "alt": [], "rating": 89, "starter": true },
+        { "id": "s1-rsb-wedangz", "personId": "wedangz", "name": "Wedangz", "teamId": "s1-regu-subuh", "role": "MID", "alt": ["EXP"], "rating": 91, "starter": true },
+        { "id": "s1-rsb-sandal1", "personId": "sandal1", "name": "Sandal1", "teamId": "s1-regu-subuh", "role": "GOLD", "alt": [], "rating": 89, "starter": true },
+        { "id": "s1-rsb-ronda", "personId": "ronda", "name": "Ronda", "teamId": "s1-regu-subuh", "role": "ROAM", "alt": [], "rating": 87, "starter": true },
+        { "id": "s1-rsb-posko", "personId": "posko", "name": "Posko", "teamId": "s1-regu-subuh", "role": "GOLD", "alt": [], "rating": 86, "starter": false },
+        { "id": "s1-rsb-sarungan", "personId": "sarungan", "name": "Sarungan", "teamId": "s1-regu-subuh", "role": "MID", "alt": [], "rating": 87, "starter": false }
+      ],
+      "coach": { "id": "s1-rsb-coach", "personId": "teh-nining", "name": "Teh Nining", "teamId": "s1-regu-subuh", "skill": "bounce_back" }
+    },
+    {
+      "id": "s1-layar-samudra",
+      "orgId": "layar-samudra",
+      "seasonId": "s1",
+      "name": "Layar Samudra",
+      "short": "LYS",
+      "region": "Indonesia",
+      "record": { "w": 4, "l": 10 },
+      "players": [
+        { "id": "s1-lys-palungz", "personId": "palungz", "name": "Palungz", "teamId": "s1-layar-samudra", "role": "EXP", "alt": [], "rating": 80, "starter": true },
+        { "id": "s1-lys-tambat", "personId": "tambat", "name": "Tambat", "teamId": "s1-layar-samudra", "role": "JGL", "alt": [], "rating": 85, "starter": true },
+        { "id": "s1-lys-pelampung", "personId": "pelampung", "name": "Pelampung", "teamId": "s1-layar-samudra", "role": "MID", "alt": [], "rating": 81, "starter": true },
+        { "id": "s1-lys-kemudi", "personId": "kemudi", "name": "Kemudi", "teamId": "s1-layar-samudra", "role": "GOLD", "alt": [], "rating": 84, "starter": true },
+        { "id": "s1-lys-tenggiri", "personId": "tenggiri", "name": "Tenggiri", "teamId": "s1-layar-samudra", "role": "ROAM", "alt": [], "rating": 78, "starter": true },
+        { "id": "s1-lys-nahkoda", "personId": "nahkoda", "name": "Nahkoda", "teamId": "s1-layar-samudra", "role": "GOLD", "alt": [], "rating": 77, "starter": false }
+      ],
+      "coach": { "id": "s1-lys-coach", "personId": "mbak-lastri", "name": "Mbak Lastri", "teamId": "s1-layar-samudra", "skill": "steady_hand" }
+    },
+    {
+      "id": "s1-rimba-tujuh",
+      "orgId": "rimba-tujuh",
+      "seasonId": "s1",
+      "name": "Rimba Tujuh",
+      "short": "RTJ",
+      "region": "Indonesia",
+      "record": { "w": 2, "l": 12 },
+      "players": [
+        { "id": "s1-rtj-getah", "personId": "getah", "name": "Getah", "teamId": "s1-rimba-tujuh", "role": "EXP", "alt": ["JGL"], "rating": 77, "starter": true },
+        { "id": "s1-rtj-akar9", "personId": "akar9", "name": "Akar9", "teamId": "s1-rimba-tujuh", "role": "JGL", "alt": [], "rating": 81, "starter": true },
+        { "id": "s1-rtj-landak", "personId": "landak", "name": "Landak", "teamId": "s1-rimba-tujuh", "role": "MID", "alt": [], "rating": 75, "starter": true },
+        { "id": "s1-rtj-trenggil", "personId": "trenggil", "name": "Trenggil", "teamId": "s1-rimba-tujuh", "role": "GOLD", "alt": [], "rating": 76, "starter": true },
+        { "id": "s1-rtj-tapir", "personId": "tapir", "name": "Tapir", "teamId": "s1-rimba-tujuh", "role": "ROAM", "alt": [], "rating": 79, "starter": true },
+        { "id": "s1-rtj-kancil", "personId": "kancil", "name": "Kancil", "teamId": "s1-rimba-tujuh", "role": "JGL", "alt": [], "rating": 75, "starter": false },
+        { "id": "s1-rtj-luwakz", "personId": "luwakz", "name": "Luwakz", "teamId": "s1-rimba-tujuh", "role": "ROAM", "alt": [], "rating": 71, "starter": false },
+        { "id": "s1-rtj-cendawan", "personId": "cendawan", "name": "Cendawan", "teamId": "s1-rimba-tujuh", "role": "MID", "alt": [], "rating": 71, "starter": false }
+      ],
+      "coach": { "id": "s1-rtj-coach", "personId": "kang-dirman", "name": "Kang Dirman", "teamId": "s1-rimba-tujuh", "skill": "talent_scout" }
+    },
+    {
+      "id": "s1-pasar-malam",
+      "orgId": "pasar-malam",
+      "seasonId": "s1",
+      "name": "Pasar Malam",
+      "short": "PSR",
+      "region": "Indonesia",
+      "record": { "w": 10, "l": 4 },
+      "players": [
+        { "id": "s1-psr-lampionz", "personId": "lampionz", "name": "Lampionz", "teamId": "s1-pasar-malam", "role": "EXP", "alt": [], "rating": 89, "starter": true },
+        { "id": "s1-psr-cepluk", "personId": "cepluk", "name": "Cepluk", "teamId": "s1-pasar-malam", "role": "JGL", "alt": [], "rating": 87, "starter": true },
+        { "id": "s1-psr-terompet", "personId": "terompet", "name": "Terompet", "teamId": "s1-pasar-malam", "role": "MID", "alt": [], "rating": 87, "starter": true },
+        { "id": "s1-psr-celengan", "personId": "celengan", "name": "Celengan", "teamId": "s1-pasar-malam", "role": "GOLD", "alt": [], "rating": 84, "starter": true },
+        { "id": "s1-psr-undian", "personId": "undian", "name": "Undian", "teamId": "s1-pasar-malam", "role": "ROAM", "alt": [], "rating": 88, "starter": true },
+        { "id": "s1-psr-petasan", "personId": "petasan", "name": "Petasan", "teamId": "s1-pasar-malam", "role": "MID", "alt": [], "rating": 79, "starter": false },
+        { "id": "s1-psr-balonku", "personId": "balonku", "name": "Balonku", "teamId": "s1-pasar-malam", "role": "GOLD", "alt": [], "rating": 78, "starter": false },
+        { "id": "s1-psr-topeng", "personId": "topeng", "name": "Topeng", "teamId": "s1-pasar-malam", "role": "EXP", "alt": [], "rating": 86, "starter": false }
+      ],
+      "coach": { "id": "s1-psr-coach", "personId": "daeng-rala", "name": "Daeng Rala", "teamId": "s1-pasar-malam", "skill": "world_stage" }
+    },
+    {
+      "id": "s1-quay-eleven",
+      "orgId": "quay-eleven",
+      "seasonId": "s1",
+      "name": "Quay Eleven",
+      "short": "QEL",
+      "region": "Singapura",
+      "record": null,
+      "players": [
+        { "id": "s1-qel-tekong", "personId": "tekong", "name": "Tekong", "teamId": "s1-quay-eleven", "role": "EXP", "alt": [], "rating": 86, "starter": true },
+        { "id": "s1-qel-blk52", "personId": "blk52", "name": "Blk52", "teamId": "s1-quay-eleven", "role": "JGL", "alt": [], "rating": 85, "starter": true },
+        { "id": "s1-qel-ordlo", "personId": "ordlo", "name": "Ordlo", "teamId": "s1-quay-eleven", "role": "MID", "alt": ["GOLD"], "rating": 82, "starter": true },
+        { "id": "s1-qel-kiasuu", "personId": "kiasuu", "name": "Kiasuu", "teamId": "s1-quay-eleven", "role": "GOLD", "alt": [], "rating": 83, "starter": true },
+        { "id": "s1-qel-hawkrr", "personId": "hawkrr", "name": "Hawkrr", "teamId": "s1-quay-eleven", "role": "ROAM", "alt": [], "rating": 85, "starter": true },
+        { "id": "s1-qel-chopeh", "personId": "chopeh", "name": "Chopeh", "teamId": "s1-quay-eleven", "role": "GOLD", "alt": ["JGL"], "rating": 77, "starter": false }
+      ],
+      "coach": { "id": "s1-qel-coach", "personId": "uncle-seng", "name": "Uncle Seng", "teamId": "s1-quay-eleven", "skill": "giant_slayer" }
+    },
+    {
+      "id": "s1-inle-herons",
+      "orgId": "inle-herons",
+      "seasonId": "s1",
+      "name": "Inle Herons",
+      "short": "INH",
+      "region": "Myanmar",
+      "record": null,
+      "players": [
+        { "id": "s1-inh-mohinga", "personId": "mohinga", "name": "Mohinga", "teamId": "s1-inle-herons", "role": "EXP", "alt": [], "rating": 82, "starter": true },
+        { "id": "s1-inh-thanaka", "personId": "thanaka", "name": "Thanaka", "teamId": "s1-inle-herons", "role": "JGL", "alt": [], "rating": 88, "starter": true },
+        { "id": "s1-inh-hsaung", "personId": "hsaung", "name": "Hsaung", "teamId": "s1-inle-herons", "role": "MID", "alt": [], "rating": 80, "starter": true },
+        { "id": "s1-inh-laphet", "personId": "laphet", "name": "Laphet", "teamId": "s1-inle-herons", "role": "GOLD", "alt": [], "rating": 85, "starter": true },
+        { "id": "s1-inh-ywama", "personId": "ywama", "name": "Ywama", "teamId": "s1-inle-herons", "role": "ROAM", "alt": [], "rating": 85, "starter": true },
+        { "id": "s1-inh-padauk", "personId": "padauk", "name": "Padauk", "teamId": "s1-inle-herons", "role": "GOLD", "alt": [], "rating": 79, "starter": false }
+      ],
+      "coach": { "id": "s1-inh-coach", "personId": "u-thiha", "name": "U Thiha", "teamId": "s1-inle-herons", "skill": "world_stage" }
+    },
+    {
+      "id": "s1-tonle-nine",
+      "orgId": "tonle-nine",
+      "seasonId": "s1",
+      "name": "Tonle Nine",
+      "short": "TNL",
+      "region": "Kamboja",
+      "record": null,
+      "players": [
+        { "id": "s1-tnl-romdoul", "personId": "romdoul", "name": "Romdoul", "teamId": "s1-tonle-nine", "role": "EXP", "alt": ["ROAM"], "rating": 86, "starter": true },
+        { "id": "s1-tnl-samlor", "personId": "samlor", "name": "Samlor", "teamId": "s1-tonle-nine", "role": "JGL", "alt": [], "rating": 90, "starter": true },
+        { "id": "s1-tnl-koulen", "personId": "koulen", "name": "Koulen", "teamId": "s1-tonle-nine", "role": "MID", "alt": [], "rating": 90, "starter": true },
+        { "id": "s1-tnl-krama", "personId": "krama", "name": "Krama", "teamId": "s1-tonle-nine", "role": "GOLD", "alt": [], "rating": 87, "starter": true },
+        { "id": "s1-tnl-sbek", "personId": "sbek", "name": "Sbek", "teamId": "s1-tonle-nine", "role": "ROAM", "alt": [], "rating": 86, "starter": true },
+        { "id": "s1-tnl-kdam", "personId": "kdam", "name": "Kdam", "teamId": "s1-tonle-nine", "role": "ROAM", "alt": [], "rating": 85, "starter": false }
+      ],
+      "coach": { "id": "s1-tnl-coach", "personId": "lok-vuthy", "name": "Lok Vuthy", "teamId": "s1-tonle-nine", "skill": "talent_scout" }
+    },
+    {
+      "id": "s1-cerrado-azul",
+      "orgId": "cerrado-azul",
+      "seasonId": "s1",
+      "name": "Cerrado Azul",
+      "short": "CRZ",
+      "region": "Brasil",
+      "record": null,
+      "players": [
+        { "id": "s1-crz-cocada", "personId": "cocada", "name": "Cocada", "teamId": "s1-cerrado-azul", "role": "EXP", "alt": [], "rating": 85, "starter": true },
+        { "id": "s1-crz-jabuti", "personId": "jabuti", "name": "Jabuti", "teamId": "s1-cerrado-azul", "role": "JGL", "alt": [], "rating": 83, "starter": true },
+        { "id": "s1-crz-farofaa", "personId": "farofaa", "name": "Farofaa", "teamId": "s1-cerrado-azul", "role": "MID", "alt": [], "rating": 86, "starter": true },
+        { "id": "s1-crz-mutirao", "personId": "mutirao", "name": "Mutirao", "teamId": "s1-cerrado-azul", "role": "GOLD", "alt": [], "rating": 82, "starter": true },
+        { "id": "s1-crz-fuska7", "personId": "fuska7", "name": "Fuska7", "teamId": "s1-cerrado-azul", "role": "ROAM", "alt": [], "rating": 87, "starter": true },
+        { "id": "s1-crz-chinelo", "personId": "chinelo", "name": "Chinelo", "teamId": "s1-cerrado-azul", "role": "GOLD", "alt": ["MID"], "rating": 78, "starter": false }
+      ],
+      "coach": { "id": "s1-crz-coach", "personId": "seu-zeca", "name": "Seu Zeca", "teamId": "s1-cerrado-azul", "skill": "fast_start" }
+    },
+    {
+      "id": "s1-quipu-club",
+      "orgId": "quipu-club",
+      "seasonId": "s1",
+      "name": "Quipu Club",
+      "short": "QPU",
+      "region": "Peru",
+      "record": null,
+      "players": [
+        { "id": "s1-qpu-causaa", "personId": "causaa", "name": "Causaa", "teamId": "s1-quipu-club", "role": "EXP", "alt": [], "rating": 91, "starter": true },
+        { "id": "s1-qpu-pututu", "personId": "pututu", "name": "Pututu", "teamId": "s1-quipu-club", "role": "JGL", "alt": ["ROAM"], "rating": 86, "starter": true },
+        { "id": "s1-qpu-cuyito", "personId": "cuyito", "name": "Cuyito", "teamId": "s1-quipu-club", "role": "MID", "alt": [], "rating": 86, "starter": true },
+        { "id": "s1-qpu-zampona", "personId": "zampona", "name": "Zampona", "teamId": "s1-quipu-club", "role": "GOLD", "alt": [], "rating": 86, "starter": true },
+        { "id": "s1-qpu-combi", "personId": "combi", "name": "Combi", "teamId": "s1-quipu-club", "role": "ROAM", "alt": [], "rating": 89, "starter": true },
+        { "id": "s1-qpu-picaron", "personId": "picaron", "name": "Picaron", "teamId": "s1-quipu-club", "role": "JGL", "alt": [], "rating": 84, "starter": false }
+      ],
+      "coach": { "id": "s1-qpu-coach", "personId": "don-eusebio", "name": "Don Eusebio", "teamId": "s1-quipu-club", "skill": "playoff_mode" }
+    },
+    {
+      "id": "s1-songthaew-five",
+      "orgId": "songthaew-five",
+      "seasonId": "s1",
+      "name": "Songthaew Five",
+      "short": "STW",
+      "region": "Thailand",
+      "record": null,
+      "players": [
+        { "id": "s1-stw-krapao", "personId": "krapao", "name": "Krapao", "teamId": "s1-songthaew-five", "role": "EXP", "alt": [], "rating": 86, "starter": true },
+        { "id": "s1-stw-tuktuk9", "personId": "tuktuk9", "name": "Tuktuk9", "teamId": "s1-songthaew-five", "role": "JGL", "alt": [], "rating": 83, "starter": true },
+        { "id": "s1-stw-somtum", "personId": "somtum", "name": "Somtum", "teamId": "s1-songthaew-five", "role": "MID", "alt": ["ROAM"], "rating": 88, "starter": true },
+        { "id": "s1-stw-makrut", "personId": "makrut", "name": "Makrut", "teamId": "s1-songthaew-five", "role": "GOLD", "alt": [], "rating": 90, "starter": true },
+        { "id": "s1-stw-ranat", "personId": "ranat", "name": "Ranat", "teamId": "s1-songthaew-five", "role": "ROAM", "alt": [], "rating": 87, "starter": true },
+        { "id": "s1-stw-khaosoi", "personId": "khaosoi", "name": "Khaosoi", "teamId": "s1-songthaew-five", "role": "MID", "alt": [], "rating": 84, "starter": false }
+      ],
+      "coach": { "id": "s1-stw-coach", "personId": "loong-prasit", "name": "Loong Prasit", "teamId": "s1-songthaew-five", "skill": "bounce_back" }
+    },
+    {
+      "id": "s2-badai-selatan",
+      "orgId": "badai-selatan",
+      "seasonId": "s2",
+      "name": "Badai Selatan",
+      "short": "BSL",
+      "region": "Indonesia",
+      "record": { "w": 10, "l": 4 },
+      "players": [
+        { "id": "s2-bsl-sliwer", "personId": "sliwer", "name": "Sliwer", "teamId": "s2-badai-selatan", "role": "EXP", "alt": ["MID"], "rating": 83, "starter": true },
+        { "id": "s2-bsl-lembab", "personId": "lembab", "name": "Lembab", "teamId": "s2-badai-selatan", "role": "JGL", "alt": ["MID"], "rating": 83, "starter": true },
+        { "id": "s2-bsl-rintik", "personId": "rintik", "name": "Rintik", "teamId": "s2-badai-selatan", "role": "MID", "alt": [], "rating": 90, "starter": true },
+        { "id": "s2-bsl-balonku", "personId": "balonku", "name": "Balonku", "teamId": "s2-badai-selatan", "role": "GOLD", "alt": [], "rating": 88, "starter": true },
+        { "id": "s2-bsl-udan", "personId": "udan", "name": "Udan", "teamId": "s2-badai-selatan", "role": "ROAM", "alt": ["EXP"], "rating": 88, "starter": true },
+        { "id": "s2-bsl-awanku", "personId": "awanku", "name": "Awanku", "teamId": "s2-badai-selatan", "role": "JGL", "alt": [], "rating": 78, "starter": false }
+      ],
+      "coach": { "id": "s2-bsl-coach", "personId": "bang-tigor", "name": "Bang Tigor", "teamId": "s2-badai-selatan", "skill": "fast_start" }
+    },
+    {
+      "id": "s2-gerbong-utara",
+      "orgId": "gerbong-utara",
+      "seasonId": "s2",
+      "name": "Gerbong Utara",
+      "short": "GRU",
+      "region": "Indonesia",
+      "record": { "w": 7, "l": 7 },
+      "players": [
+        { "id": "s2-gru-wesel", "personId": "wesel", "name": "Wesel", "teamId": "s2-gerbong-utara", "role": "EXP", "alt": [], "rating": 86, "starter": true },
+        { "id": "s2-gru-cepluk", "personId": "cepluk", "name": "Cepluk", "teamId": "s2-gerbong-utara", "role": "JGL", "alt": [], "rating": 86, "starter": true },
+        { "id": "s2-gru-karcis", "personId": "karcis", "name": "Karcis", "teamId": "s2-gerbong-utara", "role": "MID", "alt": ["JGL"], "rating": 85, "starter": true },
+        { "id": "s2-gru-sinyall", "personId": "sinyall", "name": "Sinyall", "teamId": "s2-gerbong-utara", "role": "GOLD", "alt": [], "rating": 85, "starter": true },
+        { "id": "s2-gru-klakson", "personId": "klakson", "name": "Klakson", "teamId": "s2-gerbong-utara", "role": "ROAM", "alt": [], "rating": 81, "starter": true },
+        { "id": "s2-gru-kondektur", "personId": "kondektur", "name": "Kondektur", "teamId": "s2-gerbong-utara", "role": "GOLD", "alt": [], "rating": 79, "starter": false },
+        { "id": "s2-gru-jeram", "personId": "jeram", "name": "Jeram", "teamId": "s2-gerbong-utara", "role": "EXP", "alt": [], "rating": 81, "starter": false },
+        { "id": "s2-gru-luwakz", "personId": "luwakz", "name": "Luwakz", "teamId": "s2-gerbong-utara", "role": "ROAM", "alt": [], "rating": 78, "starter": false }
+      ],
+      "coach": { "id": "s2-gru-coach", "personId": "pakde-harjo", "name": "Pakde Harjo", "teamId": "s2-gerbong-utara", "skill": "closer" }
+    },
+    {
+      "id": "s2-bengkel-juara",
+      "orgId": "bengkel-juara",
+      "seasonId": "s2",
+      "name": "Bengkel Juara",
+      "short": "BKJ",
+      "region": "Indonesia",
+      "record": { "w": 8, "l": 6 },
+      "players": [
+        { "id": "s2-bkj-dongkrak", "personId": "dongkrak", "name": "Dongkrak", "teamId": "s2-bengkel-juara", "role": "EXP", "alt": [], "rating": 84, "starter": true },
+        { "id": "s2-bkj-spooring", "personId": "spooring", "name": "Spooring", "teamId": "s2-bengkel-juara", "role": "JGL", "alt": [], "rating": 81, "starter": true },
+        { "id": "s2-bkj-kikir1", "personId": "kikir1", "name": "Kikir1", "teamId": "s2-bengkel-juara", "role": "MID", "alt": [], "rating": 83, "starter": true },
+        { "id": "s2-bkj-ragum", "personId": "ragum", "name": "Ragum", "teamId": "s2-bengkel-juara", "role": "GOLD", "alt": [], "rating": 87, "starter": true },
+        { "id": "s2-bkj-depoo", "personId": "depoo", "name": "Depoo", "teamId": "s2-bengkel-juara", "role": "ROAM", "alt": [], "rating": 85, "starter": true },
+        { "id": "s2-bkj-platina", "personId": "platina", "name": "Platina", "teamId": "s2-bengkel-juara", "role": "GOLD", "alt": [], "rating": 80, "starter": false },
+        { "id": "s2-bkj-obeng8", "personId": "obeng8", "name": "Obeng8", "teamId": "s2-bengkel-juara", "role": "GOLD", "alt": [], "rating": 81, "starter": false },
+        { "id": "s2-bkj-celengan", "personId": "celengan", "name": "Celengan", "teamId": "s2-bengkel-juara", "role": "GOLD", "alt": [], "rating": 84, "starter": false }
+      ],
+      "coach": { "id": "s2-bkj-coach", "personId": "bli-kompiang", "name": "Bli Kompiang", "teamId": "s2-bengkel-juara", "skill": null }
+    },
+    {
+      "id": "s2-arus-kapuas",
+      "orgId": "arus-kapuas",
+      "seasonId": "s2",
+      "name": "Arus Kapuas",
+      "short": "AKS",
+      "region": "Indonesia",
+      "record": { "w": 8, "l": 6 },
+      "players": [
+        { "id": "s2-aks-lanting", "personId": "lanting", "name": "Lanting", "teamId": "s2-arus-kapuas", "role": "EXP", "alt": [], "rating": 86, "starter": true },
+        { "id": "s2-aks-enggang", "personId": "enggang", "name": "Enggang", "teamId": "s2-arus-kapuas", "role": "JGL", "alt": [], "rating": 83, "starter": true },
+        { "id": "s2-aks-seluang", "personId": "seluang", "name": "Seluang", "teamId": "s2-arus-kapuas", "role": "MID", "alt": [], "rating": 89, "starter": true },
+        { "id": "s2-aks-bekantan", "personId": "bekantan", "name": "Bekantan", "teamId": "s2-arus-kapuas", "role": "GOLD", "alt": [], "rating": 91, "starter": true },
+        { "id": "s2-aks-batang", "personId": "batang", "name": "Batang", "teamId": "s2-arus-kapuas", "role": "ROAM", "alt": ["MID"], "rating": 88, "starter": true },
+        { "id": "s2-aks-gerimis", "personId": "gerimis", "name": "Gerimis", "teamId": "s2-arus-kapuas", "role": "GOLD", "alt": [], "rating": 83, "starter": false }
+      ],
+      "coach": { "id": "s2-aks-coach", "personId": "om-baskoro", "name": "Om Baskoro", "teamId": "s2-arus-kapuas", "skill": "playoff_mode" }
+    },
+    {
+      "id": "s2-regu-subuh",
+      "orgId": "regu-subuh",
+      "seasonId": "s2",
+      "name": "Regu Subuh",
+      "short": "RSB",
+      "region": "Indonesia",
+      "record": { "w": 4, "l": 10 },
+      "players": [
+        { "id": "s2-rsb-kentongan", "personId": "kentongan", "name": "Kentongan", "teamId": "s2-regu-subuh", "role": "EXP", "alt": [], "rating": 75, "starter": true },
+        { "id": "s2-rsb-bakwan", "personId": "bakwan", "name": "Bakwan", "teamId": "s2-regu-subuh", "role": "JGL", "alt": [], "rating": 79, "starter": true },
+        { "id": "s2-rsb-sarungan", "personId": "sarungan", "name": "Sarungan", "teamId": "s2-regu-subuh", "role": "MID", "alt": [], "rating": 82, "starter": true },
+        { "id": "s2-rsb-sandal1", "personId": "sandal1", "name": "Sandal1", "teamId": "s2-regu-subuh", "role": "GOLD", "alt": [], "rating": 75, "starter": true },
+        { "id": "s2-rsb-ronda", "personId": "ronda", "name": "Ronda", "teamId": "s2-regu-subuh", "role": "ROAM", "alt": [], "rating": 80, "starter": true },
+        { "id": "s2-rsb-posko", "personId": "posko", "name": "Posko", "teamId": "s2-regu-subuh", "role": "GOLD", "alt": [], "rating": 75, "starter": false },
+        { "id": "s2-rsb-ketan", "personId": "ketan", "name": "Ketan", "teamId": "s2-regu-subuh", "role": "MID", "alt": [], "rating": 76, "starter": false }
+      ],
+      "coach": { "id": "s2-rsb-coach", "personId": "cak-sukri", "name": "Cak Sukri", "teamId": "s2-regu-subuh", "skill": "giant_slayer" }
+    },
+    {
+      "id": "s2-layar-samudra",
+      "orgId": "layar-samudra",
+      "seasonId": "s2",
+      "name": "Layar Samudra",
+      "short": "LYS",
+      "region": "Indonesia",
+      "record": { "w": 5, "l": 9 },
+      "players": [
+        { "id": "s2-lys-palungz", "personId": "palungz", "name": "Palungz", "teamId": "s2-layar-samudra", "role": "EXP", "alt": [], "rating": 77, "starter": true },
+        { "id": "s2-lys-tambat", "personId": "tambat", "name": "Tambat", "teamId": "s2-layar-samudra", "role": "JGL", "alt": [], "rating": 85, "starter": true },
+        { "id": "s2-lys-petasan", "personId": "petasan", "name": "Petasan", "teamId": "s2-layar-samudra", "role": "MID", "alt": [], "rating": 84, "starter": true },
+        { "id": "s2-lys-kemudi", "personId": "kemudi", "name": "Kemudi", "teamId": "s2-layar-samudra", "role": "GOLD", "alt": [], "rating": 78, "starter": true },
+        { "id": "s2-lys-jangkar", "personId": "jangkar", "name": "Jangkar", "teamId": "s2-layar-samudra", "role": "ROAM", "alt": [], "rating": 79, "starter": true },
+        { "id": "s2-lys-nahkoda", "personId": "nahkoda", "name": "Nahkoda", "teamId": "s2-layar-samudra", "role": "GOLD", "alt": [], "rating": 80, "starter": false }
+      ],
+      "coach": { "id": "s2-lys-coach", "personId": "mbak-lastri", "name": "Mbak Lastri", "teamId": "s2-layar-samudra", "skill": "steady_hand" }
+    },
+    {
+      "id": "s2-rimba-tujuh",
+      "orgId": "rimba-tujuh",
+      "seasonId": "s2",
+      "name": "Rimba Tujuh",
+      "short": "RTJ",
+      "region": "Indonesia",
+      "record": { "w": 4, "l": 10 },
+      "players": [
+        { "id": "s2-rtj-meranti", "personId": "meranti", "name": "Meranti", "teamId": "s2-rimba-tujuh", "role": "EXP", "alt": ["MID"], "rating": 74, "starter": true },
+        { "id": "s2-rtj-akar9", "personId": "akar9", "name": "Akar9", "teamId": "s2-rimba-tujuh", "role": "JGL", "alt": [], "rating": 80, "starter": true },
+        { "id": "s2-rtj-landak", "personId": "landak", "name": "Landak", "teamId": "s2-rimba-tujuh", "role": "MID", "alt": [], "rating": 74, "starter": true },
+        { "id": "s2-rtj-trenggil", "personId": "trenggil", "name": "Trenggil", "teamId": "s2-rimba-tujuh", "role": "GOLD", "alt": [], "rating": 76, "starter": true },
+        { "id": "s2-rtj-kunci12", "personId": "kunci12", "name": "Kunci12", "teamId": "s2-rimba-tujuh", "role": "ROAM", "alt": [], "rating": 75, "starter": true },
+        { "id": "s2-rtj-kancil", "personId": "kancil", "name": "Kancil", "teamId": "s2-rimba-tujuh", "role": "JGL", "alt": [], "rating": 77, "starter": false },
+        { "id": "s2-rtj-cendawan", "personId": "cendawan", "name": "Cendawan", "teamId": "s2-rimba-tujuh", "role": "MID", "alt": [], "rating": 72, "starter": false }
+      ],
+      "coach": { "id": "s2-rtj-coach", "personId": "teh-nining", "name": "Teh Nining", "teamId": "s2-rimba-tujuh", "skill": "bounce_back" }
+    },
+    {
+      "id": "s2-pasar-malam",
+      "orgId": "pasar-malam",
+      "seasonId": "s2",
+      "name": "Pasar Malam",
+      "short": "PSR",
+      "region": "Indonesia",
+      "record": { "w": 10, "l": 4 },
+      "players": [
+        { "id": "s2-psr-lampionz", "personId": "lampionz", "name": "Lampionz", "teamId": "s2-pasar-malam", "role": "EXP", "alt": [], "rating": 86, "starter": true },
+        { "id": "s2-psr-komidi", "personId": "komidi", "name": "Komidi", "teamId": "s2-pasar-malam", "role": "JGL", "alt": [], "rating": 93, "starter": true },
+        { "id": "s2-psr-terompet", "personId": "terompet", "name": "Terompet", "teamId": "s2-pasar-malam", "role": "MID", "alt": [], "rating": 88, "starter": true },
+        { "id": "s2-psr-kelereng", "personId": "kelereng", "name": "Kelereng", "teamId": "s2-pasar-malam", "role": "GOLD", "alt": [], "rating": 89, "starter": true },
+        { "id": "s2-psr-undian", "personId": "undian", "name": "Undian", "teamId": "s2-pasar-malam", "role": "ROAM", "alt": [], "rating": 88, "starter": true },
+        { "id": "s2-psr-topeng", "personId": "topeng", "name": "Topeng", "teamId": "s2-pasar-malam", "role": "EXP", "alt": [], "rating": 85, "starter": false }
+      ],
+      "coach": { "id": "s2-psr-coach", "personId": "mpok-yati", "name": "Mpok Yati", "teamId": "s2-pasar-malam", "skill": null }
+    },
+    {
+      "id": "s2-talahib-crew",
+      "orgId": "talahib-crew",
+      "seasonId": "s2",
+      "name": "Talahib Crew",
+      "short": "TLH",
+      "region": "Filipina",
+      "record": null,
+      "players": [
+        { "id": "s2-tlh-salakot", "personId": "salakot", "name": "Salakot", "teamId": "s2-talahib-crew", "role": "EXP", "alt": [], "rating": 85, "starter": true },
+        { "id": "s2-tlh-jeepney", "personId": "jeepney", "name": "Jeepney", "teamId": "s2-talahib-crew", "role": "JGL", "alt": [], "rating": 86, "starter": true },
+        { "id": "s2-tlh-sampayan", "personId": "sampayan", "name": "Sampayan", "teamId": "s2-talahib-crew", "role": "MID", "alt": [], "rating": 85, "starter": true },
+        { "id": "s2-tlh-kariton", "personId": "kariton", "name": "Kariton", "teamId": "s2-talahib-crew", "role": "GOLD", "alt": ["ROAM"], "rating": 87, "starter": true },
+        { "id": "s2-tlh-banguz", "personId": "banguz", "name": "Banguz", "teamId": "s2-talahib-crew", "role": "ROAM", "alt": [], "rating": 88, "starter": true },
+        { "id": "s2-tlh-fuska7", "personId": "fuska7", "name": "Fuska7", "teamId": "s2-talahib-crew", "role": "ROAM", "alt": [], "rating": 80, "starter": false }
+      ],
+      "coach": { "id": "s2-tlh-coach", "personId": "kuya-dencio", "name": "Kuya Dencio", "teamId": "s2-talahib-crew", "skill": "closer" }
+    },
+    {
+      "id": "s2-teluk-wau",
+      "orgId": "teluk-wau",
+      "seasonId": "s2",
+      "name": "Teluk Wau",
+      "short": "TWU",
+      "region": "Malaysia",
+      "record": null,
+      "players": [
+        { "id": "s2-twu-dikir", "personId": "dikir", "name": "Dikir", "teamId": "s2-teluk-wau", "role": "EXP", "alt": [], "rating": 87, "starter": true },
+        { "id": "s2-twu-kelisa", "personId": "kelisa", "name": "Kelisa", "teamId": "s2-teluk-wau", "role": "JGL", "alt": [], "rating": 80, "starter": true },
+        { "id": "s2-twu-cuyito", "personId": "cuyito", "name": "Cuyito", "teamId": "s2-teluk-wau", "role": "MID", "alt": [], "rating": 88, "starter": true },
+        { "id": "s2-twu-zampona", "personId": "zampona", "name": "Zampona", "teamId": "s2-teluk-wau", "role": "GOLD", "alt": [], "rating": 85, "starter": true },
+        { "id": "s2-twu-sbek", "personId": "sbek", "name": "Sbek", "teamId": "s2-teluk-wau", "role": "ROAM", "alt": [], "rating": 80, "starter": true },
+        { "id": "s2-twu-chinelo", "personId": "chinelo", "name": "Chinelo", "teamId": "s2-teluk-wau", "role": "GOLD", "alt": ["MID"], "rating": 82, "starter": false }
+      ],
+      "coach": { "id": "s2-twu-coach", "personId": "pakcik-din", "name": "Pakcik Din", "teamId": "s2-teluk-wau", "skill": "steady_hand" }
+    },
+    {
+      "id": "s2-tonle-nine",
+      "orgId": "tonle-nine",
+      "seasonId": "s2",
+      "name": "Tonle Nine",
+      "short": "TNL",
+      "region": "Kamboja",
+      "record": null,
+      "players": [
+        { "id": "s2-tnl-romdoul", "personId": "romdoul", "name": "Romdoul", "teamId": "s2-tonle-nine", "role": "EXP", "alt": ["ROAM"], "rating": 89, "starter": true },
+        { "id": "s2-tnl-samlor", "personId": "samlor", "name": "Samlor", "teamId": "s2-tonle-nine", "role": "JGL", "alt": [], "rating": 82, "starter": true },
+        { "id": "s2-tnl-koulen", "personId": "koulen", "name": "Koulen", "teamId": "s2-tonle-nine", "role": "MID", "alt": [], "rating": 82, "starter": true },
+        { "id": "s2-tnl-krama", "personId": "krama", "name": "Krama", "teamId": "s2-tonle-nine", "role": "GOLD", "alt": [], "rating": 84, "starter": true },
+        { "id": "s2-tnl-combi", "personId": "combi", "name": "Combi", "teamId": "s2-tonle-nine", "role": "ROAM", "alt": [], "rating": 86, "starter": true },
+        { "id": "s2-tnl-numpang", "personId": "numpang", "name": "Numpang", "teamId": "s2-tonle-nine", "role": "EXP", "alt": [], "rating": 83, "starter": false }
+      ],
+      "coach": { "id": "s2-tnl-coach", "personId": "lok-vuthy", "name": "Lok Vuthy", "teamId": "s2-tonle-nine", "skill": "talent_scout" }
+    },
+    {
+      "id": "s2-cerrado-azul",
+      "orgId": "cerrado-azul",
+      "seasonId": "s2",
+      "name": "Cerrado Azul",
+      "short": "CRZ",
+      "region": "Brasil",
+      "record": null,
+      "players": [
+        { "id": "s2-crz-cocada", "personId": "cocada", "name": "Cocada", "teamId": "s2-cerrado-azul", "role": "EXP", "alt": [], "rating": 84, "starter": true },
+        { "id": "s2-crz-jabuti", "personId": "jabuti", "name": "Jabuti", "teamId": "s2-cerrado-azul", "role": "JGL", "alt": [], "rating": 81, "starter": true },
+        { "id": "s2-crz-pacoca", "personId": "pacoca", "name": "Pacoca", "teamId": "s2-cerrado-azul", "role": "MID", "alt": [], "rating": 79, "starter": true },
+        { "id": "s2-crz-mutirao", "personId": "mutirao", "name": "Mutirao", "teamId": "s2-cerrado-azul", "role": "GOLD", "alt": [], "rating": 86, "starter": true },
+        { "id": "s2-crz-cuica", "personId": "cuica", "name": "Cuica", "teamId": "s2-cerrado-azul", "role": "ROAM", "alt": [], "rating": 87, "starter": true },
+        { "id": "s2-crz-tucupi", "personId": "tucupi", "name": "Tucupi", "teamId": "s2-cerrado-azul", "role": "EXP", "alt": [], "rating": 77, "starter": false }
+      ],
+      "coach": { "id": "s2-crz-coach", "personId": "seu-zeca", "name": "Seu Zeca", "teamId": "s2-cerrado-azul", "skill": "fast_start" }
+    },
+    {
+      "id": "s2-quipu-club",
+      "orgId": "quipu-club",
+      "seasonId": "s2",
+      "name": "Quipu Club",
+      "short": "QPU",
+      "region": "Peru",
+      "record": null,
+      "players": [
+        { "id": "s2-qpu-causaa", "personId": "causaa", "name": "Causaa", "teamId": "s2-quipu-club", "role": "EXP", "alt": [], "rating": 87, "starter": true },
+        { "id": "s2-qpu-pututu", "personId": "pututu", "name": "Pututu", "teamId": "s2-quipu-club", "role": "JGL", "alt": ["ROAM"], "rating": 85, "starter": true },
+        { "id": "s2-qpu-farofaa", "personId": "farofaa", "name": "Farofaa", "teamId": "s2-quipu-club", "role": "MID", "alt": [], "rating": 83, "starter": true },
+        { "id": "s2-qpu-huayno", "personId": "huayno", "name": "Huayno", "teamId": "s2-quipu-club", "role": "GOLD", "alt": ["JGL"], "rating": 89, "starter": true },
+        { "id": "s2-qpu-kdam", "personId": "kdam", "name": "Kdam", "teamId": "s2-quipu-club", "role": "ROAM", "alt": [], "rating": 88, "starter": true },
+        { "id": "s2-qpu-picaron", "personId": "picaron", "name": "Picaron", "teamId": "s2-quipu-club", "role": "JGL", "alt": [], "rating": 81, "starter": false }
+      ],
+      "coach": { "id": "s2-qpu-coach", "personId": "don-eusebio", "name": "Don Eusebio", "teamId": "s2-quipu-club", "skill": "playoff_mode" }
+    },
+    {
+      "id": "s2-songthaew-five",
+      "orgId": "songthaew-five",
+      "seasonId": "s2",
+      "name": "Songthaew Five",
+      "short": "STW",
+      "region": "Thailand",
+      "record": null,
+      "players": [
+        { "id": "s2-stw-krapao", "personId": "krapao", "name": "Krapao", "teamId": "s2-songthaew-five", "role": "EXP", "alt": [], "rating": 90, "starter": true },
+        { "id": "s2-stw-tuktuk9", "personId": "tuktuk9", "name": "Tuktuk9", "teamId": "s2-songthaew-five", "role": "JGL", "alt": [], "rating": 90, "starter": true },
+        { "id": "s2-stw-somtum", "personId": "somtum", "name": "Somtum", "teamId": "s2-songthaew-five", "role": "MID", "alt": ["ROAM"], "rating": 84, "starter": true },
+        { "id": "s2-stw-makrut", "personId": "makrut", "name": "Makrut", "teamId": "s2-songthaew-five", "role": "GOLD", "alt": [], "rating": 92, "starter": true },
+        { "id": "s2-stw-ranat", "personId": "ranat", "name": "Ranat", "teamId": "s2-songthaew-five", "role": "ROAM", "alt": [], "rating": 87, "starter": true },
+        { "id": "s2-stw-khaosoi", "personId": "khaosoi", "name": "Khaosoi", "teamId": "s2-songthaew-five", "role": "MID", "alt": [], "rating": 86, "starter": false }
+      ],
+      "coach": { "id": "s2-stw-coach", "personId": "loong-prasit", "name": "Loong Prasit", "teamId": "s2-songthaew-five", "skill": "bounce_back" }
+    },
+    {
+      "id": "s3-badai-selatan",
+      "orgId": "badai-selatan",
+      "seasonId": "s3",
+      "name": "Badai Selatan",
+      "short": "BSL",
+      "region": "Indonesia",
+      "record": { "w": 8, "l": 8 },
+      "players": [
+        { "id": "s3-bsl-mangsa", "personId": "mangsa", "name": "Mangsa", "teamId": "s3-badai-selatan", "role": "EXP", "alt": [], "rating": 84, "starter": true },
+        { "id": "s3-bsl-lembab", "personId": "lembab", "name": "Lembab", "teamId": "s3-badai-selatan", "role": "JGL", "alt": ["MID"], "rating": 88, "starter": true },
+        { "id": "s3-bsl-rintik", "personId": "rintik", "name": "Rintik", "teamId": "s3-badai-selatan", "role": "MID", "alt": [], "rating": 83, "starter": true },
+        { "id": "s3-bsl-balonku", "personId": "balonku", "name": "Balonku", "teamId": "s3-badai-selatan", "role": "GOLD", "alt": [], "rating": 82, "starter": true },
+        { "id": "s3-bsl-udan", "personId": "udan", "name": "Udan", "teamId": "s3-badai-selatan", "role": "ROAM", "alt": ["EXP"], "rating": 82, "starter": true },
+        { "id": "s3-bsl-pusaran", "personId": "pusaran", "name": "Pusaran", "teamId": "s3-badai-selatan", "role": "JGL", "alt": ["GOLD"], "rating": 82, "starter": false }
+      ],
+      "coach": { "id": "s3-bsl-coach", "personId": "daeng-rala", "name": "Daeng Rala", "teamId": "s3-badai-selatan", "skill": "world_stage" }
+    },
+    {
+      "id": "s3-gerbong-utara",
+      "orgId": "gerbong-utara",
+      "seasonId": "s3",
+      "name": "Gerbong Utara",
+      "short": "GRU",
+      "region": "Indonesia",
+      "record": { "w": 9, "l": 7 },
+      "players": [
+        { "id": "s3-gru-wesel", "personId": "wesel", "name": "Wesel", "teamId": "s3-gerbong-utara", "role": "EXP", "alt": [], "rating": 90, "starter": true },
+        { "id": "s3-gru-masinis", "personId": "masinis", "name": "Masinis", "teamId": "s3-gerbong-utara", "role": "JGL", "alt": [], "rating": 89, "starter": true },
+        { "id": "s3-gru-relku", "personId": "relku", "name": "Relku", "teamId": "s3-gerbong-utara", "role": "MID", "alt": ["JGL"], "rating": 87, "starter": true },
+        { "id": "s3-gru-sinyall", "personId": "sinyall", "name": "Sinyall", "teamId": "s3-gerbong-utara", "role": "GOLD", "alt": [], "rating": 88, "starter": true },
+        { "id": "s3-gru-klakson", "personId": "klakson", "name": "Klakson", "teamId": "s3-gerbong-utara", "role": "ROAM", "alt": [], "rating": 89, "starter": true },
+        { "id": "s3-gru-jeram", "personId": "jeram", "name": "Jeram", "teamId": "s3-gerbong-utara", "role": "EXP", "alt": [], "rating": 83, "starter": false },
+        { "id": "s3-gru-luwakz", "personId": "luwakz", "name": "Luwakz", "teamId": "s3-gerbong-utara", "role": "ROAM", "alt": [], "rating": 82, "starter": false }
+      ],
+      "coach": { "id": "s3-gru-coach", "personId": "pakde-harjo", "name": "Pakde Harjo", "teamId": "s3-gerbong-utara", "skill": "closer" }
+    },
+    {
+      "id": "s3-bengkel-juara",
+      "orgId": "bengkel-juara",
+      "seasonId": "s3",
+      "name": "Bengkel Juara",
+      "short": "BKJ",
+      "region": "Indonesia",
+      "record": { "w": 10, "l": 6 },
+      "players": [
+        { "id": "s3-bkj-pancaroba", "personId": "pancaroba", "name": "Pancaroba", "teamId": "s3-bengkel-juara", "role": "EXP", "alt": [], "rating": 80, "starter": true },
+        { "id": "s3-bkj-spooring", "personId": "spooring", "name": "Spooring", "teamId": "s3-bengkel-juara", "role": "JGL", "alt": [], "rating": 81, "starter": true },
+        { "id": "s3-bkj-tangki", "personId": "tangki", "name": "Tangki", "teamId": "s3-bengkel-juara", "role": "MID", "alt": [], "rating": 84, "starter": true },
+        { "id": "s3-bkj-ragum", "personId": "ragum", "name": "Ragum", "teamId": "s3-bengkel-juara", "role": "GOLD", "alt": [], "rating": 85, "starter": true },
+        { "id": "s3-bkj-depoo", "personId": "depoo", "name": "Depoo", "teamId": "s3-bengkel-juara", "role": "ROAM", "alt": [], "rating": 86, "starter": true },
+        { "id": "s3-bkj-platina", "personId": "platina", "name": "Platina", "teamId": "s3-bengkel-juara", "role": "GOLD", "alt": [], "rating": 80, "starter": false }
+      ],
+      "coach": { "id": "s3-bkj-coach", "personId": "bang-tigor", "name": "Bang Tigor", "teamId": "s3-bengkel-juara", "skill": "fast_start" }
+    },
+    {
+      "id": "s3-arus-kapuas",
+      "orgId": "arus-kapuas",
+      "seasonId": "s3",
+      "name": "Arus Kapuas",
+      "short": "AKS",
+      "region": "Indonesia",
+      "record": { "w": 6, "l": 10 },
+      "players": [
+        { "id": "s3-aks-lanting", "personId": "lanting", "name": "Lanting", "teamId": "s3-arus-kapuas", "role": "EXP", "alt": [], "rating": 76, "starter": true },
+        { "id": "s3-aks-enggang", "personId": "enggang", "name": "Enggang", "teamId": "s3-arus-kapuas", "role": "JGL", "alt": [], "rating": 78, "starter": true },
+        { "id": "s3-aks-seluang", "personId": "seluang", "name": "Seluang", "teamId": "s3-arus-kapuas", "role": "MID", "alt": [], "rating": 82, "starter": true },
+        { "id": "s3-aks-bekantan", "personId": "bekantan", "name": "Bekantan", "teamId": "s3-arus-kapuas", "role": "GOLD", "alt": [], "rating": 78, "starter": true },
+        { "id": "s3-aks-batang", "personId": "batang", "name": "Batang", "teamId": "s3-arus-kapuas", "role": "ROAM", "alt": ["MID"], "rating": 83, "starter": true },
+        { "id": "s3-aks-jukung", "personId": "jukung", "name": "Jukung", "teamId": "s3-arus-kapuas", "role": "GOLD", "alt": [], "rating": 71, "starter": false }
+      ],
+      "coach": { "id": "s3-aks-coach", "personId": "kang-dirman", "name": "Kang Dirman", "teamId": "s3-arus-kapuas", "skill": "talent_scout" }
+    },
+    {
+      "id": "s3-regu-subuh",
+      "orgId": "regu-subuh",
+      "seasonId": "s3",
+      "name": "Regu Subuh",
+      "short": "RSB",
+      "region": "Indonesia",
+      "record": { "w": 5, "l": 11 },
+      "players": [
+        { "id": "s3-rsb-kentongan", "personId": "kentongan", "name": "Kentongan", "teamId": "s3-regu-subuh", "role": "EXP", "alt": [], "rating": 83, "starter": true },
+        { "id": "s3-rsb-bantalan", "personId": "bantalan", "name": "Bantalan", "teamId": "s3-regu-subuh", "role": "JGL", "alt": [], "rating": 83, "starter": true },
+        { "id": "s3-rsb-cakwe", "personId": "cakwe", "name": "Cakwe", "teamId": "s3-regu-subuh", "role": "MID", "alt": [], "rating": 77, "starter": true },
+        { "id": "s3-rsb-posko", "personId": "posko", "name": "Posko", "teamId": "s3-regu-subuh", "role": "GOLD", "alt": [], "rating": 83, "starter": true },
+        { "id": "s3-rsb-ronda", "personId": "ronda", "name": "Ronda", "teamId": "s3-regu-subuh", "role": "ROAM", "alt": [], "rating": 77, "starter": true },
+        { "id": "s3-rsb-lincak", "personId": "lincak", "name": "Lincak", "teamId": "s3-regu-subuh", "role": "ROAM", "alt": [], "rating": 75, "starter": false }
+      ],
+      "coach": { "id": "s3-rsb-coach", "personId": "cak-sukri", "name": "Cak Sukri", "teamId": "s3-regu-subuh", "skill": "giant_slayer" }
+    },
+    {
+      "id": "s3-layar-samudra",
+      "orgId": "layar-samudra",
+      "seasonId": "s3",
+      "name": "Layar Samudra",
+      "short": "LYS",
+      "region": "Indonesia",
+      "record": { "w": 0, "l": 16 },
+      "players": [
+        { "id": "s3-lys-palungz", "personId": "palungz", "name": "Palungz", "teamId": "s3-layar-samudra", "role": "EXP", "alt": [], "rating": 77, "starter": true },
+        { "id": "s3-lys-tambat", "personId": "tambat", "name": "Tambat", "teamId": "s3-layar-samudra", "role": "JGL", "alt": [], "rating": 78, "starter": true },
+        { "id": "s3-lys-kelasi", "personId": "kelasi", "name": "Kelasi", "teamId": "s3-layar-samudra", "role": "MID", "alt": [], "rating": 74, "starter": true },
+        { "id": "s3-lys-kemudi", "personId": "kemudi", "name": "Kemudi", "teamId": "s3-layar-samudra", "role": "GOLD", "alt": [], "rating": 78, "starter": true },
+        { "id": "s3-lys-tapir", "personId": "tapir", "name": "Tapir", "teamId": "s3-layar-samudra", "role": "ROAM", "alt": [], "rating": 76, "starter": true },
+        { "id": "s3-lys-nahkoda", "personId": "nahkoda", "name": "Nahkoda", "teamId": "s3-layar-samudra", "role": "GOLD", "alt": [], "rating": 74, "starter": false },
+        { "id": "s3-lys-palka", "personId": "palka", "name": "Palka", "teamId": "s3-layar-samudra", "role": "EXP", "alt": [], "rating": 71, "starter": false },
+        { "id": "s3-lys-geladak", "personId": "geladak", "name": "Geladak", "teamId": "s3-layar-samudra", "role": "MID", "alt": ["EXP"], "rating": 73, "starter": false }
+      ],
+      "coach": { "id": "s3-lys-coach", "personId": "uda-rustam", "name": "Uda Rustam", "teamId": "s3-layar-samudra", "skill": null }
+    },
+    {
+      "id": "s3-rimba-tujuh",
+      "orgId": "rimba-tujuh",
+      "seasonId": "s3",
+      "name": "Rimba Tujuh",
+      "short": "RTJ",
+      "region": "Indonesia",
+      "record": { "w": 14, "l": 2 },
+      "players": [
+        { "id": "s3-rtj-meranti", "personId": "meranti", "name": "Meranti", "teamId": "s3-rimba-tujuh", "role": "EXP", "alt": ["MID"], "rating": 88, "starter": true },
+        { "id": "s3-rtj-akar9", "personId": "akar9", "name": "Akar9", "teamId": "s3-rimba-tujuh", "role": "JGL", "alt": [], "rating": 93, "starter": true },
+        { "id": "s3-rtj-landak", "personId": "landak", "name": "Landak", "teamId": "s3-rimba-tujuh", "role": "MID", "alt": [], "rating": 93, "starter": true },
+        { "id": "s3-rtj-trenggil", "personId": "trenggil", "name": "Trenggil", "teamId": "s3-rimba-tujuh", "role": "GOLD", "alt": [], "rating": 91, "starter": true },
+        { "id": "s3-rtj-binturong", "personId": "binturong", "name": "Binturong", "teamId": "s3-rimba-tujuh", "role": "ROAM", "alt": [], "rating": 93, "starter": true },
+        { "id": "s3-rtj-cendawan", "personId": "cendawan", "name": "Cendawan", "teamId": "s3-rimba-tujuh", "role": "MID", "alt": [], "rating": 84, "starter": false },
+        { "id": "s3-rtj-cepluk", "personId": "cepluk", "name": "Cepluk", "teamId": "s3-rimba-tujuh", "role": "JGL", "alt": [], "rating": 86, "starter": false },
+        { "id": "s3-rtj-dongkrak", "personId": "dongkrak", "name": "Dongkrak", "teamId": "s3-rimba-tujuh", "role": "EXP", "alt": [], "rating": 87, "starter": false }
+      ],
+      "coach": { "id": "s3-rtj-coach", "personId": "teh-nining", "name": "Teh Nining", "teamId": "s3-rimba-tujuh", "skill": "bounce_back" }
+    },
+    {
+      "id": "s3-pasar-malam",
+      "orgId": "pasar-malam",
+      "seasonId": "s3",
+      "name": "Pasar Malam",
+      "short": "PSR",
+      "region": "Indonesia",
+      "record": { "w": 10, "l": 6 },
+      "players": [
+        { "id": "s3-psr-lampionz", "personId": "lampionz", "name": "Lampionz", "teamId": "s3-pasar-malam", "role": "EXP", "alt": [], "rating": 83, "starter": true },
+        { "id": "s3-psr-komidi", "personId": "komidi", "name": "Komidi", "teamId": "s3-pasar-malam", "role": "JGL", "alt": [], "rating": 84, "starter": true },
+        { "id": "s3-psr-ketan", "personId": "ketan", "name": "Ketan", "teamId": "s3-pasar-malam", "role": "MID", "alt": [], "rating": 84, "starter": true },
+        { "id": "s3-psr-kelotok", "personId": "kelotok", "name": "Kelotok", "teamId": "s3-pasar-malam", "role": "GOLD", "alt": ["ROAM"], "rating": 83, "starter": true },
+        { "id": "s3-psr-undian", "personId": "undian", "name": "Undian", "teamId": "s3-pasar-malam", "role": "ROAM", "alt": [], "rating": 81, "starter": true },
+        { "id": "s3-psr-topeng", "personId": "topeng", "name": "Topeng", "teamId": "s3-pasar-malam", "role": "EXP", "alt": [], "rating": 77, "starter": false }
+      ],
+      "coach": { "id": "s3-psr-coach", "personId": "mpok-yati", "name": "Mpok Yati", "teamId": "s3-pasar-malam", "skill": "talent_scout" }
+    },
+    {
+      "id": "s3-kelas-sore",
+      "orgId": "kelas-sore",
+      "seasonId": "s3",
+      "name": "Kelas Sore",
+      "short": "KLS",
+      "region": "Indonesia",
+      "record": { "w": 10, "l": 6 },
+      "players": [
+        { "id": "s3-kls-mapel", "personId": "mapel", "name": "Mapel", "teamId": "s3-kelas-sore", "role": "EXP", "alt": [], "rating": 80, "starter": true },
+        { "id": "s3-kls-kapur", "personId": "kapur", "name": "Kapur", "teamId": "s3-kelas-sore", "role": "JGL", "alt": [], "rating": 86, "starter": true },
+        { "id": "s3-kls-osiss", "personId": "osiss", "name": "Osiss", "teamId": "s3-kelas-sore", "role": "MID", "alt": [], "rating": 78, "starter": true },
+        { "id": "s3-kls-ulangan", "personId": "ulangan", "name": "Ulangan", "teamId": "s3-kelas-sore", "role": "GOLD", "alt": [], "rating": 83, "starter": true },
+        { "id": "s3-kls-kunci12", "personId": "kunci12", "name": "Kunci12", "teamId": "s3-kelas-sore", "role": "ROAM", "alt": [], "rating": 86, "starter": true },
+        { "id": "s3-kls-bakwan", "personId": "bakwan", "name": "Bakwan", "teamId": "s3-kelas-sore", "role": "JGL", "alt": [], "rating": 75, "starter": false }
+      ],
+      "coach": { "id": "s3-kls-coach", "personId": "bli-kompiang", "name": "Bli Kompiang", "teamId": "s3-kelas-sore", "skill": "world_stage" }
+    },
+    {
+      "id": "s3-talahib-crew",
+      "orgId": "talahib-crew",
+      "seasonId": "s3",
+      "name": "Talahib Crew",
+      "short": "TLH",
+      "region": "Filipina",
+      "record": null,
+      "players": [
+        { "id": "s3-tlh-salakot", "personId": "salakot", "name": "Salakot", "teamId": "s3-talahib-crew", "role": "EXP", "alt": [], "rating": 86, "starter": true },
+        { "id": "s3-tlh-jeepney", "personId": "jeepney", "name": "Jeepney", "teamId": "s3-talahib-crew", "role": "JGL", "alt": [], "rating": 85, "starter": true },
+        { "id": "s3-tlh-sampayan", "personId": "sampayan", "name": "Sampayan", "teamId": "s3-talahib-crew", "role": "MID", "alt": [], "rating": 83, "starter": true },
+        { "id": "s3-tlh-chinelo", "personId": "chinelo", "name": "Chinelo", "teamId": "s3-talahib-crew", "role": "GOLD", "alt": ["MID"], "rating": 82, "starter": true },
+        { "id": "s3-tlh-banguz", "personId": "banguz", "name": "Banguz", "teamId": "s3-talahib-crew", "role": "ROAM", "alt": [], "rating": 83, "starter": true },
+        { "id": "s3-tlh-tinikling", "personId": "tinikling", "name": "Tinikling", "teamId": "s3-talahib-crew", "role": "JGL", "alt": [], "rating": 82, "starter": false }
+      ],
+      "coach": { "id": "s3-tlh-coach", "personId": "kuya-dencio", "name": "Kuya Dencio", "teamId": "s3-talahib-crew", "skill": "closer" }
+    },
+    {
+      "id": "s3-teluk-wau",
+      "orgId": "teluk-wau",
+      "seasonId": "s3",
+      "name": "Teluk Wau",
+      "short": "TWU",
+      "region": "Malaysia",
+      "record": null,
+      "players": [
+        { "id": "s3-twu-dikir", "personId": "dikir", "name": "Dikir", "teamId": "s3-teluk-wau", "role": "EXP", "alt": [], "rating": 80, "starter": true },
+        { "id": "s3-twu-kelisa", "personId": "kelisa", "name": "Kelisa", "teamId": "s3-teluk-wau", "role": "JGL", "alt": [], "rating": 82, "starter": true },
+        { "id": "s3-twu-cuyito", "personId": "cuyito", "name": "Cuyito", "teamId": "s3-teluk-wau", "role": "MID", "alt": [], "rating": 83, "starter": true },
+        { "id": "s3-twu-cendolz", "personId": "cendolz", "name": "Cendolz", "teamId": "s3-teluk-wau", "role": "GOLD", "alt": ["MID"], "rating": 87, "starter": true },
+        { "id": "s3-twu-fuska7", "personId": "fuska7", "name": "Fuska7", "teamId": "s3-teluk-wau", "role": "ROAM", "alt": [], "rating": 88, "starter": true },
+        { "id": "s3-twu-keropok", "personId": "keropok", "name": "Keropok", "teamId": "s3-teluk-wau", "role": "EXP", "alt": [], "rating": 78, "starter": false }
+      ],
+      "coach": { "id": "s3-twu-coach", "personId": "pakcik-din", "name": "Pakcik Din", "teamId": "s3-teluk-wau", "skill": "steady_hand" }
+    },
+    {
+      "id": "s3-quay-eleven",
+      "orgId": "quay-eleven",
+      "seasonId": "s3",
+      "name": "Quay Eleven",
+      "short": "QEL",
+      "region": "Singapura",
+      "record": null,
+      "players": [
+        { "id": "s3-qel-tekong", "personId": "tekong", "name": "Tekong", "teamId": "s3-quay-eleven", "role": "EXP", "alt": [], "rating": 86, "starter": true },
+        { "id": "s3-qel-tuktuk9", "personId": "tuktuk9", "name": "Tuktuk9", "teamId": "s3-quay-eleven", "role": "JGL", "alt": [], "rating": 88, "starter": true },
+        { "id": "s3-qel-ordlo", "personId": "ordlo", "name": "Ordlo", "teamId": "s3-quay-eleven", "role": "MID", "alt": ["GOLD"], "rating": 82, "starter": true },
+        { "id": "s3-qel-kiasuu", "personId": "kiasuu", "name": "Kiasuu", "teamId": "s3-quay-eleven", "role": "GOLD", "alt": [], "rating": 82, "starter": true },
+        { "id": "s3-qel-hawkrr", "personId": "hawkrr", "name": "Hawkrr", "teamId": "s3-quay-eleven", "role": "ROAM", "alt": [], "rating": 82, "starter": true },
+        { "id": "s3-qel-chopeh", "personId": "chopeh", "name": "Chopeh", "teamId": "s3-quay-eleven", "role": "GOLD", "alt": ["JGL"], "rating": 83, "starter": false }
+      ],
+      "coach": { "id": "s3-qel-coach", "personId": "uncle-seng", "name": "Uncle Seng", "teamId": "s3-quay-eleven", "skill": "giant_slayer" }
+    },
+    {
+      "id": "s3-inle-herons",
+      "orgId": "inle-herons",
+      "seasonId": "s3",
+      "name": "Inle Herons",
+      "short": "INH",
+      "region": "Myanmar",
+      "record": null,
+      "players": [
+        { "id": "s3-inh-ngapi", "personId": "ngapi", "name": "Ngapi", "teamId": "s3-inle-herons", "role": "EXP", "alt": [], "rating": 84, "starter": true },
+        { "id": "s3-inh-thanaka", "personId": "thanaka", "name": "Thanaka", "teamId": "s3-inle-herons", "role": "JGL", "alt": [], "rating": 91, "starter": true },
+        { "id": "s3-inh-hsaung", "personId": "hsaung", "name": "Hsaung", "teamId": "s3-inle-herons", "role": "MID", "alt": [], "rating": 88, "starter": true },
+        { "id": "s3-inh-laphet", "personId": "laphet", "name": "Laphet", "teamId": "s3-inle-herons", "role": "GOLD", "alt": [], "rating": 85, "starter": true },
+        { "id": "s3-inh-ywama", "personId": "ywama", "name": "Ywama", "teamId": "s3-inle-herons", "role": "ROAM", "alt": [], "rating": 90, "starter": true },
+        { "id": "s3-inh-padauk", "personId": "padauk", "name": "Padauk", "teamId": "s3-inle-herons", "role": "GOLD", "alt": [], "rating": 85, "starter": false }
+      ],
+      "coach": { "id": "s3-inh-coach", "personId": "u-thiha", "name": "U Thiha", "teamId": "s3-inle-herons", "skill": "world_stage" }
+    },
+    {
+      "id": "s3-quipu-club",
+      "orgId": "quipu-club",
+      "seasonId": "s3",
+      "name": "Quipu Club",
+      "short": "QPU",
+      "region": "Peru",
+      "record": null,
+      "players": [
+        { "id": "s3-qpu-causaa", "personId": "causaa", "name": "Causaa", "teamId": "s3-quipu-club", "role": "EXP", "alt": [], "rating": 81, "starter": true },
+        { "id": "s3-qpu-pututu", "personId": "pututu", "name": "Pututu", "teamId": "s3-quipu-club", "role": "JGL", "alt": ["ROAM"], "rating": 80, "starter": true },
+        { "id": "s3-qpu-farofaa", "personId": "farofaa", "name": "Farofaa", "teamId": "s3-quipu-club", "role": "MID", "alt": [], "rating": 81, "starter": true },
+        { "id": "s3-qpu-huayno", "personId": "huayno", "name": "Huayno", "teamId": "s3-quipu-club", "role": "GOLD", "alt": ["JGL"], "rating": 84, "starter": true },
+        { "id": "s3-qpu-sbek", "personId": "sbek", "name": "Sbek", "teamId": "s3-quipu-club", "role": "ROAM", "alt": [], "rating": 81, "starter": true },
+        { "id": "s3-qpu-picaron", "personId": "picaron", "name": "Picaron", "teamId": "s3-quipu-club", "role": "JGL", "alt": [], "rating": 78, "starter": false }
+      ],
+      "coach": { "id": "s3-qpu-coach", "personId": "don-eusebio", "name": "Don Eusebio", "teamId": "s3-quipu-club", "skill": "playoff_mode" }
+    },
+    {
+      "id": "s3-songthaew-five",
+      "orgId": "songthaew-five",
+      "seasonId": "s3",
+      "name": "Songthaew Five",
+      "short": "STW",
+      "region": "Thailand",
+      "record": null,
+      "players": [
+        { "id": "s3-stw-krapao", "personId": "krapao", "name": "Krapao", "teamId": "s3-songthaew-five", "role": "EXP", "alt": [], "rating": 86, "starter": true },
+        { "id": "s3-stw-blk52", "personId": "blk52", "name": "Blk52", "teamId": "s3-songthaew-five", "role": "JGL", "alt": [], "rating": 92, "starter": true },
+        { "id": "s3-stw-somtum", "personId": "somtum", "name": "Somtum", "teamId": "s3-songthaew-five", "role": "MID", "alt": ["ROAM"], "rating": 90, "starter": true },
+        { "id": "s3-stw-wairoon", "personId": "wairoon", "name": "Wairoon", "teamId": "s3-songthaew-five", "role": "GOLD", "alt": ["EXP"], "rating": 88, "starter": true },
+        { "id": "s3-stw-namtok", "personId": "namtok", "name": "Namtok", "teamId": "s3-songthaew-five", "role": "ROAM", "alt": [], "rating": 91, "starter": true },
+        { "id": "s3-stw-mohinga", "personId": "mohinga", "name": "Mohinga", "teamId": "s3-songthaew-five", "role": "EXP", "alt": [], "rating": 82, "starter": false }
+      ],
+      "coach": { "id": "s3-stw-coach", "personId": "loong-prasit", "name": "Loong Prasit", "teamId": "s3-songthaew-five", "skill": "bounce_back" }
+    },
+    {
+      "id": "s4-badai-selatan",
+      "orgId": "badai-selatan",
+      "seasonId": "s4",
+      "name": "Badai Selatan",
+      "short": "BSL",
+      "region": "Indonesia",
+      "record": { "w": 7, "l": 9 },
+      "players": [
+        { "id": "s4-bsl-lampionz", "personId": "lampionz", "name": "Lampionz", "teamId": "s4-badai-selatan", "role": "EXP", "alt": [], "rating": 81, "starter": true },
+        { "id": "s4-bsl-lembab", "personId": "lembab", "name": "Lembab", "teamId": "s4-badai-selatan", "role": "JGL", "alt": ["MID"], "rating": 80, "starter": true },
+        { "id": "s4-bsl-lesus", "personId": "lesus", "name": "Lesus", "teamId": "s4-badai-selatan", "role": "MID", "alt": [], "rating": 86, "starter": true },
+        { "id": "s4-bsl-balonku", "personId": "balonku", "name": "Balonku", "teamId": "s4-badai-selatan", "role": "GOLD", "alt": [], "rating": 82, "starter": true },
+        { "id": "s4-bsl-udan", "personId": "udan", "name": "Udan", "teamId": "s4-badai-selatan", "role": "ROAM", "alt": ["EXP"], "rating": 87, "starter": true },
+        { "id": "s4-bsl-toman", "personId": "toman", "name": "Toman", "teamId": "s4-badai-selatan", "role": "ROAM", "alt": [], "rating": 83, "starter": false },
+        { "id": "s4-bsl-mendungz", "personId": "mendungz", "name": "Mendungz", "teamId": "s4-badai-selatan", "role": "GOLD", "alt": [], "rating": 80, "starter": false }
+      ],
+      "coach": { "id": "s4-bsl-coach", "personId": "mas-prapto", "name": "Mas Prapto", "teamId": "s4-badai-selatan", "skill": "steady_hand" }
+    },
+    {
+      "id": "s4-gerbong-utara",
+      "orgId": "gerbong-utara",
+      "seasonId": "s4",
+      "name": "Gerbong Utara",
+      "short": "GRU",
+      "region": "Indonesia",
+      "record": { "w": 6, "l": 10 },
+      "players": [
+        { "id": "s4-gru-wesel", "personId": "wesel", "name": "Wesel", "teamId": "s4-gerbong-utara", "role": "EXP", "alt": [], "rating": 77, "starter": true },
+        { "id": "s4-gru-masinis", "personId": "masinis", "name": "Masinis", "teamId": "s4-gerbong-utara", "role": "JGL", "alt": [], "rating": 81, "starter": true },
+        { "id": "s4-gru-relku", "personId": "relku", "name": "Relku", "teamId": "s4-gerbong-utara", "role": "MID", "alt": ["JGL"], "rating": 77, "starter": true },
+        { "id": "s4-gru-sinyall", "personId": "sinyall", "name": "Sinyall", "teamId": "s4-gerbong-utara", "role": "GOLD", "alt": [], "rating": 81, "starter": true },
+        { "id": "s4-gru-klakson", "personId": "klakson", "name": "Klakson", "teamId": "s4-gerbong-utara", "role": "ROAM", "alt": [], "rating": 80, "starter": true },
+        { "id": "s4-gru-jeram", "personId": "jeram", "name": "Jeram", "teamId": "s4-gerbong-utara", "role": "EXP", "alt": [], "rating": 71, "starter": false },
+        { "id": "s4-gru-luwakz", "personId": "luwakz", "name": "Luwakz", "teamId": "s4-gerbong-utara", "role": "ROAM", "alt": [], "rating": 74, "starter": false }
+      ],
+      "coach": { "id": "s4-gru-coach", "personId": "om-baskoro", "name": "Om Baskoro", "teamId": "s4-gerbong-utara", "skill": "playoff_mode" }
+    },
+    {
+      "id": "s4-bengkel-juara",
+      "orgId": "bengkel-juara",
+      "seasonId": "s4",
+      "name": "Bengkel Juara",
+      "short": "BKJ",
+      "region": "Indonesia",
+      "record": { "w": 2, "l": 14 },
+      "players": [
+        { "id": "s4-bkj-pancaroba", "personId": "pancaroba", "name": "Pancaroba", "teamId": "s4-bengkel-juara", "role": "EXP", "alt": [], "rating": 77, "starter": true },
+        { "id": "s4-bkj-velg", "personId": "velg", "name": "Velg", "teamId": "s4-bengkel-juara", "role": "JGL", "alt": [], "rating": 74, "starter": true },
+        { "id": "s4-bkj-tangki", "personId": "tangki", "name": "Tangki", "teamId": "s4-bengkel-juara", "role": "MID", "alt": [], "rating": 77, "starter": true },
+        { "id": "s4-bkj-platina", "personId": "platina", "name": "Platina", "teamId": "s4-bengkel-juara", "role": "GOLD", "alt": [], "rating": 77, "starter": true },
+        { "id": "s4-bkj-depoo", "personId": "depoo", "name": "Depoo", "teamId": "s4-bengkel-juara", "role": "ROAM", "alt": [], "rating": 78, "starter": true },
+        { "id": "s4-bkj-sandal1", "personId": "sandal1", "name": "Sandal1", "teamId": "s4-bengkel-juara", "role": "GOLD", "alt": [], "rating": 76, "starter": false },
+        { "id": "s4-bkj-tambal", "personId": "tambal", "name": "Tambal", "teamId": "s4-bengkel-juara", "role": "GOLD", "alt": [], "rating": 76, "starter": false },
+        { "id": "s4-bkj-olakan", "personId": "olakan", "name": "Olakan", "teamId": "s4-bengkel-juara", "role": "ROAM", "alt": [], "rating": 70, "starter": false }
+      ],
+      "coach": { "id": "s4-bkj-coach", "personId": "bang-tigor", "name": "Bang Tigor", "teamId": "s4-bengkel-juara", "skill": "fast_start" }
+    },
+    {
+      "id": "s4-arus-kapuas",
+      "orgId": "arus-kapuas",
+      "seasonId": "s4",
+      "name": "Arus Kapuas",
+      "short": "AKS",
+      "region": "Indonesia",
+      "record": { "w": 7, "l": 9 },
+      "players": [
+        { "id": "s4-aks-lanting", "personId": "lanting", "name": "Lanting", "teamId": "s4-arus-kapuas", "role": "EXP", "alt": [], "rating": 84, "starter": true },
+        { "id": "s4-aks-enggang", "personId": "enggang", "name": "Enggang", "teamId": "s4-arus-kapuas", "role": "JGL", "alt": [], "rating": 82, "starter": true },
+        { "id": "s4-aks-seluang", "personId": "seluang", "name": "Seluang", "teamId": "s4-arus-kapuas", "role": "MID", "alt": [], "rating": 85, "starter": true },
+        { "id": "s4-aks-bekantan", "personId": "bekantan", "name": "Bekantan", "teamId": "s4-arus-kapuas", "role": "GOLD", "alt": [], "rating": 83, "starter": true },
+        { "id": "s4-aks-batang", "personId": "batang", "name": "Batang", "teamId": "s4-arus-kapuas", "role": "ROAM", "alt": ["MID"], "rating": 87, "starter": true },
+        { "id": "s4-aks-jukung", "personId": "jukung", "name": "Jukung", "teamId": "s4-arus-kapuas", "role": "GOLD", "alt": [], "rating": 83, "starter": false }
+      ],
+      "coach": { "id": "s4-aks-coach", "personId": "uda-rustam", "name": "Uda Rustam", "teamId": "s4-arus-kapuas", "skill": "bounce_back" }
+    },
+    {
+      "id": "s4-regu-subuh",
+      "orgId": "regu-subuh",
+      "seasonId": "s4",
+      "name": "Regu Subuh",
+      "short": "RSB",
+      "region": "Indonesia",
+      "record": { "w": 9, "l": 7 },
+      "players": [
+        { "id": "s4-rsb-kentongan", "personId": "kentongan", "name": "Kentongan", "teamId": "s4-regu-subuh", "role": "EXP", "alt": [], "rating": 82, "starter": true },
+        { "id": "s4-rsb-bantalan", "personId": "bantalan", "name": "Bantalan", "teamId": "s4-regu-subuh", "role": "JGL", "alt": [], "rating": 86, "starter": true },
+        { "id": "s4-rsb-cakwe", "personId": "cakwe", "name": "Cakwe", "teamId": "s4-regu-subuh", "role": "MID", "alt": [], "rating": 80, "starter": true },
+        { "id": "s4-rsb-posko", "personId": "posko", "name": "Posko", "teamId": "s4-regu-subuh", "role": "GOLD", "alt": [], "rating": 84, "starter": true },
+        { "id": "s4-rsb-ronda", "personId": "ronda", "name": "Ronda", "teamId": "s4-regu-subuh", "role": "ROAM", "alt": [], "rating": 85, "starter": true },
+        { "id": "s4-rsb-lincak", "personId": "lincak", "name": "Lincak", "teamId": "s4-regu-subuh", "role": "ROAM", "alt": [], "rating": 77, "starter": false },
+        { "id": "s4-rsb-undian", "personId": "undian", "name": "Undian", "teamId": "s4-regu-subuh", "role": "ROAM", "alt": [], "rating": 76, "starter": false }
+      ],
+      "coach": { "id": "s4-rsb-coach", "personId": "bu-ratih", "name": "Bu Ratih", "teamId": "s4-regu-subuh", "skill": null }
+    },
+    {
+      "id": "s4-layar-samudra",
+      "orgId": "layar-samudra",
+      "seasonId": "s4",
+      "name": "Layar Samudra",
+      "short": "LYS",
+      "region": "Indonesia",
+      "record": { "w": 7, "l": 9 },
+      "players": [
+        { "id": "s4-lys-palka", "personId": "palka", "name": "Palka", "teamId": "s4-layar-samudra", "role": "EXP", "alt": [], "rating": 78, "starter": true },
+        { "id": "s4-lys-tambat", "personId": "tambat", "name": "Tambat", "teamId": "s4-layar-samudra", "role": "JGL", "alt": [], "rating": 78, "starter": true },
+        { "id": "s4-lys-kelasi", "personId": "kelasi", "name": "Kelasi", "teamId": "s4-layar-samudra", "role": "MID", "alt": [], "rating": 82, "starter": true },
+        { "id": "s4-lys-kemudi", "personId": "kemudi", "name": "Kemudi", "teamId": "s4-layar-samudra", "role": "GOLD", "alt": [], "rating": 83, "starter": true },
+        { "id": "s4-lys-tapir", "personId": "tapir", "name": "Tapir", "teamId": "s4-layar-samudra", "role": "ROAM", "alt": [], "rating": 81, "starter": true },
+        { "id": "s4-lys-nahkoda", "personId": "nahkoda", "name": "Nahkoda", "teamId": "s4-layar-samudra", "role": "GOLD", "alt": [], "rating": 75, "starter": false }
+      ],
+      "coach": { "id": "s4-lys-coach", "personId": "mbak-lastri", "name": "Mbak Lastri", "teamId": "s4-layar-samudra", "skill": "steady_hand" }
+    },
+    {
+      "id": "s4-rimba-tujuh",
+      "orgId": "rimba-tujuh",
+      "seasonId": "s4",
+      "name": "Rimba Tujuh",
+      "short": "RTJ",
+      "region": "Indonesia",
+      "record": { "w": 13, "l": 3 },
+      "players": [
+        { "id": "s4-rtj-meranti", "personId": "meranti", "name": "Meranti", "teamId": "s4-rimba-tujuh", "role": "EXP", "alt": ["MID"], "rating": 83, "starter": true },
+        { "id": "s4-rtj-belukar", "personId": "belukar", "name": "Belukar", "teamId": "s4-rimba-tujuh", "role": "JGL", "alt": ["EXP"], "rating": 89, "starter": true },
+        { "id": "s4-rtj-landak", "personId": "landak", "name": "Landak", "teamId": "s4-rimba-tujuh", "role": "MID", "alt": [], "rating": 85, "starter": true },
+        { "id": "s4-rtj-trenggil", "personId": "trenggil", "name": "Trenggil", "teamId": "s4-rimba-tujuh", "role": "GOLD", "alt": [], "rating": 87, "starter": true },
+        { "id": "s4-rtj-binturong", "personId": "binturong", "name": "Binturong", "teamId": "s4-rimba-tujuh", "role": "ROAM", "alt": [], "rating": 85, "starter": true },
+        { "id": "s4-rtj-cendawan", "personId": "cendawan", "name": "Cendawan", "teamId": "s4-rimba-tujuh", "role": "MID", "alt": [], "rating": 81, "starter": false },
+        { "id": "s4-rtj-dongkrak", "personId": "dongkrak", "name": "Dongkrak", "teamId": "s4-rimba-tujuh", "role": "EXP", "alt": [], "rating": 86, "starter": false },
+        { "id": "s4-rtj-tenggiri", "personId": "tenggiri", "name": "Tenggiri", "teamId": "s4-rimba-tujuh", "role": "ROAM", "alt": [], "rating": 79, "starter": false }
+      ],
+      "coach": { "id": "s4-rtj-coach", "personId": "pakde-harjo", "name": "Pakde Harjo", "teamId": "s4-rimba-tujuh", "skill": "closer" }
+    },
+    {
+      "id": "s4-pasar-malam",
+      "orgId": "pasar-malam",
+      "seasonId": "s4",
+      "name": "Pasar Malam",
+      "short": "PSR",
+      "region": "Indonesia",
+      "record": { "w": 12, "l": 4 },
+      "players": [
+        { "id": "s4-psr-topeng", "personId": "topeng", "name": "Topeng", "teamId": "s4-pasar-malam", "role": "EXP", "alt": [], "rating": 94, "starter": true },
+        { "id": "s4-psr-komidi", "personId": "komidi", "name": "Komidi", "teamId": "s4-pasar-malam", "role": "JGL", "alt": [], "rating": 89, "starter": true },
+        { "id": "s4-psr-bianglala", "personId": "bianglala", "name": "Bianglala", "teamId": "s4-pasar-malam", "role": "MID", "alt": ["EXP"], "rating": 93, "starter": true },
+        { "id": "s4-psr-harumanis", "personId": "harumanis", "name": "Harumanis", "teamId": "s4-pasar-malam", "role": "GOLD", "alt": [], "rating": 86, "starter": true },
+        { "id": "s4-psr-jangkar", "personId": "jangkar", "name": "Jangkar", "teamId": "s4-pasar-malam", "role": "ROAM", "alt": [], "rating": 93, "starter": true },
+        { "id": "s4-psr-kaleng3", "personId": "kaleng3", "name": "Kaleng3", "teamId": "s4-pasar-malam", "role": "ROAM", "alt": ["EXP"], "rating": 85, "starter": false },
+        { "id": "s4-psr-wayahe", "personId": "wayahe", "name": "Wayahe", "teamId": "s4-pasar-malam", "role": "GOLD", "alt": ["EXP"], "rating": 89, "starter": false }
+      ],
+      "coach": { "id": "s4-psr-coach", "personId": "mpok-yati", "name": "Mpok Yati", "teamId": "s4-pasar-malam", "skill": "talent_scout" }
+    },
+    {
+      "id": "s4-kelas-sore",
+      "orgId": "kelas-sore",
+      "seasonId": "s4",
+      "name": "Kelas Sore",
+      "short": "KLS",
+      "region": "Indonesia",
+      "record": { "w": 9, "l": 7 },
+      "players": [
+        { "id": "s4-kls-mapel", "personId": "mapel", "name": "Mapel", "teamId": "s4-kelas-sore", "role": "EXP", "alt": [], "rating": 83, "starter": true },
+        { "id": "s4-kls-bakwan", "personId": "bakwan", "name": "Bakwan", "teamId": "s4-kelas-sore", "role": "JGL", "alt": [], "rating": 88, "starter": true },
+        { "id": "s4-kls-bolpen", "personId": "bolpen", "name": "Bolpen", "teamId": "s4-kelas-sore", "role": "MID", "alt": [], "rating": 83, "starter": true },
+        { "id": "s4-kls-ulangan", "personId": "ulangan", "name": "Ulangan", "teamId": "s4-kelas-sore", "role": "GOLD", "alt": [], "rating": 83, "starter": true },
+        { "id": "s4-kls-kunci12", "personId": "kunci12", "name": "Kunci12", "teamId": "s4-kelas-sore", "role": "ROAM", "alt": [], "rating": 89, "starter": true },
+        { "id": "s4-kls-wisuda", "personId": "wisuda", "name": "Wisuda", "teamId": "s4-kelas-sore", "role": "ROAM", "alt": ["EXP"], "rating": 82, "starter": false },
+        { "id": "s4-kls-penghapus", "personId": "penghapus", "name": "Penghapus", "teamId": "s4-kelas-sore", "role": "ROAM", "alt": [], "rating": 82, "starter": false }
+      ],
+      "coach": { "id": "s4-kls-coach", "personId": "bli-kompiang", "name": "Bli Kompiang", "teamId": "s4-kelas-sore", "skill": "world_stage" }
+    },
+    {
+      "id": "s4-talahib-crew",
+      "orgId": "talahib-crew",
+      "seasonId": "s4",
+      "name": "Talahib Crew",
+      "short": "TLH",
+      "region": "Filipina",
+      "record": null,
+      "players": [
+        { "id": "s4-tlh-salakot", "personId": "salakot", "name": "Salakot", "teamId": "s4-talahib-crew", "role": "EXP", "alt": [], "rating": 87, "starter": true },
+        { "id": "s4-tlh-tinikling", "personId": "tinikling", "name": "Tinikling", "teamId": "s4-talahib-crew", "role": "JGL", "alt": [], "rating": 92, "starter": true },
+        { "id": "s4-tlh-cuyito", "personId": "cuyito", "name": "Cuyito", "teamId": "s4-talahib-crew", "role": "MID", "alt": [], "rating": 91, "starter": true },
+        { "id": "s4-tlh-chinelo", "personId": "chinelo", "name": "Chinelo", "teamId": "s4-talahib-crew", "role": "GOLD", "alt": ["MID"], "rating": 85, "starter": true },
+        { "id": "s4-tlh-banguz", "personId": "banguz", "name": "Banguz", "teamId": "s4-talahib-crew", "role": "ROAM", "alt": [], "rating": 87, "starter": true },
+        { "id": "s4-tlh-kalamansi", "personId": "kalamansi", "name": "Kalamansi", "teamId": "s4-talahib-crew", "role": "GOLD", "alt": ["ROAM"], "rating": 87, "starter": false }
+      ],
+      "coach": { "id": "s4-tlh-coach", "personId": "kuya-dencio", "name": "Kuya Dencio", "teamId": "s4-talahib-crew", "skill": "closer" }
+    },
+    {
+      "id": "s4-teluk-wau",
+      "orgId": "teluk-wau",
+      "seasonId": "s4",
+      "name": "Teluk Wau",
+      "short": "TWU",
+      "region": "Malaysia",
+      "record": null,
+      "players": [
+        { "id": "s4-twu-dikir", "personId": "dikir", "name": "Dikir", "teamId": "s4-teluk-wau", "role": "EXP", "alt": [], "rating": 81, "starter": true },
+        { "id": "s4-twu-kelisa", "personId": "kelisa", "name": "Kelisa", "teamId": "s4-teluk-wau", "role": "JGL", "alt": [], "rating": 88, "starter": true },
+        { "id": "s4-twu-lejuu", "personId": "lejuu", "name": "Lejuu", "teamId": "s4-teluk-wau", "role": "MID", "alt": [], "rating": 86, "starter": true },
+        { "id": "s4-twu-laphet", "personId": "laphet", "name": "Laphet", "teamId": "s4-teluk-wau", "role": "GOLD", "alt": [], "rating": 85, "starter": true },
+        { "id": "s4-twu-hawkrr", "personId": "hawkrr", "name": "Hawkrr", "teamId": "s4-teluk-wau", "role": "ROAM", "alt": [], "rating": 82, "starter": true },
+        { "id": "s4-twu-keropok", "personId": "keropok", "name": "Keropok", "teamId": "s4-teluk-wau", "role": "EXP", "alt": [], "rating": 78, "starter": false }
+      ],
+      "coach": { "id": "s4-twu-coach", "personId": "pakcik-din", "name": "Pakcik Din", "teamId": "s4-teluk-wau", "skill": "steady_hand" }
+    },
+    {
+      "id": "s4-quay-eleven",
+      "orgId": "quay-eleven",
+      "seasonId": "s4",
+      "name": "Quay Eleven",
+      "short": "QEL",
+      "region": "Singapura",
+      "record": null,
+      "players": [
+        { "id": "s4-qel-tekong", "personId": "tekong", "name": "Tekong", "teamId": "s4-quay-eleven", "role": "EXP", "alt": [], "rating": 83, "starter": true },
+        { "id": "s4-qel-tuktuk9", "personId": "tuktuk9", "name": "Tuktuk9", "teamId": "s4-quay-eleven", "role": "JGL", "alt": [], "rating": 82, "starter": true },
+        { "id": "s4-qel-ordlo", "personId": "ordlo", "name": "Ordlo", "teamId": "s4-quay-eleven", "role": "MID", "alt": ["GOLD"], "rating": 85, "starter": true },
+        { "id": "s4-qel-kiasuu", "personId": "kiasuu", "name": "Kiasuu", "teamId": "s4-quay-eleven", "role": "GOLD", "alt": [], "rating": 84, "starter": true },
+        { "id": "s4-qel-tissue1", "personId": "tissue1", "name": "Tissue1", "teamId": "s4-quay-eleven", "role": "ROAM", "alt": ["JGL"], "rating": 83, "starter": true },
+        { "id": "s4-qel-satayy", "personId": "satayy", "name": "Satayy", "teamId": "s4-quay-eleven", "role": "EXP", "alt": [], "rating": 80, "starter": false }
+      ],
+      "coach": { "id": "s4-qel-coach", "personId": "uncle-seng", "name": "Uncle Seng", "teamId": "s4-quay-eleven", "skill": "giant_slayer" }
+    },
+    {
+      "id": "s4-inle-herons",
+      "orgId": "inle-herons",
+      "seasonId": "s4",
+      "name": "Inle Herons",
+      "short": "INH",
+      "region": "Myanmar",
+      "record": null,
+      "players": [
+        { "id": "s4-inh-longyi", "personId": "longyi", "name": "Longyi", "teamId": "s4-inle-herons", "role": "EXP", "alt": [], "rating": 84, "starter": true },
+        { "id": "s4-inh-thanaka", "personId": "thanaka", "name": "Thanaka", "teamId": "s4-inle-herons", "role": "JGL", "alt": [], "rating": 89, "starter": true },
+        { "id": "s4-inh-hsaung", "personId": "hsaung", "name": "Hsaung", "teamId": "s4-inle-herons", "role": "MID", "alt": [], "rating": 83, "starter": true },
+        { "id": "s4-inh-makrut", "personId": "makrut", "name": "Makrut", "teamId": "s4-inle-herons", "role": "GOLD", "alt": [], "rating": 83, "starter": true },
+        { "id": "s4-inh-fuska7", "personId": "fuska7", "name": "Fuska7", "teamId": "s4-inle-herons", "role": "ROAM", "alt": [], "rating": 84, "starter": true },
+        { "id": "s4-inh-kariton", "personId": "kariton", "name": "Kariton", "teamId": "s4-inle-herons", "role": "GOLD", "alt": ["ROAM"], "rating": 83, "starter": false }
+      ],
+      "coach": { "id": "s4-inh-coach", "personId": "u-thiha", "name": "U Thiha", "teamId": "s4-inle-herons", "skill": "world_stage" }
+    },
+    {
+      "id": "s4-tonle-nine",
+      "orgId": "tonle-nine",
+      "seasonId": "s4",
+      "name": "Tonle Nine",
+      "short": "TNL",
+      "region": "Kamboja",
+      "record": null,
+      "players": [
+        { "id": "s4-tnl-romdoul", "personId": "romdoul", "name": "Romdoul", "teamId": "s4-tonle-nine", "role": "EXP", "alt": ["ROAM"], "rating": 82, "starter": true },
+        { "id": "s4-tnl-samlor", "personId": "samlor", "name": "Samlor", "teamId": "s4-tonle-nine", "role": "JGL", "alt": [], "rating": 79, "starter": true },
+        { "id": "s4-tnl-koulen", "personId": "koulen", "name": "Koulen", "teamId": "s4-tonle-nine", "role": "MID", "alt": [], "rating": 84, "starter": true },
+        { "id": "s4-tnl-krama", "personId": "krama", "name": "Krama", "teamId": "s4-tonle-nine", "role": "GOLD", "alt": [], "rating": 85, "starter": true },
+        { "id": "s4-tnl-combi", "personId": "combi", "name": "Combi", "teamId": "s4-tonle-nine", "role": "ROAM", "alt": [], "rating": 82, "starter": true },
+        { "id": "s4-tnl-numpang", "personId": "numpang", "name": "Numpang", "teamId": "s4-tonle-nine", "role": "EXP", "alt": [], "rating": 77, "starter": false }
+      ],
+      "coach": { "id": "s4-tnl-coach", "personId": "lok-vuthy", "name": "Lok Vuthy", "teamId": "s4-tonle-nine", "skill": "talent_scout" }
+    },
+    {
+      "id": "s4-cerrado-azul",
+      "orgId": "cerrado-azul",
+      "seasonId": "s4",
+      "name": "Cerrado Azul",
+      "short": "CRZ",
+      "region": "Brasil",
+      "record": null,
+      "players": [
+        { "id": "s4-crz-cocada", "personId": "cocada", "name": "Cocada", "teamId": "s4-cerrado-azul", "role": "EXP", "alt": [], "rating": 91, "starter": true },
+        { "id": "s4-crz-jabuti", "personId": "jabuti", "name": "Jabuti", "teamId": "s4-cerrado-azul", "role": "JGL", "alt": [], "rating": 89, "starter": true },
+        { "id": "s4-crz-pacoca", "personId": "pacoca", "name": "Pacoca", "teamId": "s4-cerrado-azul", "role": "MID", "alt": [], "rating": 91, "starter": true },
+        { "id": "s4-crz-mutirao", "personId": "mutirao", "name": "Mutirao", "teamId": "s4-cerrado-azul", "role": "GOLD", "alt": [], "rating": 88, "starter": true },
+        { "id": "s4-crz-cuica", "personId": "cuica", "name": "Cuica", "teamId": "s4-cerrado-azul", "role": "ROAM", "alt": [], "rating": 88, "starter": true },
+        { "id": "s4-crz-tucupi", "personId": "tucupi", "name": "Tucupi", "teamId": "s4-cerrado-azul", "role": "EXP", "alt": [], "rating": 82, "starter": false }
+      ],
+      "coach": { "id": "s4-crz-coach", "personId": "seu-zeca", "name": "Seu Zeca", "teamId": "s4-cerrado-azul", "skill": "fast_start" }
+    }
+  ]
 }

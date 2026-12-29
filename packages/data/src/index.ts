@@ -1,3 +1,2 @@
-import * as z from "zod"
-
-export const Catalog = z.object({ schema: z.literal(1), value: z.number() })
+export { type CatalogFile, CatalogSchema } from "./schema.ts"
+export { type CatalogProblem, type Validation, validateCatalog } from "./validate.ts"

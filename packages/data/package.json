@@ -9,7 +9,8 @@
     "./sample.json": "./catalogs/sample.json"
   },
   "scripts": {
-    "generate": "node src/cli.ts"
+    "generate": "node src/cli.ts generate",
+    "validate": "node src/cli.ts validate"
   },
   "dependencies": {
     "@moonrise/engine": "workspace:*",
