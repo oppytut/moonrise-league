@@ -39,3 +39,78 @@ The path is relative to `packages/data`. Each problem is printed as `file:line p
 - List a new team in `teamIds` or `inviteeIds` of its season, otherwise it never plays.
 
 `pnpm --filter @moonrise/data generate <file>` writes the original generated sample to a file; without a file it prints it. Do not point it at `sample.json` unless you want to lose the edits made there.
+
+## Real data: the gate
+
+The code accepts a catalog with `"kind": "real"`, but this folder holds none. This section says when one may be added. It is our reading of the terms on 29 December 2026, not legal advice.
+
+### What the source allows
+
+- Liquipedia text is CC BY-SA 3.0 and needs attribution.
+- Its [API terms of use](https://liquipedia.net/api-terms-of-use) say that the MediaWiki API is for editing Liquipedia: "Use of the API for non-editing purposes is not supported". Scraping HTML pages is "completely disallowed". An archived copy from 5 October 2026 was more permissive; the current text applies.
+- Other uses go through the [LiquipediaDB API](https://liquipedia.net/api). Its free plan covers open-source, non-commercial public websites, needs approval, and is usually limited in time.
+- We found no clause about publishing the result as a static file. An application must therefore ask for exactly that, and must mention the planned phone apps.
+
+### When real data may be committed
+
+One of these two must be true:
+
+1. The owner of this repository has written approval that names a static JSON file in a public repository, saved as `packages/data/PERMISSION.md`. That file does not exist today.
+2. Contributors typed the entries by hand, and each team has its `sourceUrl`.
+
+Today you may:
+
+- edit the invented teams and players in `sample.json`;
+- type real entries by hand into a separate catalog of kind `real`, and name the page you read as the `sourceUrl` of the team.
+
+Today you may not:
+
+- add data that a script, a scraper or an API call collected;
+- add a real team without its `sourceUrl`, or put real names in `sample.json`;
+- add photos or logos, from any source: they have separate rights.
+
+### What a real entry looks like
+
+The top of the file names the license and the credit, which the app shows under "Tentang":
+
+```json
+"kind": "real",
+"license": "CC-BY-SA-3.0",
+"attribution": "Data tim dan pemain dari Liquipedia, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/), diketik ulang oleh kontributor.",
+```
+
+Each entry in `teams` has the same fields as in the sample, plus `sourceUrl`, the page the entry was typed from. The names and the address here are invented, and the list is cut to one player; a full entry needs 5 starters and 1 to 5 reserves:
+
+```json
+{
+  "id": "s1-contoh-timur",
+  "orgId": "contoh-timur",
+  "seasonId": "s1",
+  "name": "Contoh Timur",
+  "short": "CTM",
+  "region": "Indonesia",
+  "sourceUrl": "https://example.org/contoh-timur",
+  "record": { "w": 8, "l": 6 },
+  "players": [
+    {
+      "id": "s1-ctm-satu",
+      "personId": "satu",
+      "name": "Satu",
+      "teamId": "s1-contoh-timur",
+      "role": "EXP",
+      "alt": [],
+      "rating": 80,
+      "starter": true
+    }
+  ],
+  "coach": { "id": "s1-ctm-coach", "personId": "tujuh", "name": "Tujuh", "teamId": "s1-contoh-timur", "skill": null }
+}
+```
+
+`validate` rejects a real catalog without `attribution`, with another `license`, or with a team that has no `sourceUrl`. It cannot tell how the data was collected, so a reviewer has to ask.
+
+### License of real data, and the apps
+
+- Real data keeps CC BY-SA 3.0 in its own file. It cannot be relicensed under the AGPL, and it must not be mixed into the CC0 sample.
+- CC BY-SA also forbids technical measures that restrict the data. The app store permission in `LICENSE-EXCEPTIONS.md` covers our code only and cannot lift that. Store apps therefore keep the invented catalog until this question is cleared.
+- Adding a real file does not change the game: the web app loads the file named in `apps/web/src/catalog.ts`, which is `sample.json`. Changing that is a separate decision of the owner.
