@@ -116,12 +116,20 @@ function byId<T extends { readonly id: string }>(items: readonly T[], id: string
   return required(item, `id ${id}`)
 }
 
-function findStarter(catalog: Catalog, playerId: string): PlayerEntry & Pick<TeamSeason, "orgId"> {
-  for (const team of catalog.teams) {
-    const player = team.players.find((entry) => entry.id === playerId)
-    if (player !== undefined) return { ...player, orgId: team.orgId }
+type Starter = PlayerEntry & Pick<TeamSeason, "orgId">
+
+const starterIndex = new WeakMap<Catalog, ReadonlyMap<string, Starter>>()
+
+function findStarter(catalog: Catalog, playerId: string): Starter {
+  let index = starterIndex.get(catalog)
+  if (index === undefined) {
+    const entries = catalog.teams.flatMap(({ orgId, players }) =>
+      players.map((player) => [player.id, { ...player, orgId }] as const),
+    )
+    index = new Map(entries)
+    starterIndex.set(catalog, index)
   }
-  throw new RangeError(`unknown player ${playerId}`)
+  return required(index.get(playerId), `player ${playerId}`)
 }
 
 function coachingOf(coachId: string, catalog: Catalog): Coaching {
