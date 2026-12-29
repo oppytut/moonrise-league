@@ -39,8 +39,13 @@ async function seconds(page: Page): Promise<number> {
 
 async function open(page: Page, query = "", hasFakeClock = false) {
   await page.goto(`/${query}#/dev-ui/broadcast`)
-  // Suspense waits on timers, which only move when a fake clock is run.
-  if (hasFakeClock) await runUntil(page, () => screen(page).isVisible(), 50, 5000)
+  // Suspense waits on timers, which only move when a fake clock is run; loading the code takes real time.
+  if (hasFakeClock) {
+    await expect(async () => {
+      await page.clock.runFor(50)
+      expect(await screen(page).isVisible()).toBe(true)
+    }).toPass({ intervals: [20], timeout: 20_000 })
+  }
   await expect(screen(page)).toBeVisible()
   await page.evaluate(() => document.fonts.ready)
 }

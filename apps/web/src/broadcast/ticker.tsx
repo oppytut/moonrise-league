@@ -1,5 +1,5 @@
 import type { Highlight } from "@moonrise/engine"
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useLayoutEffect, useRef, useState } from "react"
 import { broadcastCopy as copy } from "../copy/id/broadcast.ts"
 
 const ANNOUNCE_GAP_MS = 3000
@@ -9,6 +9,10 @@ const BANNER_MS = 1200
 function Announcer({ line }: { line: string }) {
   const [spoken, setSpoken] = useState("")
   const spokenAt = useRef(Number.NEGATIVE_INFINITY)
+  // The gap counts from when the line reached the page, which on a slow device is later than the timer.
+  useLayoutEffect(() => {
+    if (spoken) spokenAt.current = performance.now()
+  }, [spoken])
   useEffect(() => {
     const wait = spokenAt.current + ANNOUNCE_GAP_MS - performance.now()
     const timer = setTimeout(
