@@ -5,7 +5,7 @@ type Side = 0 | 1
 type Tone = GameResult["tone"]
 type Range = readonly [min: number, max: number]
 type LineupRatings = Readonly<Record<Role, number>>
-type Kill = Pick<Extract<GameEvent, { k: "kill" }>, "killer" | "victim" | "assists">
+type Kill = Pick<Extract<GameEvent, { k: "kill" }>, "side" | "killer" | "victim" | "assists">
 
 interface Choice<T> {
   readonly value: T
@@ -20,8 +20,7 @@ interface ToneRules {
 
 interface FightPlan {
   readonly winner: Side
-  readonly strong: readonly Kill[]
-  readonly weak: readonly Kill[]
+  readonly kills: readonly Kill[]
 }
 
 interface Fight {
@@ -68,7 +67,6 @@ const TONES: Readonly<Record<Tone, ToneRules>> = {
 }
 const KILL_WEIGHT: LineupRatings = { EXP: 13, JGL: 28, MID: 22, GOLD: 30, ROAM: 7 }
 const ASSIST_PERCENT: LineupRatings = { EXP: 45, JGL: 50, MID: 60, GOLD: 40, ROAM: 75 }
-const VICTIMS: readonly Choice<Role>[] = ROLES.map((value) => ({ value, weight: 1 }))
 const FIGHT_SIZES: readonly Choice<number>[] = [
   { value: 1, weight: 34 },
   { value: 2, weight: 38 },
@@ -123,16 +121,34 @@ function killerChoices(ratings: LineupRatings): Choice<Role>[] {
   return ROLES.map((role) => ({ value: role, weight: KILL_WEIGHT[role] * Math.max(1, ratings[role] - 50) }))
 }
 
-function drawKills(rng: Stream, count: number, killers: readonly Choice<Role>[]): Kill[] {
-  const carry = count >= 3 && rng.int(100) < CARRY_PERCENT ? weighted(rng, killers) : null
-  const kills: Kill[] = []
-  let alive = VICTIMS
-  for (let i = 0; i < count; i++) {
-    const killer = (carry ?? weighted(rng, killers)).value
-    const victim = weighted(rng, alive)
-    alive = alive.filter((choice) => choice !== victim)
+function drawKills(
+  rng: Stream,
+  winner: Side,
+  counts: Readonly<Record<"strong" | "weak", number>>,
+  killers: readonly [readonly Choice<Role>[], readonly Choice<Role>[]],
+): Kill[] {
+  const drawCarry = (side: Side): Role | null => {
+    const count = side === winner ? counts.strong : counts.weak
+    return count >= 3 && rng.int(100) < CARRY_PERCENT ? weighted(rng, killers[side]).value : null
+  }
+  const carries = [drawCarry(0), drawCarry(1)] as const
+  const alive: [readonly Role[], readonly Role[]] = [ROLES, ROLES]
+  const drawKill = (side: Side): Kill => {
+    const foe = other(side)
+    const living = killers[side].filter((choice) => alive[side].includes(choice.value))
+    const killer = carries[side] ?? weighted(rng, living).value
+    const spared = alive[foe].filter((role) => role !== carries[foe])
+    const targets = spared.length > 0 ? spared : alive[foe]
+    const victim = targets[rng.int(targets.length)]
+    if (victim === undefined) throw new RangeError("victim draw outside the living players")
+    alive[foe] = alive[foe].filter((role) => role !== victim)
     const assists = ROLES.filter((mate) => mate !== killer && rng.int(100) < ASSIST_PERCENT[mate])
-    kills.push({ killer, victim: victim.value, assists })
+    return { side, killer, victim, assists }
+  }
+  const kills: Kill[] = []
+  for (let i = 0; i < counts.strong; i++) {
+    if (i < counts.weak) kills.push(drawKill(other(winner)))
+    kills.push(drawKill(winner))
   }
   return kills
 }
@@ -146,11 +162,7 @@ function planFights(rng: Stream, input: StoryInput, tone: ToneRules): FightPlan[
     const winner = won ? input.winner : other(input.winner)
     const strong = i === 0 ? 1 : weighted(rng, FIGHT_SIZES).value
     const weak = i === 0 ? 0 : rng.int(strong)
-    plans.push({
-      winner,
-      strong: drawKills(rng, strong, killers[winner]),
-      weak: drawKills(rng, weak, killers[other(winner)]),
-    })
+    plans.push({ winner, kills: drawKills(rng, winner, { strong, weak }, killers) })
   }
   return plans
 }
@@ -158,21 +170,16 @@ function planFights(rng: Stream, input: StoryInput, tone: ToneRules): FightPlan[
 function scheduleFights(rng: Stream, plans: readonly FightPlan[], seconds: number): Fight[] {
   const first = between(rng, FIRST_FIGHT)
   const span = seconds - LAST_FIGHT_BEFORE_END - first
-  return plans.map(({ winner, strong, weak }, fight) => {
+  return plans.map(({ winner, kills }, fight) => {
     let end = first + Math.floor((span * fight) / (plans.length - 1))
-    const events: GameEvent[] = []
-    const add = (side: Side, { killer, victim, assists }: Kill) => {
-      if (events.length > 0) end += between(rng, KILL_GAP)
-      events.push({ k: "kill", at: end, fight, side, killer, victim, assists })
-    }
-    strong.forEach((kill, i) => {
-      const earlier = weak[i]
-      if (earlier) add(other(winner), earlier)
-      add(winner, kill)
+    const events = kills.map((kill, i): GameEvent => {
+      if (i > 0) end += between(rng, KILL_GAP)
+      return { k: "kill", at: end, fight, ...kill }
     })
     return { winner, end, events }
   })
 }
+
 function objectiveTimes(rng: Stream, { first, gap }: Objective, until: number): number[] {
   const times: number[] = []
   for (let at = between(rng, first); at <= until; at += between(rng, gap)) times.push(at)

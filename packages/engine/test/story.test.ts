@@ -87,7 +87,10 @@ function brokenFightRules(kills: readonly Kill[]): string[] {
     broken.push("a victim dies at most once per fight")
   if (kills.some((kill, i) => kill.side !== (i < 2 * few && i % 2 === 0 ? 1 - winner : winner)))
     broken.push("sides take turns, the side with fewer kills first")
+  const dead = new Set<string>()
   for (const kill of kills) {
+    if (dead.has(`${kill.side}${kill.killer}`)) broken.push("a dead player does not kill")
+    dead.add(`${1 - kill.side}${kill.victim}`)
     if (kill.assists.includes(kill.killer)) broken.push("nobody assists their own kill")
     if (new Set(kill.assists).size !== kill.assists.length) broken.push("a player assists a kill at most once")
   }
@@ -232,7 +235,7 @@ test.each([
 test("kills follow the role weight times the rating above 50, which is never below 1", () => {
   const ratings = lineup((role) => (role === "GOLD" ? 53 : 40))
   const told = tell({ no: 1, winner: 0, winPpm: 500000, ratings: [ratings, ratings] }, GAMES)
-  const killers = told.flatMap(killsOf).map((kill) => kill.killer)
+  const killers = told.flatMap(fightsOf).map((fight) => fight[0]?.killer)
   const weights = { EXP: 13, JGL: 28, MID: 22, GOLD: 30 * 3, ROAM: 7 }
   for (const role of ROLES) {
     const share = percent(killers, (killer) => killer === role)
