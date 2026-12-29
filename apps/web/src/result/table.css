@@ -1,0 +1,73 @@
+.sheet-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-stretch: 75%;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.sheet-table caption {
+  padding-bottom: var(--space-1);
+  font-stretch: 125%;
+  font-weight: 800;
+  text-align: left;
+}
+
+.sheet-table th,
+.sheet-table td {
+  padding: 6px var(--space-1);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.sheet-table td {
+  white-space: nowrap;
+}
+
+.sheet-table thead th {
+  color: var(--muted);
+  font-size: var(--text-xs);
+  font-weight: 700;
+}
+
+.sheet-table tbody th {
+  font-weight: 450;
+}
+
+.sheet-table .sheet-table__name {
+  width: 100%;
+  text-align: left;
+}
+
+.sheet-table__name [data-glyph] {
+  margin-right: 6px;
+  vertical-align: -1px;
+  color: var(--muted);
+}
+
+.sheet-table__reason {
+  display: block;
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+
+.sheet-table tr[data-mine] {
+  background: color-mix(in srgb, var(--you) 12%, transparent);
+}
+
+.sheet-table tr[data-mine] th {
+  font-weight: 800;
+}
+
+.sheet-table tr[data-mine] .num:first-child,
+.sheet-table tr[data-mine] th {
+  color: var(--you);
+}
+
+.sheet-table__cut td {
+  padding-block: var(--space-2);
+  border-bottom: 2px dashed var(--control);
+  color: var(--text);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  text-align: center;
+}

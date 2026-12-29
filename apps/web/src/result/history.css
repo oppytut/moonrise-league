@@ -1,0 +1,134 @@
+.history {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.history:focus {
+  outline: none;
+}
+
+.history__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.entry {
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-m);
+  background: var(--surface);
+}
+
+.entry__head {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-3);
+  border: 0;
+  border-radius: var(--radius-m);
+  background: transparent;
+  text-align: left;
+}
+
+button.entry__head {
+  padding-inline-end: 2.75rem;
+  transition: background-color var(--motion);
+}
+
+@media (hover: hover) {
+  button.entry__head:hover {
+    background: var(--raised);
+  }
+}
+
+.entry[data-open] > .entry__head {
+  background: var(--raised);
+}
+
+.entry__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.entry__place {
+  font-weight: 800;
+  font-stretch: 125%;
+}
+
+.entry__place[data-champion] {
+  color: var(--you);
+}
+
+.entry__head .moon-row {
+  max-width: 15rem;
+}
+
+.entry__meta {
+  color: var(--muted);
+  font-size: var(--text-s);
+}
+
+.entry__chevron {
+  position: absolute;
+  top: calc(50% - 10px);
+  right: var(--space-3);
+  color: var(--muted);
+  transition: transform var(--motion);
+}
+
+.entry[data-open] .entry__chevron {
+  transform: rotate(180deg);
+}
+
+.entry__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-3);
+  border-top: 1px solid var(--hairline);
+}
+
+.history__device {
+  color: var(--muted);
+  font-size: var(--text-s);
+}
+
+.history__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-6) var(--space-4);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-l);
+  text-align: center;
+}
+
+.history__empty svg {
+  width: 72px;
+  height: 72px;
+}
+
+.history__empty circle:first-child {
+  fill: none;
+  stroke: var(--control);
+  stroke-width: 2;
+}
+
+.history__empty circle:last-child {
+  fill: var(--control);
+}
+
+.history__empty p {
+  color: var(--muted);
+}
