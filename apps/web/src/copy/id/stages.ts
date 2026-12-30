@@ -1,4 +1,4 @@
-/** Neutral names: from round 3 on one stage holds series of both brackets. */
+/** Neutral names, because one stage can hold series of both brackets. */
 const stageNames: Readonly<Record<string, string>> = {
   p1: "Playoff babak 1",
   p2: "Playoff babak 2",
@@ -42,9 +42,13 @@ export const stageName = (stageId: string): string => stageNames[stageId] ?? `Pe
 
 export const seriesName = (seriesId: string): string => seriesNames[seriesId] ?? seriesId
 
-/** The stage together with the series, except where one says it all. */
+/** The series within its stage, or null where the name of the stage says it all. */
+export function seriesWithin(seriesId: string): string | null {
+  const [stageId = ""] = seriesId.split("-")
+  return stageId.startsWith("w") || stageId === "p5" || stageId === "e6" ? null : seriesName(seriesId)
+}
+
 export function matchName(seriesId: string): string {
   const [stageId = ""] = seriesId.split("-")
-  if (stageId.startsWith("w") || stageId === "p5" || stageId === "e6") return stageName(stageId)
-  return `${stageName(stageId)} \u00b7 ${seriesName(seriesId)}`
+  return [stageName(stageId), seriesWithin(seriesId)].filter(Boolean).join(" \u00b7 ")
 }

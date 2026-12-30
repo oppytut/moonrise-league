@@ -1,6 +1,7 @@
 import { foldStats, type Highlight, ROLES } from "@moonrise/engine"
 import { useEffect, useId, useRef, useState } from "react"
 import { broadcastCopy as copy } from "../copy/id/broadcast.ts"
+import { seriesWithin } from "../copy/id/stages.ts"
 import { Button } from "../ui/button.tsx"
 import { TabBar, type TabItem, tabIds } from "../ui/tab-bar.tsx"
 import { commentary } from "./commentary.ts"
@@ -128,8 +129,14 @@ function Match(props: BroadcastProps) {
         <h1>
           {copy.stage(stageId)}
           <span>
-            {copy.bestOf(result.bestOf)} · {copy.game(game.no)}
-            {mySeries.length > 1 && ` · ${copy.seriesOf(cursor.series + 1, mySeries.length)}`}
+            {[
+              seriesWithin(result.id),
+              copy.bestOf(result.bestOf),
+              copy.game(game.no),
+              mySeries.length > 1 && copy.seriesOf(cursor.series + 1, mySeries.length),
+            ]
+              .filter(Boolean)
+              .join(" · ")}
           </span>
         </h1>
         <p className="bc-head__series num" data-testid="series-score">

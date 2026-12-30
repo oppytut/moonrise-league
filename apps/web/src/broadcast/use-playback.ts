@@ -49,7 +49,7 @@ export function usePlayback({ stage, seed, speed, highlightsOnly, reducedMotion,
 
   const paint = (second: number, events: number) => {
     const at = reducedMotion ? (game.events[events - 1]?.at ?? 0) : second
-    // The nodes belong to the key: the map of a phone is mounted anew when its tab opens again.
+    // The nodes belong to the key: a map that is mounted anew has to be painted once.
     const key = [timeline, second, at, markers.current[0], clock.current]
     if (key.every((part, i) => part === painted.current[i])) return
     painted.current = key
