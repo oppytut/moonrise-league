@@ -62,11 +62,13 @@ test("coming back to a screen before its redirect was seen never leaves it empty
 })
 
 test("a redirect lets go of a visitor who has moved on", async ({ page }) => {
-  await openPracticeRun(page, "#/musim", ({ phase }) => phase === "between")
-  await expect(page.getByRole("heading", { level: 1, name: "Pekan 1" })).toBeVisible()
-  await page.route(/\/assets\/practice-[^/]*\.js$/, (route) => route.abort())
-  await page.goto("/#/latihan")
-  await page.goto("/#/tentang")
+  // The season never arrives, so Practice stays mounted behind it with its redirect still listening.
+  await page.route(/\/assets\/season-[^/]*\.js$/, () => {})
+  await openPracticeRun(page, "#/latihan", ({ phase }) => phase === "between")
+  await expect(page).toHaveURL(/#\/musim$/)
+  await page.evaluate(() => {
+    location.hash = "/tentang"
+  })
   await expect(page.getByRole("heading", { level: 1, name: "Tentang" })).toBeVisible()
   await expect(page).toHaveURL(/#\/tentang$/)
 })

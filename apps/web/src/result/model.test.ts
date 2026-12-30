@@ -17,7 +17,7 @@ vi.hoisted(() => {
 })
 
 const catalog: Catalog = JSON.parse(
-  readFileSync(new URL("../../../../packages/data/catalogs/sample.json", import.meta.url), "utf8"),
+  readFileSync(new URL("../../../../packages/engine/test/fixtures/catalog.json", import.meta.url), "utf8"),
 )
 const ready = { status: "ready", catalog, digest: digest(catalog) } as const
 

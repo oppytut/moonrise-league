@@ -31,17 +31,16 @@ const catalog: Catalog = JSON.parse(
 interface Case {
   readonly mode: Mode
   readonly seasonId: string
-  readonly teams: 8 | 9
   readonly bot: BotName
 }
 
 const CASES: readonly Case[] = [
-  { mode: "normal", seasonId: "s1", teams: 8, bot: "clue" },
-  { mode: "normal", seasonId: "s3", teams: 9, bot: "clue" },
-  { mode: "hard", seasonId: "s2", teams: 8, bot: "sharp" },
-  { mode: "hard", seasonId: "s4", teams: 9, bot: "sharp" },
-  { mode: "practice", seasonId: "s2", teams: 8, bot: "random" },
-  { mode: "practice", seasonId: "s4", teams: 9, bot: "random" },
+  { mode: "normal", seasonId: "s1", bot: "clue" },
+  { mode: "normal", seasonId: "s3", bot: "clue" },
+  { mode: "hard", seasonId: "s2", bot: "sharp" },
+  { mode: "hard", seasonId: "s4", bot: "sharp" },
+  { mode: "practice", seasonId: "s2", bot: "random" },
+  { mode: "practice", seasonId: "s4", bot: "random" },
 ]
 
 const played = (mode: Mode, seasonId: string, bot: BotName, seed = `result-${mode}-${seasonId}`): PlayedRun =>
@@ -306,8 +305,9 @@ async function checkTeams(season: Locator, { state }: PlayedRun) {
   }
 }
 
-for (const { mode, seasonId, teams, bot } of CASES) {
-  test(`a finished ${mode} season of ${teams} teams shows what the engine computed`, async ({ page }) => {
+for (const { mode, seasonId, bot } of CASES) {
+  const teams = catalog.seasons.find(({ id }) => id === seasonId)?.teamIds.length
+  test(`a finished ${mode} season ${seasonId} of ${teams} teams shows what the engine computed`, async ({ page }) => {
     const run = played(mode, seasonId, bot)
     const errors: string[] = []
     page.on("pageerror", (error) => errors.push(error.message))
@@ -317,8 +317,8 @@ for (const { mode, seasonId, teams, bot } of CASES) {
     await checkHeadline(season, run)
     await expect(season.locator(".verdict__moons .moon")).toHaveCount(teams === 8 ? 14 : 16)
     await noSidewaysScroll(page)
-    await capture(page, `${mode}-${teams}-fold`, false)
-    await capture(page, `${mode}-${teams}`)
+    await capture(page, `${mode}-${seasonId}-fold`, false)
+    await capture(page, `${mode}-${seasonId}`)
 
     await checkRoster(season, run)
     await checkStandings(season, run)
@@ -328,23 +328,23 @@ for (const { mode, seasonId, teams, bot } of CASES) {
       run.state.league,
     )
     await noSidewaysScroll(page)
-    if (mode === "normal" && teams === 9) await capture(page, "tab-playoffs")
+    if (mode === "normal" && seasonId === "s3") await capture(page, "tab-playoffs")
     await checkBracket(
       await openTab(season, copy.tabs.event),
       run.state.series.filter(({ stageId }) => stageId.startsWith("e")),
       run.state.event,
     )
     await noSidewaysScroll(page)
-    if (mode === "normal" && teams === 9) await capture(page, "tab-event")
+    if (mode === "normal" && seasonId === "s3") await capture(page, "tab-event")
     await checkStats(season, run)
     await noSidewaysScroll(page)
-    if (mode === "normal" && teams === 9) await capture(page, "tab-stats")
+    if (mode === "normal" && seasonId === "s3") await capture(page, "tab-stats")
     await checkMatches(season, run)
     await noSidewaysScroll(page)
-    if (mode === "normal" && teams === 9) await capture(page, "tab-matches")
+    if (mode === "normal" && seasonId === "s3") await capture(page, "tab-matches")
     await checkTeams(season, run)
     await noSidewaysScroll(page)
-    if (mode === "normal" && teams === 9) await capture(page, "tab-teams")
+    if (mode === "normal" && seasonId === "s3") await capture(page, "tab-teams")
 
     await expect(page.getByText(copy.history.device)).toBeVisible()
     expect(errors).toEqual([])
