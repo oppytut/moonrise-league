@@ -50,7 +50,7 @@ export function Between(props: SeasonViewProps) {
   const next = useMemo(() => nextStage(state, catalog), [state, catalog])
   const reserve = useMemo(() => reserveForm(state, catalog, legal.swaps), [state, catalog, legal])
   const names = useMemo(() => seasonNames(catalog, state.coachId, run.name), [catalog, state.coachId, run.name])
-  const offers = swapOffers(state.slots, legal.swaps)
+  const offers = useMemo(() => swapOffers(state.slots, legal.swaps), [state, legal])
   const key = checkpointKey(state)
   const isOut = view.exit !== null
   const position = positionOf(state.table, ME)

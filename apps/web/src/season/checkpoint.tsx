@@ -1,5 +1,6 @@
 import { type Catalog, findPlayer, type OvrPart, type Role, type RunState } from "@moonrise/engine"
 import { ArrowDownRight, ArrowUpRight } from "lucide-react"
+import { useMemo } from "react"
 import { season as copy } from "../copy/id/season.ts"
 import { ui } from "../copy/id/ui.ts"
 import { ovrText, signed10 } from "../format.ts"
@@ -22,6 +23,10 @@ export interface CheckpointSheetProps {
 
 export function CheckpointSheet(props: CheckpointSheetProps) {
   const { open, offers, state, catalog, parts, onSwap, onKeep } = props
+  const explained = useMemo(
+    () => (open ? offers.map((offer) => ({ offer, reasons: swapReasons(state, catalog, offer) })) : []),
+    [open, offers, state, catalog],
+  )
   return (
     <Sheet
       open={open}
@@ -36,9 +41,8 @@ export function CheckpointSheet(props: CheckpointSheetProps) {
       <div className="musim-swaps">
         <p>{copy.swap.intro}</p>
         <ul>
-          {offers.map((offer) => {
-            const { role, inId, outId, gain10 } = offer
-            const { inForm, inPenalty, outPenalty, chemistry10, coach10 } = swapReasons(state, catalog, offer)
+          {explained.map(({ offer: { role, inId, outId, gain10 }, reasons }) => {
+            const { inForm, inPenalty, outPenalty, chemistry10, coach10 } = reasons
             const incoming = findPlayer(catalog, inId)
             const outgoing = findPlayer(catalog, outId)
             return (
