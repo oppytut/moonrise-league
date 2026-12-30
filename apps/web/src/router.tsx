@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useSyncExternalStore } from "react"
 import { shell } from "./copy/id/shell.ts"
+import { ScreenBoundary } from "./screen-boundary.tsx"
 
 const routes = {
   "/": { Screen: lazy(() => import("./screens/home.tsx")), fit: false },
@@ -47,7 +48,9 @@ export function Router() {
   return (
     <div className="shell" data-fit={(!demo && route.fit) || undefined}>
       <main ref={main} tabIndex={-1}>
-        <Suspense fallback={null}>{demo ? <Gallery name={demo[1] ?? ""} /> : <route.Screen />}</Suspense>
+        <ScreenBoundary path={path}>
+          <Suspense fallback={null}>{demo ? <Gallery name={demo[1] ?? ""} /> : <route.Screen />}</Suspense>
+        </ScreenBoundary>
       </main>
       <footer className="site-footer">{shell.footer}</footer>
     </div>
