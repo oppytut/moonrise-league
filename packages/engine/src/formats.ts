@@ -24,7 +24,7 @@ interface BracketSeries {
   readonly loserPlace?: Place
 }
 
-const PLAYOFF_TEAMS = 6
+export const PLAYOFF_TEAMS = 6
 const EVENT_TEAMS = 8
 
 const PLAYOFFS: readonly BracketSeries[] = [

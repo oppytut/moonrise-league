@@ -32,9 +32,18 @@ function mostPlayed(roles: readonly Role[]): Role {
   return ROLES.reduce((best, role) => (count(role) > count(best) ? role : best))
 }
 
+/** Most game MVPs first, then the better MVP score, then the ids, so the order never depends on the input. */
+export function compareMvps(a: PlayerStat, b: PlayerStat): number {
+  if (a.mvps !== b.mvps) return b.mvps - a.mvps
+  const score = mvpScore(b) - mvpScore(a)
+  if (score !== 0) return score
+  const [first, second] = a.playerId === b.playerId ? [a.teamId, b.teamId] : [a.playerId, b.playerId]
+  return first < second ? -1 : first > second ? 1 : 0
+}
+
 export function seasonMvp(state: RunState): PlayerStat | null {
   const [best] = seasonStats(state)
     .filter((stat) => stat.teamId === ME)
-    .sort((a, b) => b.mvps - a.mvps || mvpScore(b) - mvpScore(a) || (a.playerId < b.playerId ? -1 : 1))
+    .sort(compareMvps)
   return best ?? null
 }
