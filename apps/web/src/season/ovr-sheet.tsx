@@ -1,7 +1,7 @@
 import { type Catalog, findPlayer, type OvrPart, ROLES, type RunState } from "@moonrise/engine"
-import { ovrText } from "../broadcast/model.ts"
 import { season as copy } from "../copy/id/season.ts"
 import { ui } from "../copy/id/ui.ts"
+import { ovrText, signed10 } from "../format.ts"
 import { Sheet } from "../ui/sheet.tsx"
 import "./sheets.css"
 
@@ -13,8 +13,6 @@ export interface OvrSheetProps {
   readonly catalog: Catalog
   readonly onClose: () => void
 }
-
-const signedTenths = (value10: number): string => `${value10 < 0 ? "\u2212" : "+"}${ovrText(Math.abs(value10))}`
 
 export function OvrSheet({ open, ovr10, parts, state, catalog, onClose }: OvrSheetProps) {
   const sum = (kind: OvrPart["kind"], playerId: string | null): number =>
@@ -53,12 +51,12 @@ export function OvrSheet({ open, ovr10, parts, state, catalog, onClose }: OvrShe
           })}
           <div className="breakdown__line">
             <dt>{copy.ovr.chemistry}</dt>
-            <dd>{signedTenths(sum("chemistry", null))}</dd>
+            <dd>{signed10(sum("chemistry", null))}</dd>
           </div>
           {sum("coach", null) !== 0 && (
             <div className="breakdown__line">
               <dt>{copy.ovr.coach}</dt>
-              <dd>{signedTenths(sum("coach", null))}</dd>
+              <dd>{signed10(sum("coach", null))}</dd>
             </div>
           )}
         </dl>

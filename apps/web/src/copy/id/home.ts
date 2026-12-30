@@ -1,5 +1,4 @@
 import type { Mode, Place } from "@moonrise/engine"
-import { PRODUCT_NAME } from "../../brand.ts"
 import type { NoticeCode } from "../../store/contract.ts"
 
 const modes: Readonly<Record<Mode, { readonly name: string; readonly line: string }>> = {
@@ -44,7 +43,6 @@ const place = ([best, worst]: Place): string => (best === worst ? `${best}` : `$
 const DEFAULT_NAME = "Kamu"
 
 export const home = {
-  title: PRODUCT_NAME,
   tagline: "Susun lima pemain. Kejar enam belas purnama.",
   modes,
   notices,
@@ -62,7 +60,9 @@ export const home = {
     owner: (mode: Mode, name: string) =>
       name === DEFAULT_NAME ? `Mode ${modes[mode].name}` : `Mode ${modes[mode].name} \u00b7 ${name}`,
     drafting: "Tim belum lengkap.",
-    notStarted: "Tim siap, liga belum dimulai.",
+    complete: "Tim siap, liga belum dimulai.",
+    started: "Pekan 1 siap dimainkan.",
+    unwatched: "Siaran pekan 1 belum selesai ditonton.",
     watched: (stages: number) => `Sudah ditonton ${stages} tahap.`,
     age: (days: number) => (days === 0 ? "Disimpan kurang dari sehari lalu." : `Disimpan ${days} hari lalu.`),
   },

@@ -15,6 +15,7 @@ import {
 import { useCallback, useEffect, useRef, useState } from "react"
 import { useMedia } from "../broadcast/use-media.ts"
 import { draft } from "../copy/id/draft.ts"
+import { StoreNotices } from "../store-notices.tsx"
 import { ActionBar } from "../ui/action-bar.tsx"
 import { DraftActions, draftHint } from "./actions.tsx"
 import { CoachPanel } from "./coach-panel.tsx"
@@ -25,7 +26,6 @@ import { tapSlot } from "./model.ts"
 import { ReadyPanel } from "./ready-panel.tsx"
 import { type SlotChoice, SlotSheet } from "./slot-sheet.tsx"
 import { flickerCodes } from "./spin.ts"
-import { StoreNotices } from "./store-notices.tsx"
 import { seasonNumber, starterIds } from "./team.ts"
 import { TeamList } from "./team-list.tsx"
 import { TeamStrip } from "./team-strip.tsx"
@@ -130,7 +130,7 @@ export function DraftBoard({ state, legal, catalog, dispatch }: DraftBoardProps)
   return (
     <div className="draft" ref={root}>
       <DraftHeader state={state} catalog={catalog} parts={parts} ratingsVisible={visible} />
-      <TeamStrip state={state} catalog={catalog} parts={parts} ratingsVisible={visible} />
+      <TeamStrip state={state} catalog={catalog} ratingsVisible={visible} />
       <LeagueRow
         catalog={catalog}
         draftSeed={state.config.draftSeed}

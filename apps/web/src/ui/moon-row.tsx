@@ -6,11 +6,10 @@ export type MoonResult = "win" | "loss"
 export interface MoonRowProps {
   total: number
   results: readonly MoonResult[]
-  side?: "you" | "opponent" | undefined
   label?: string | undefined
 }
 
-export function MoonRow({ total, results, side = "you", label = ui.season }: MoonRowProps) {
+export function MoonRow({ total, results, label = ui.season }: MoonRowProps) {
   const played = results.slice(0, total)
   const won = played.filter((result) => result === "win").length
   const spoken = `${label}: ${ui.moons(won, played.length - won, total - played.length)}`
@@ -19,7 +18,6 @@ export function MoonRow({ total, results, side = "you", label = ui.season }: Moo
       className="moon-row"
       role="img"
       aria-label={spoken}
-      data-side={side}
       style={{ gridTemplateColumns: `repeat(${total}, minmax(0, 1.25rem))` }}
     >
       {Array.from({ length: total }, (_, match) => (

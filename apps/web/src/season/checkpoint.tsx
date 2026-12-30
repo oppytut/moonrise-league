@@ -1,13 +1,13 @@
 import { type Catalog, findPlayer, type OvrPart, type Role, type RunState } from "@moonrise/engine"
 import { ArrowDownRight, ArrowUpRight } from "lucide-react"
-import { ovrText } from "../broadcast/model.ts"
 import { season as copy } from "../copy/id/season.ts"
 import { ui } from "../copy/id/ui.ts"
+import { ovrText, signed10 } from "../format.ts"
 import { Button } from "../ui/button.tsx"
 import { FormArrow } from "../ui/form-arrow.tsx"
 import { Rating } from "../ui/rating.tsx"
 import { Sheet } from "../ui/sheet.tsx"
-import { formOf, type SwapOffer } from "./model.ts"
+import { formOf, type SwapOffer, swapReasons } from "./model.ts"
 import "./sheets.css"
 
 export interface CheckpointSheetProps {
@@ -16,13 +16,12 @@ export interface CheckpointSheetProps {
   readonly state: RunState
   readonly catalog: Catalog
   readonly parts: readonly OvrPart[]
-  readonly reserveForm: number | null
   readonly onSwap: (role: Role) => void
   readonly onKeep: () => void
 }
 
 export function CheckpointSheet(props: CheckpointSheetProps) {
-  const { open, offers, state, catalog, parts, reserveForm, onSwap, onKeep } = props
+  const { open, offers, state, catalog, parts, onSwap, onKeep } = props
   return (
     <Sheet
       open={open}
@@ -37,7 +36,9 @@ export function CheckpointSheet(props: CheckpointSheetProps) {
       <div className="musim-swaps">
         <p>{copy.swap.intro}</p>
         <ul>
-          {offers.map(({ role, inId, outId, gain10 }) => {
+          {offers.map((offer) => {
+            const { role, inId, outId, gain10 } = offer
+            const { inForm, inPenalty, outPenalty, chemistry10, coach10 } = swapReasons(state, catalog, offer)
             const incoming = findPlayer(catalog, inId)
             const outgoing = findPlayer(catalog, outId)
             return (
@@ -49,17 +50,19 @@ export function CheckpointSheet(props: CheckpointSheetProps) {
                 <p className="musim-swap__player" data-way="in">
                   <ArrowUpRight aria-hidden size={18} />
                   <span className="musim-swap__way">{copy.swap.incoming}</span>
-                  <strong>{incoming.name}</strong>
+                  <Name name={incoming.name} penalty={inPenalty} />
                   <Rating value={incoming.rating} />
-                  {reserveForm !== null && <FormArrow steps={reserveForm} />}
+                  <FormArrow steps={inForm} />
                 </p>
                 <p className="musim-swap__player" data-way="out">
                   <ArrowDownRight aria-hidden size={18} />
                   <span className="musim-swap__way">{copy.swap.outgoing}</span>
-                  <strong>{outgoing.name}</strong>
+                  <Name name={outgoing.name} penalty={outPenalty} />
                   <Rating value={outgoing.rating} />
-                  <FormArrow steps={formOf(parts, state.slots[role] ?? outId)} />
+                  <FormArrow steps={formOf(parts, outId)} />
                 </p>
+                {chemistry10 !== 0 && <p className="musim-note">{copy.swap.chemistry(signed10(chemistry10))}</p>}
+                {coach10 !== 0 && <p className="musim-note">{copy.swap.coach(signed10(coach10))}</p>}
                 <Button
                   variant="primary"
                   block
@@ -74,5 +77,14 @@ export function CheckpointSheet(props: CheckpointSheetProps) {
         </ul>
       </div>
     </Sheet>
+  )
+}
+
+function Name({ name, penalty }: { name: string; penalty: 0 | -1 | -10 }) {
+  return (
+    <span>
+      <strong>{name}</strong>
+      {penalty !== 0 && <span className="musim-swap__penalty">{ui.penalty(penalty)}</span>}
+    </span>
   )
 }

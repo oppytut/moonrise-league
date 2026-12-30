@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs"
 import type { Catalog, Mode } from "@moonrise/engine"
 import { expect, type Page, test } from "@playwright/test"
+import { bots, configFor, playRun } from "../packages/engine/balance/bots.ts"
 import { type PlayedRun, randomRun } from "../packages/engine/test/random-run.ts"
 
 const RUN_KEY = "moonrise.v1.run"
@@ -188,6 +189,22 @@ test("a save with an impossible action is explained and does not crash home", as
   await expect(page.getByRole("alert")).toContainText("Musim tersimpan tidak bisa dilanjutkan")
   await expect(resume(page)).toHaveCount(0)
   expect(problems).toEqual([])
+})
+
+test("the resume card says how far the season really is", async ({ page }) => {
+  const at = (until: (state: PlayedRun["state"]) => boolean) =>
+    playRun(configFor("normal", "home-resume", catalog), catalog, bots.clue, { until })
+  const cases = [
+    [at(({ phase }) => phase === "pick"), 0, "Tim belum lengkap."],
+    [at(({ phase }) => phase === "ready"), 0, "Tim siap, liga belum dimulai."],
+    [at(({ stage }) => stage === "w1"), 0, "Pekan 1 siap dimainkan."],
+    [at(({ stage }) => stage === "w2"), 0, "Siaran pekan 1 belum selesai ditonton."],
+    [at(({ stage }) => stage === "w3"), 2, "Sudah ditonton 2 tahap."],
+  ] as const
+  for (const [run, watched, text] of cases) {
+    await openWithRun(page, run, watched)
+    await expect(page.locator(".resume__progress")).toContainText(text)
+  }
 })
 
 test("a finished season stays hidden behind the resume card until its last stage was shown", async ({ page }) => {

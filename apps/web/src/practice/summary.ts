@@ -18,10 +18,3 @@ export function hiddenOvr(parts: readonly OvrPart[]): HiddenOvr {
     penalties,
   }
 }
-
-/** Tenths as Indonesian readers write them: 15 becomes "+1,5" and nothing is "0,0". */
-export function signed10(value10: number): string {
-  const sign = value10 < 0 ? "\u2212" : value10 > 0 ? "+" : ""
-  const size = Math.abs(value10)
-  return `${sign}${Math.trunc(size / 10)},${size % 10}`
-}

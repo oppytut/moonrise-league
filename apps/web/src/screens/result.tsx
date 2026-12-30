@@ -11,6 +11,7 @@ import { navigate } from "../router.tsx"
 import { useRun } from "../run.ts"
 import { SampleBadge } from "../sample-badge.tsx"
 import { useStore } from "../store/use-store.ts"
+import { StoreNotices } from "../store-notices.tsx"
 import { Button } from "../ui/button.tsx"
 import { Notice } from "../ui/notice.tsx"
 import { Sheet } from "../ui/sheet.tsx"
@@ -63,6 +64,7 @@ export default function Result() {
           </Button>
         )}
       </header>
+      <StoreNotices />
 
       {!ready && <Loading />}
       {ready && run !== null && catalog.status === "loading" && <Loading />}

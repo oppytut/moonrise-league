@@ -30,6 +30,22 @@ function subscribe(onChange: () => void): () => void {
 
 const currentPath = () => location.hash.slice(1) || "/"
 
+/**
+ * Sends a visitor of `from` on to `to`. It replaces, so going back does not land here again. It also listens: when the
+ * address returns to `from` before the router has seen it leave, nothing renders again and an effect alone would strand
+ * the visitor on an empty screen.
+ */
+export function useRedirect(from: RoutePath, to: RoutePath | null) {
+  useEffect(() => {
+    if (to === null) return
+    const redirect = () => {
+      if (currentPath() === from) location.replace(`#${to}`)
+    }
+    redirect()
+    return subscribe(redirect)
+  }, [from, to])
+}
+
 export function Router() {
   const path = useSyncExternalStore(subscribe, currentPath)
   const main = useRef<HTMLElement>(null)

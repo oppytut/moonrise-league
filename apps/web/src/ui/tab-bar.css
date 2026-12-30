@@ -55,12 +55,6 @@
   outline-offset: -2px;
 }
 
-.tab-bar__tab:disabled {
-  color: var(--muted);
-  font-weight: 450;
-  text-decoration: line-through;
-}
-
 @media (min-width: 1024px) {
   .tab-bar__tab {
     min-height: 48px;

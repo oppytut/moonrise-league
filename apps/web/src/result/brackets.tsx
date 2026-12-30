@@ -1,8 +1,8 @@
 import type { SeriesResult } from "@moonrise/engine"
 import { type BroadcastNames, teamName } from "../broadcast/model.ts"
 import { seriesScore } from "../broadcast/progress.ts"
-import { broadcastCopy } from "../copy/id/broadcast.ts"
 import { result as copy } from "../copy/id/result.ts"
+import { seriesName, stageName } from "../copy/id/stages.ts"
 import type { SeasonReport } from "./model.ts"
 
 export interface BracketPanelProps {
@@ -29,7 +29,7 @@ export function BracketPanel({ series, places, title, names }: BracketPanelProps
         const games = series.filter((entry) => entry.stageId === stageId)
         return (
           <section key={stageId} className="bracket__stage">
-            <h3>{copy.series(broadcastCopy.stage(stageId), games[0]?.bestOf ?? 0)}</h3>
+            <h3>{copy.series(stageName(stageId), games[0]?.bestOf ?? 0)}</h3>
             <ul>
               {games.map((entry) => (
                 <BracketSeries key={entry.id} series={entry} names={names} />
@@ -46,6 +46,7 @@ function BracketSeries({ series, names }: { series: SeriesResult; names: Broadca
   const score = seriesScore(series, series.games.length)
   return (
     <li className="bracket__series">
+      <span className="bracket__name">{seriesName(series.id)}</span>
       {([0, 1] as const).map((side) => {
         const teamId = series.teamIds[side]
         const won = series.winner === side

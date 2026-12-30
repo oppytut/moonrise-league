@@ -7,15 +7,14 @@ export interface StatChipProps {
   label: string
   value: string
   children: ReactNode
-  disabled?: boolean | undefined
 }
 
-export function StatChip({ label, value, children, disabled = false }: StatChipProps) {
+export function StatChip({ label, value, children }: StatChipProps) {
   const id = useId()
   const titleId = `${id}-title`
   return (
     <>
-      <button type="button" className="stat-chip" popoverTarget={id} disabled={disabled}>
+      <button type="button" className="stat-chip" popoverTarget={id}>
         <span className="stat-chip__label">
           {label}
           <Info aria-hidden size="1em" />

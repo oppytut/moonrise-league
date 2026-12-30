@@ -44,13 +44,19 @@ export function usePlayback({ stage, seed, speed, highlightsOnly, reducedMotion,
   const moments = useMemo(() => highlights(game.events), [game])
   const markers = useRef<(HTMLElement | null)[]>([])
   const clock = useRef<HTMLElement | null>(null)
+  const painted = useRef<readonly unknown[]>([])
   const head = useRef<Head>({ cursor: null, key: "", second: 0, dwell: 0, events: 0 })
 
   const paint = (second: number, events: number) => {
-    const frame = frameAt(timeline, second)
     const at = reducedMotion ? (game.events[events - 1]?.at ?? 0) : second
+    // The nodes belong to the key: the map of a phone is mounted anew when its tab opens again.
+    const key = [timeline, second, at, markers.current[0], clock.current]
+    if (key.every((part, i) => part === painted.current[i])) return
+    painted.current = key
+    const frame = frameAt(timeline, second)
+    const map = at === second ? frame : frameAt(timeline, at)
     const isMirrored = mySide(series) === 1
-    frameAt(timeline, at).markers.forEach(({ x, y, faded }, i) => {
+    map.markers.forEach(({ x, y, faded }, i) => {
       const node = markers.current[i]
       if (!node) return
       const [left, top] = isMirrored ? [y, x] : [x, y]

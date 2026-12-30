@@ -2,9 +2,10 @@ import { type Catalog, findPlayer, findTeam, type OvrPart, type RunState } from 
 import { ChevronLeft } from "lucide-react"
 import { draft } from "../copy/id/draft.ts"
 import { ui } from "../copy/id/ui.ts"
+import { ovrText } from "../format.ts"
 import { SampleBadge } from "../sample-badge.tsx"
 import { StatChip } from "../ui/stat-chip.tsx"
-import { formatTenths, type OvrSummary, type StarterRow, summarizeOvr } from "./model.ts"
+import { type OvrSummary, type StarterRow, summarizeOvr } from "./model.ts"
 import { starterIds } from "./team.ts"
 
 export interface DraftHeaderProps {
@@ -16,11 +17,7 @@ export interface DraftHeaderProps {
 
 export function DraftHeader({ state, catalog, parts, ratingsVisible }: DraftHeaderProps) {
   const summary = summarizeOvr(parts, starterIds(state.slots))
-  const ovr = !ratingsVisible
-    ? ui.hiddenRating
-    : summary.total10 === null
-      ? draft.ovr.none
-      : formatTenths(summary.total10)
+  const ovr = !ratingsVisible ? ui.hiddenRating : summary.total10 === null ? draft.ovr.none : ovrText(summary.total10)
   return (
     <header className="draft__head">
       <a className="draft__back" href="#/" aria-label={draft.home}>
@@ -57,10 +54,7 @@ function OvrBreakdown({ summary, catalog, ratingsVisible }: OvrBreakdownProps) {
           {penalised.map(({ playerId, penalty }) => (
             <Line key={playerId} term={name(playerId)} value={draft.ovr.penalty(ui.signed(penalty))} />
           ))}
-          <Line
-            term={draft.ovr.chemistry(summary.chemistryPoints)}
-            value={`+${formatTenths(summary.chemistry10)} OVR`}
-          />
+          <Line term={draft.ovr.chemistry(summary.chemistryPoints)} value={`+${ovrText(summary.chemistry10)} OVR`} />
         </dl>
         {penalised.length === 0 && <p>{draft.ovr.noPenalty}</p>}
       </>
@@ -73,11 +67,9 @@ function OvrBreakdown({ summary, catalog, ratingsVisible }: OvrBreakdownProps) {
         {summary.starters.map((row) => (
           <Line key={row.playerId} term={name(row.playerId)} value={ratingText(row)} />
         ))}
-        {summary.average10 !== null && <Line term={draft.ovr.average} value={formatTenths(summary.average10)} />}
-        <Line term={draft.ovr.chemistry(summary.chemistryPoints)} value={`+${formatTenths(summary.chemistry10)}`} />
-        {summary.total10 !== null && (
-          <Line term={draft.ovr.total} value={formatTenths(summary.total10)} strong={true} />
-        )}
+        {summary.average10 !== null && <Line term={draft.ovr.average} value={ovrText(summary.average10)} />}
+        <Line term={draft.ovr.chemistry(summary.chemistryPoints)} value={`+${ovrText(summary.chemistry10)}`} />
+        {summary.total10 !== null && <Line term={draft.ovr.total} value={ovrText(summary.total10)} strong={true} />}
       </dl>
       <p>{draft.ovr.later}</p>
     </>
@@ -111,7 +103,7 @@ function ChemistryBreakdown({ summary, catalog }: { summary: OvrSummary; catalog
       )}
       <p>
         <strong>{draft.ovr.chemistry(summary.chemistryPoints)}.</strong>{" "}
-        {draft.chemistry.bonus(`+${formatTenths(summary.chemistry10)}`)}
+        {draft.chemistry.bonus(`+${ovrText(summary.chemistry10)}`)}
       </p>
     </>
   )

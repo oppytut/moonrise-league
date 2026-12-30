@@ -1,4 +1,5 @@
 import type { Mode, Place, Role } from "@moonrise/engine"
+import { seriesName } from "./stages.ts"
 
 const HARD_BUDGET_NOTE =
   "Mode Sulit: harga pemain baru paling mahal sisa budget ditambah harga pemain yang kamu lepas. Sisa budget sekarang"
@@ -6,31 +7,6 @@ const HARD_BUDGET_NOTE =
 const modes: Readonly<Record<Mode, string>> = { normal: "Normal", hard: "Sulit", practice: "Latihan" }
 
 const place = ([best, worst]: Place): string => (best === worst ? `${best}` : `${best}\u2013${worst}`)
-
-const seriesNames: Readonly<Record<string, string>> = {
-  "p1-0": "Babak pertama",
-  "p1-1": "Babak pertama",
-  "p2-0": "Semifinal atas",
-  "p2-1": "Semifinal atas",
-  "p3-0": "Final atas",
-  "p3-1": "Semifinal bawah",
-  "p4-0": "Final bawah",
-  "p5-0": "Grand final",
-  "e1-0": "Perempat final",
-  "e1-1": "Perempat final",
-  "e1-2": "Perempat final",
-  "e1-3": "Perempat final",
-  "e2-0": "Semifinal atas",
-  "e2-1": "Semifinal atas",
-  "e2-2": "Bawah ronde 1",
-  "e2-3": "Bawah ronde 1",
-  "e3-0": "Bawah ronde 2",
-  "e3-1": "Bawah ronde 2",
-  "e4-0": "Final atas",
-  "e4-1": "Semifinal bawah",
-  "e5-0": "Final bawah",
-  "e6-0": "Grand final",
-}
 
 export const season = {
   title: "Musim berjalan",
@@ -42,9 +18,8 @@ export const season = {
   home: "Beranda",
   myShort: "KAMU",
   myTeam: (owner: string) => `Tim ${owner}`,
-  you: "Timmu",
   context: (league: string, number: number, mode: Mode) => `${league} ${number} \u00b7 ${modes[mode]}`,
-  saved: "Tersimpan otomatis. Aman ditutup, lanjut lagi dalam 7 hari.",
+  saved: "Tersimpan. Bisa dilanjutkan sampai 7 hari.",
   moons: "Pekan liga",
   stats: {
     position: "Peringkat",
@@ -98,7 +73,9 @@ export const season = {
   },
   swap: {
     title: "Saran pergantian",
-    intro: "Cadanganmu bisa menambah OVR di tahap berikutnya.",
+    intro: "Cadanganmu bisa menambah OVR di tahap berikutnya. Panah = form, sudah ikut dihitung.",
+    chemistry: (value: string) => `Chemistry ${value} OVR`,
+    coach: (value: string) => `Efek pelatih ${value} OVR`,
     incoming: "Masuk",
     outgoing: "Keluar",
     gain: (value: string) => `OVR +${value}`,
@@ -141,13 +118,12 @@ export const season = {
     event: "Kejuaraan Purnama",
     playoffsNote: "Enam teratas lolos. Dua teratas langsung ke semifinal atas.",
     eventNote: "Dua finalis playoff melawan enam tim undangan. Kalah dua kali berarti tersingkir.",
-    series: (id: string) => seriesNames[id] ?? id,
-    stage: (stageId: string) => `Tahap ${stageId.slice(1)}`,
+    series: seriesName,
+    stage: (stageId: string) => `Babak ${stageId.slice(1)}`,
     unknown: "Menunggu",
     next: "Berikutnya",
     mine: "Timmu",
     winner: "menang",
   },
-  summary: "Menghitung sisa musim\u2026",
   done: "Membuka hasil musim\u2026",
 } as const

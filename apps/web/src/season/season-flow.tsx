@@ -3,9 +3,10 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { appStore } from "../app-store.ts"
 import { Broadcast } from "../broadcast/broadcast.tsx"
 import { season as copy } from "../copy/id/season.ts"
-import { StoreNotices } from "../draft/store-notices.tsx"
+import { useRedirect } from "../router.tsx"
 import { type SavedRun, stagesPlayed } from "../store/records.ts"
 import { useStore } from "../store/use-store.ts"
+import { StoreNotices } from "../store-notices.tsx"
 import { Between } from "./between.tsx"
 import { MidSeason } from "./mid-season.tsx"
 import { stageBroadcast } from "./model.ts"
@@ -29,11 +30,7 @@ export function SeasonFlow(props: SeasonViewProps & { readonly watched: number }
   if (onAir === null && watched < played) setOnAir(watched)
   const isOver = onAir === null && watched >= played && state.phase === "done"
   useFocusOnNewView(onAir ?? (state.phase === "midPick" ? "midOffer" : state.phase))
-
-  // After every render: while the result screen is still loading this one stays mounted and can be shown again.
-  useEffect(() => {
-    if (isOver) location.replace("#/hasil")
-  })
+  useRedirect("/musim", isOver ? "/hasil" : null)
 
   if (onAir !== null) return <StageOnAir {...props} index={onAir} onContinue={() => setOnAir(null)} />
   if (isOver)

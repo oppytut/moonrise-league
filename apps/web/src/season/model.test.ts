@@ -3,8 +3,11 @@ import {
   type Action,
   type Catalog,
   createRun,
+  findPlayer,
   legal,
   ME,
+  ovrParts,
+  predictTable,
   type RunState,
   reduce,
   replay,
@@ -14,6 +17,7 @@ import { describe, expect, test, vi } from "vitest"
 import { type PlayedRun, randomRun } from "../../../../packages/engine/test/random-run.ts"
 import {
   checkpointKey,
+  formOf,
   nextStage,
   outlook,
   replaceChoices,
@@ -22,6 +26,7 @@ import {
   seasonStages,
   stageBroadcast,
   swapOffers,
+  swapReasons,
 } from "./model.ts"
 
 vi.setConfig({ testTimeout: 60_000 })
@@ -115,6 +120,7 @@ describe("what is still to come", () => {
 describe("the checkpoint", () => {
   test("offers only swaps that add OVR, and knows the form of the reserve", () => {
     let offered = 0
+    let moved = 0
     for (const run of runs) {
       for (const { state } of steps(run)) {
         if (state.phase !== "between") continue
@@ -128,10 +134,42 @@ describe("the checkpoint", () => {
         }
         if (offers.length === 0) continue
         offered++
-        expect(Math.abs(reserveForm(state, catalog, swaps) ?? 99)).toBeLessThanOrEqual(4)
+        const [offer] = offers
+        if (!offer) throw new Error("no offer")
+        const swapped = reduce(reduce(state, { t: "swap", role: offer.role }, catalog), { t: "play" }, catalog)
+        const series = swapped.series.slice(state.series.length).find(isMine)
+        if (!series) throw new Error("no series after the swap")
+        const form = ovrParts(swapped, catalog, ME, series.id)
+          .filter(({ kind, playerId }) => kind === "form" && playerId === offer.inId)
+          .reduce((sum, { value10 }) => sum + value10 / 2, 0)
+        expect(reserveForm(state, catalog, swaps)).toBe(form)
+        if (form !== 0) moved++
       }
     }
     expect(offered).toBeGreaterThan(0)
+    expect(moved).toBeGreaterThan(0)
+  })
+
+  test("names everything that makes the gain of a swap", () => {
+    const seen = { penalty: 0, chemistry: 0 }
+    for (const run of runs) {
+      for (const { state } of steps(run)) {
+        if (state.phase !== "between") continue
+        for (const offer of swapOffers(state.slots, legal(state, catalog).swaps)) {
+          const { inForm, inPenalty, outPenalty, chemistry10, coach10 } = swapReasons(state, catalog, offer)
+          const parts = nextStage(state, catalog).parts
+          if (parts.some(({ kind }) => kind === "cap")) continue
+          const incoming = findPlayer(catalog, offer.inId).rating + inPenalty + inForm
+          const outgoing = findPlayer(catalog, offer.outId).rating + outPenalty + formOf(parts, offer.outId)
+
+          expect(2 * (incoming - outgoing) + chemistry10 + coach10).toBe(offer.gain10)
+          if (outPenalty !== 0) seen.penalty++
+          if (chemistry10 !== 0) seen.chemistry++
+        }
+      }
+    }
+    expect(seen.penalty).toBeGreaterThan(0)
+    expect(seen.chemistry).toBeGreaterThan(0)
   })
 
   test("is remembered for one stage and one line-up", () => {
@@ -160,10 +198,11 @@ describe("the mid-season change", () => {
       const choices = replaceChoices(state, catalog, option)
 
       expect(choices.map(({ slot }) => slot)).toEqual(option.slots.map(({ slot }) => slot))
-      for (const { slot, outId, budget } of choices) {
+      for (const { slot, outId, ovr10, budget } of choices) {
         const after = reduce(state, { t: "midPick", playerId: option.playerId, slot }, catalog)
         expect(outId).toBe(state.slots[slot])
         expect(budget).toBe(legal(after, catalog).budget)
+        expect(ovr10).toBe(predictTable(after, catalog).find(({ teamId }) => teamId === ME)?.ovr10)
       }
     }
     expect(seen).toBe(2)

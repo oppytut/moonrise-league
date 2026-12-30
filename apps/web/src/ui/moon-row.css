@@ -4,10 +4,6 @@
   --moon-lit: var(--you);
 }
 
-.moon-row[data-side="opponent"] {
-  --moon-lit: var(--opponent);
-}
-
 .moon {
   display: block;
   width: 100%;

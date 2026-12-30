@@ -1,15 +1,15 @@
 import { teamName } from "../broadcast/model.ts"
-import { broadcastCopy } from "../copy/id/broadcast.ts"
 import { result as copy } from "../copy/id/result.ts"
+import { matchName } from "../copy/id/stages.ts"
 import "../ui/moon-row.css"
 import type { SeasonReport } from "./model.ts"
 
 export function MatchesPanel({ report: { matches, names } }: { report: SeasonReport }) {
   return (
     <ol className="matches">
-      {matches.map(({ id, stageId, bestOf, opponentId, score: [mine, theirs], won, games }) => (
+      {matches.map(({ id, bestOf, opponentId, score: [mine, theirs], won, games }) => (
         <li key={id} className="match" data-won={won}>
-          <p className="match__stage">{copy.series(broadcastCopy.stage(stageId), bestOf)}</p>
+          <p className="match__stage">{copy.series(matchName(id), bestOf)}</p>
           <p className="match__line">
             <Moon won={won} />
             <span className="match__opponent">{copy.matches.versus(teamName(names, opponentId).name)}</span>

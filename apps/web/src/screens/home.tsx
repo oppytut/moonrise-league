@@ -1,4 +1,4 @@
-import type { Action, Mode } from "@moonrise/engine"
+import type { Action, Legal, Mode } from "@moonrise/engine"
 import { useState } from "react"
 import { appStore } from "../app-store.ts"
 import { PRODUCT_NAME } from "../brand.ts"
@@ -7,7 +7,7 @@ import { home } from "../copy/id/home.ts"
 import { navigate, type RoutePath } from "../router.tsx"
 import { useRun } from "../run.ts"
 import { SampleBadge } from "../sample-badge.tsx"
-import type { HistoryEntry, SavedRun } from "../store/records.ts"
+import { type HistoryEntry, type SavedRun, stagesPlayed } from "../store/records.ts"
 import { useStore } from "../store/use-store.ts"
 import { Button } from "../ui/button.tsx"
 import { MoonRow } from "../ui/moon-row.tsx"
@@ -24,14 +24,16 @@ const bestSeason = (entries: readonly HistoryEntry[]): HistoryEntry | undefined 
     (a, b) => a.summary.place[0] - b.summary.place[0] || b.summary.won - a.summary.won || b.finishedAt - a.finishedAt,
   )[0]
 
+const hasStarted = (run: SavedRun): boolean => run.actions.some((action) => action.t === "start")
+
 const screenOf = (run: SavedRun): RoutePath => {
-  if (run.actions.some((action) => action.t === "start")) return "/musim"
+  if (hasStarted(run)) return "/musim"
   return run.config.mode === "practice" ? "/latihan" : "/draft"
 }
 
 export default function Home() {
   const { ready, notices } = useStore(appStore)
-  const { run, resume, history, practiceTeam, begin } = useRun()
+  const { run, legal, resume, history, practiceTeam, begin } = useRun()
   const catalog = useCatalog()
   const [typedName, setTypedName] = useState<string | null>(null)
   const [pending, setPending] = useState<Mode | null>(null)
@@ -62,7 +64,7 @@ export default function Home() {
       </header>
 
       <div className="home__play">
-        {run && resume === "resumable" && <ResumeCard run={run} disabled={!canStart} />}
+        {run && resume === "resumable" && <ResumeCard run={run} legal={legal} disabled={!canStart} />}
         {resume === "blocked" && (
           <Notice
             tone="warning"
@@ -168,13 +170,22 @@ function BestSeason({ entry }: { entry: HistoryEntry | undefined }) {
   )
 }
 
-function ResumeCard({ run, disabled }: { run: SavedRun; disabled: boolean }) {
-  const started = run.actions.some((action) => action.t === "start")
-  const progress = !started
-    ? home.resume.drafting
-    : run.watched === 0
-      ? home.resume.notStarted
-      : home.resume.watched(run.watched)
+/** `legal` is null until the catalog is loaded, and only then a draft can be told from a complete team. */
+function progressOf(run: SavedRun, legal: Legal | null): string {
+  if (run.watched > 0) return home.resume.watched(run.watched)
+  if (stagesPlayed(run.actions) > 0) return home.resume.unwatched
+  if (hasStarted(run)) return home.resume.started
+  if (legal === null) return ""
+  return legal.actions.includes("start") ? home.resume.complete : home.resume.drafting
+}
+
+interface ResumeCardProps {
+  run: SavedRun
+  legal: Legal | null
+  disabled: boolean
+}
+
+function ResumeCard({ run, legal, disabled }: ResumeCardProps) {
   const days = Math.max(0, Math.floor((Date.now() - run.savedAt) / DAY_MS))
   return (
     <section className="resume" aria-labelledby="resume-title">
@@ -182,7 +193,7 @@ function ResumeCard({ run, disabled }: { run: SavedRun; disabled: boolean }) {
         <h2 id="resume-title">{home.resume.title}</h2>
         <p className="resume__owner">{home.resume.owner(run.config.mode, run.name)}</p>
         <p className="resume__progress">
-          {progress} {home.resume.age(days)}
+          {progressOf(run, legal)} {home.resume.age(days)}
         </p>
       </div>
       <Button variant="primary" block disabled={disabled} onClick={() => navigate(screenOf(run))}>

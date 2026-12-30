@@ -1,3 +1,4 @@
+import { PLAYOFF_TEAMS } from "@moonrise/engine"
 import type { SeasonSummary } from "../store/records.ts"
 
 export type Verdict =
@@ -12,5 +13,5 @@ export function verdictOf({ place, eventPlace, won, lost }: SeasonSummary): Verd
   if (eventChampion) return "eventChampion"
   if (champion) return "champion"
   if (place[0] === 2) return "finalist"
-  return place[0] <= 6 ? "playoffs" : "missed"
+  return place[0] <= PLAYOFF_TEAMS ? "playoffs" : "missed"
 }

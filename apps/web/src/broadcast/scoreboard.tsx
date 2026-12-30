@@ -1,8 +1,9 @@
 import { Pause, Play, SkipForward } from "lucide-react"
 import type { RefObject } from "react"
 import { broadcastCopy as copy } from "../copy/id/broadcast.ts"
+import { ovrText } from "../format.ts"
 import { Button } from "../ui/button.tsx"
-import { type BroadcastNames, type BroadcastSettings, ovrText, type Side, type Speed, teamName } from "./model.ts"
+import { type BroadcastNames, type BroadcastSettings, type Side, type Speed, teamName } from "./model.ts"
 
 const SPEEDS: readonly Speed[] = [1, 2, 4]
 

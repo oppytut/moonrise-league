@@ -1,6 +1,7 @@
-import { ovrText, teamName } from "../broadcast/model.ts"
+import { teamName } from "../broadcast/model.ts"
 import { result as copy } from "../copy/id/result.ts"
 import { ui } from "../copy/id/ui.ts"
+import { ovrText } from "../format.ts"
 import { RoleGlyph } from "../ui/role-glyph.tsx"
 import type { SeasonReport } from "./model.ts"
 

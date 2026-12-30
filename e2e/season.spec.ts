@@ -414,12 +414,12 @@ test("a reload in the playoffs and during the event final offers the same view a
   await keepLineup(page)
   await expect(page.locator('.musim-match[data-series="e6-0"]')).toHaveAttribute("data-status", "next")
   await playButton(page).click()
-  await expect(broadcast(page)).toContainText("grand final")
+  await expect(broadcast(page)).toContainText("Grand final Purnama")
   await expect(page.getByTestId("series-score")).toContainText("0–0")
 
   await reloadKeeps(page)
 
-  await expect(broadcast(page)).toContainText("grand final")
+  await expect(broadcast(page)).toContainText("Grand final Purnama")
   await expect(page.getByTestId("series-score")).toContainText("0–0")
   await watchOut(page)
   await expectFinished(page)
@@ -525,4 +525,21 @@ test("a visit without a season goes where the run is", async ({ page }) => {
   await page.goto("/#/musim")
   await page.reload()
   await expect(page).toHaveURL(/#\/draft$/)
+})
+
+test("the fade at the end of the mid-season list covers no player", async ({ page }) => {
+  const run = search("hard", "fade", (config) => {
+    const played = playRun(config, catalog, bots.sharp, { until: "midPick" })
+    return played.state.phase === "midPick" ? played : null
+  })
+  await openRun(page, run)
+  const list = page.locator(".team-list")
+  await list.evaluate((node) => node.scrollTo(0, node.scrollHeight))
+  const [row, fade] = await list.evaluate((node) => {
+    const last = node.querySelector("li:last-child")?.getBoundingClientRect().bottom ?? Number.NaN
+    const height = Number.parseFloat(getComputedStyle(node, "::after").height)
+    const end = node.querySelector(".draft__list")?.getBoundingClientRect().bottom ?? Number.NaN
+    return [last, end - height]
+  })
+  expect(row).toBeLessThanOrEqual(fade)
 })

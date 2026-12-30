@@ -1,6 +1,7 @@
 import {
   type Action,
   type Catalog,
+  findPlayer,
   type Legal,
   legal,
   ME,
@@ -9,6 +10,7 @@ import {
   type Place,
   type PlayerOption,
   type PlayerStat,
+  penalty,
   ROLES,
   type Role,
   type RunConfig,
@@ -226,6 +228,32 @@ export function swapOffers(slots: RunState["slots"], swaps: Legal["swaps"]): rea
     const outId = slots[role]
     return gain10 > 0 && inId !== null && outId !== null ? [{ role, inId, outId, gain10 }] : []
   })
+}
+
+export interface SwapReasons {
+  readonly inForm: number
+  readonly inPenalty: 0 | -1 | -10
+  readonly outPenalty: 0 | -1 | -10
+  /** What the swap changes beside the two players, in tenths of OVR. */
+  readonly chemistry10: number
+  readonly coach10: number
+}
+
+/** Everything that makes the gain of a swap, so that the numbers beside the two names add up to it. */
+export function swapReasons(state: RunState, catalog: Catalog, { role, inId, outId }: SwapOffer): SwapReasons {
+  const before = nextStage(state, catalog).parts
+  const after = nextStage(reduce(state, { t: "swap", role }, catalog), catalog).parts
+  const change = (belongs: (part: OvrPart) => boolean): number => {
+    const sum = (parts: readonly OvrPart[]) => parts.filter(belongs).reduce((total, { value10 }) => total + value10, 0)
+    return sum(after) - sum(before)
+  }
+  return {
+    inForm: formOf(after, inId),
+    inPenalty: penalty(findPlayer(catalog, inId), role),
+    outPenalty: penalty(findPlayer(catalog, outId), role),
+    chemistry10: change(({ kind }) => kind === "chemistry"),
+    coach10: change(({ kind, playerId }) => kind === "coach" && playerId !== null),
+  }
 }
 
 /** The form of the reserve in the next stage: the engine lists it once the reserve stands in a starting role. */

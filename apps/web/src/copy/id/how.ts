@@ -17,7 +17,7 @@ const topics: readonly Topic[] = [
   {
     title: "Alur satu musim",
     text: [
-      "Ini game menyusun tim esports. Pertandingan antara dua tim disebut seri, dan satu seri berisi beberapa game. Kamu tidak memainkan gimnya. Tugasmu menyusun tim: lima pemain inti, satu cadangan, dan satu pelatih.",
+      "Ini game menyusun tim esports. Pertandingan antara dua tim disebut seri, dan satu seri berisi beberapa game. Kamu tidak memainkan game-nya. Tugasmu menyusun tim: lima pemain inti, satu cadangan, dan satu pelatih.",
       "Lima pemain inti punya lima peran: EXP Lane, Jungler, Mid Lane, Gold Lane, dan Roamer. Setelah tim jadi, kamu ikut liga. Kalau lolos, lanjut ke playoff. Dua finalis playoff lalu tampil di Kejuaraan Purnama.",
     ],
   },

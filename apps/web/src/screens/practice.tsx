@@ -1,6 +1,6 @@
 import { type Legal, ME, ovrParts, type RunState, type Slot } from "@moonrise/engine"
 import { ArrowLeft } from "lucide-react"
-import { useEffect, useMemo, useState } from "react"
+import { useMemo, useState } from "react"
 import { type CatalogFile, retryCatalog, useCatalog } from "../catalog.ts"
 import { practice } from "../copy/id/practice.ts"
 import { CoachPicker } from "../practice/coach-picker.tsx"
@@ -9,9 +9,10 @@ import { PlayerPicker } from "../practice/player-picker.tsx"
 import { buildPool, type PlayerCard } from "../practice/pool.ts"
 import { TeamChips } from "../practice/team-chips.tsx"
 import { type Target, TeamSlots } from "../practice/team-slots.tsx"
-import { navigate } from "../router.tsx"
+import { navigate, type RoutePath, useRedirect } from "../router.tsx"
 import { type RunCommands, type RunView, useRun } from "../run.ts"
 import { SampleBadge } from "../sample-badge.tsx"
+import { StoreNotices } from "../store-notices.tsx"
 import { ActionBar } from "../ui/action-bar.tsx"
 import { Button } from "../ui/button.tsx"
 import { Notice } from "../ui/notice.tsx"
@@ -19,26 +20,26 @@ import { Sheet } from "../ui/sheet.tsx"
 import "../practice/practice.css"
 
 /** Where a player with this run belongs, or null when Practice itself can show something. */
-function elsewhere({ status, run, state, resume }: RunView): "#/" | "#/draft" | "#/musim" | null {
-  if (status === "blocked") return "#/"
+function elsewhere({ status, run, state, resume }: RunView): RoutePath | null {
+  if (status === "blocked") return "/"
   if (status !== "ready" || resume === "over") return null
   const started = run?.actions.some(({ t }) => t === "start") ?? false
-  if (started) return "#/musim"
-  return state.config.mode === "practice" ? null : "#/draft"
+  if (started) return "/musim"
+  return state.config.mode === "practice" ? null : "/draft"
 }
 
 export default function Practice() {
   const view = useRun()
   const catalog = useCatalog()
   const target = elsewhere(view)
+  useRedirect("/latihan", target)
 
-  // Replacing keeps the back button from bouncing. No dependency list: Suspense keeps this screen alive while the next
-  // one loads, and coming back before that must redirect again.
-  useEffect(() => {
-    if (target) location.replace(target)
-  })
-
-  if (target) return null
+  if (target)
+    return (
+      <div className="screen">
+        <p role="status">{practice.status.redirecting}</p>
+      </div>
+    )
   const { status, state, legal, resume } = view
   const building = status === "ready" && state.config.mode === "practice" && resume !== "over"
 
@@ -55,6 +56,7 @@ export default function Practice() {
         </div>
         <p>{practice.intro}</p>
       </header>
+      <StoreNotices />
 
       {building && catalog.status === "ready" ? (
         <Builder catalog={catalog.catalog} state={state} legal={legal} dispatch={view.dispatch} />

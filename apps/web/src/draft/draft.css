@@ -292,5 +292,6 @@
 
   .draft__bar .action-bar__actions {
     flex: none;
+    margin-inline-start: auto;
   }
 }

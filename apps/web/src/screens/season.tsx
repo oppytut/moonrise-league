@@ -1,6 +1,6 @@
-import { useEffect } from "react"
 import { retryCatalog, useCatalog } from "../catalog.ts"
 import { season as copy } from "../copy/id/season.ts"
+import { useRedirect } from "../router.tsx"
 import { useRun } from "../run.ts"
 import { seasonRedirect } from "../season/model.ts"
 import { SeasonFlow } from "../season/season-flow.tsx"
@@ -11,12 +11,7 @@ export default function Season() {
   const run = useRun()
   const catalog = useCatalog()
   const redirect = seasonRedirect(run)
-
-  // replace, not push: going back must not land here and be sent away again.
-  // After every render: while the next screen is still loading this one stays mounted and can be shown again.
-  useEffect(() => {
-    if (redirect) location.replace(`#${redirect}`)
-  })
+  useRedirect("/musim", redirect)
 
   if (run.status === "failed")
     return (

@@ -1,10 +1,3 @@
-/* Four cards across at 360px; larger text gives fewer columns instead of clipped names. */
-.slot-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(4.75rem, 100%), 1fr));
-  gap: var(--space-2);
-}
-
 .slot-card {
   display: flex;
   flex-direction: column;
@@ -20,7 +13,6 @@
   font-size: var(--text-s);
   text-align: start;
   line-height: 1.2;
-  transition: background-color var(--motion);
 }
 
 .slot-card[data-filled] {
@@ -28,25 +20,6 @@
   border-color: var(--hairline);
   background: var(--surface);
   color: var(--text);
-}
-
-button.slot-card[data-filled] {
-  border-color: var(--control);
-}
-
-@media (hover: hover) {
-  button.slot-card:hover:enabled {
-    background: var(--raised);
-  }
-}
-
-button.slot-card[aria-pressed="true"] {
-  background: var(--raised);
-}
-
-button.slot-card:disabled {
-  border-color: var(--hairline);
-  color: var(--muted);
 }
 
 .slot-card__head {
@@ -61,18 +34,12 @@ button.slot-card:disabled {
   font-weight: 700;
 }
 
-.slot-card__check {
-  margin-inline-start: auto;
-  color: var(--you);
-}
-
 .slot-card__name {
   overflow-wrap: anywhere;
   font-weight: 700;
 }
 
-.slot-card:not([data-filled]) .slot-card__name,
-.slot-card:disabled .slot-card__name {
+.slot-card:not([data-filled]) .slot-card__name {
   font-weight: 450;
 }
 

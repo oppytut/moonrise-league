@@ -1,4 +1,4 @@
-import type { PlayerStat } from "@moonrise/engine"
+import { compareMvps, PLAYOFF_TEAMS, type PlayerStat } from "@moonrise/engine"
 import { Fragment } from "react"
 import { playerName, teamName } from "../broadcast/model.ts"
 import { broadcastCopy } from "../copy/id/broadcast.ts"
@@ -7,7 +7,6 @@ import { ui } from "../copy/id/ui.ts"
 import { RoleGlyph } from "../ui/role-glyph.tsx"
 import type { SeasonReport } from "./model.ts"
 
-const PLAYOFF_PLACES = 6
 const LEADERS = 5
 
 export function StandingsPanel({ report }: { report: SeasonReport }) {
@@ -42,7 +41,7 @@ export function StandingsPanel({ report }: { report: SeasonReport }) {
                   <td>{copy.history.score(won, lost)}</td>
                   <td>{gameDiff === 0 ? 0 : ui.signed(gameDiff)}</td>
                 </tr>
-                {i === PLAYOFF_PLACES - 1 && table.length > PLAYOFF_PLACES && (
+                {i === PLAYOFF_TEAMS - 1 && table.length > PLAYOFF_TEAMS && (
                   <tr className="sheet-table__cut">
                     <td colSpan={4}>{copy.table.cut}</td>
                   </tr>
@@ -57,11 +56,9 @@ export function StandingsPanel({ report }: { report: SeasonReport }) {
   )
 }
 
-const byMvps = (a: PlayerStat, b: PlayerStat) => b.mvps - a.mvps || b.kills - a.kills
-
 export function StatsPanel({ report }: { report: SeasonReport }) {
-  const mine = report.stats.filter(({ teamId }) => teamId === "me").sort(byMvps)
-  const leaders = [...report.stats].sort(byMvps).slice(0, LEADERS)
+  const mine = report.stats.filter(({ teamId }) => teamId === "me").sort(compareMvps)
+  const leaders = [...report.stats].sort(compareMvps).slice(0, LEADERS)
   return (
     <>
       <StatTable title={copy.stats.mine} rows={mine} report={report} />

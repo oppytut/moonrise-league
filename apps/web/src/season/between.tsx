@@ -1,13 +1,13 @@
 import { findTeam, ME, type RunState } from "@moonrise/engine"
 import { Play } from "lucide-react"
 import { useId, useMemo, useState } from "react"
-import { ovrText } from "../broadcast/model.ts"
 import { Standings } from "../broadcast/table-panels.tsx"
 import { useMedia } from "../broadcast/use-media.ts"
 import { broadcastCopy } from "../copy/id/broadcast.ts"
 import { season as copy } from "../copy/id/season.ts"
-import { StoreNotices } from "../draft/store-notices.tsx"
+import { ovrText } from "../format.ts"
 import { navigate } from "../router.tsx"
+import { StoreNotices } from "../store-notices.tsx"
 import { ActionBar } from "../ui/action-bar.tsx"
 import { Button } from "../ui/button.tsx"
 import { MoonRow } from "../ui/moon-row.tsx"
@@ -168,7 +168,6 @@ export function Between(props: SeasonViewProps) {
         state={state}
         catalog={catalog}
         parts={next.parts}
-        reserveForm={reserve}
         onSwap={(role) => dispatch({ t: "swap", role })}
         onKeep={() => setKeptKey(key)}
       />

@@ -1,8 +1,8 @@
-import { useEffect } from "react"
 import { retryCatalog, useCatalog } from "../catalog.ts"
 import { draft } from "../copy/id/draft.ts"
 import { DraftBoard } from "../draft/board.tsx"
 import { redirectFor } from "../draft/model.ts"
+import { useRedirect } from "../router.tsx"
 import { useRun } from "../run.ts"
 import { Button } from "../ui/button.tsx"
 import { Notice } from "../ui/notice.tsx"
@@ -13,11 +13,7 @@ export default function Draft() {
   const { status, state, legal, dispatch } = useRun()
   const catalog = useCatalog()
   const redirect = redirectFor({ status, state })
-
-  // replace, not push: going back must not land here and be sent away again.
-  useEffect(() => {
-    if (redirect) location.replace(`#${redirect}`)
-  }, [redirect])
+  useRedirect("/draft", redirect)
 
   if (status === "failed")
     return (

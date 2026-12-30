@@ -10,7 +10,7 @@ const catalog: Catalog = JSON.parse(
 )
 const players: readonly PlayerEntry[] = catalog.teams.flatMap((team) => team.players)
 
-function shownPenalty(role: Role, player: PlayerEntry | undefined, penalty10: number): string {
+function cardOf(role: Role, player: PlayerEntry | undefined): string {
   if (!player) throw new Error("no such player in the fixture")
   const config = {
     mode: "hard",
@@ -21,8 +21,7 @@ function shownPenalty(role: Role, player: PlayerEntry | undefined, penalty10: nu
   } as const
   const start = createRun(config, catalog)
   const state = { ...start, slots: { ...start.slots, [role]: player.id } }
-  const parts = [{ kind: "penalty", playerId: player.id, value10: penalty10 } as const]
-  return renderToStaticMarkup(createElement(TeamStrip, { state, catalog, parts, ratingsVisible: true }))
+  return renderToStaticMarkup(createElement(TeamStrip, { state, catalog, ratingsVisible: true }))
 }
 
 describe("the role penalty on a team card", () => {
@@ -30,13 +29,18 @@ describe("the role penalty on a team card", () => {
   const sideRole = players.find((player) => player.alt.length > 0)
 
   test("shows ten points for a role the player does not have", () => {
-    expect(shownPenalty("EXP", wrongRole, -20)).toContain("Penalti \u221210")
+    expect(cardOf("EXP", wrongRole)).toContain("Penalti \u221210")
   })
 
   test("shows one point for a second role", () => {
-    const html = shownPenalty(sideRole?.alt[0] ?? "EXP", sideRole, -2)
+    const html = cardOf(sideRole?.alt[0] ?? "EXP", sideRole)
 
     expect(html).toContain("Penalti \u22121")
     expect(html).not.toContain("Penalti \u221210")
+  })
+
+  test("shows nothing for the own role", () => {
+    const player = players[0]
+    expect(cardOf(player?.role ?? "EXP", player)).not.toContain("Penalti")
   })
 })

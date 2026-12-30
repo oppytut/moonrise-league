@@ -15,9 +15,6 @@ export default function MoonRowDemo() {
       <DemoState name="Musim sempurna, 14 laga">
         <MoonRow total={14} results={results("wwwwwwwwwwwwww")} />
       </DemoState>
-      <DemoState name="Lawan">
-        <MoonRow total={16} results={results("lwlwwllwlwwlwlww")} side="opponent" label="Musim lawan" />
-      </DemoState>
       <DemoState name="Bukan kontrol: tanpa fokus, nonaktif, atau terpilih">
         <p>Purnama hanya menampilkan hasil.</p>
       </DemoState>

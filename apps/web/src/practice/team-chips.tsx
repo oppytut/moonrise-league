@@ -1,8 +1,9 @@
 import { type Catalog, findPlayer, type OvrPart } from "@moonrise/engine"
 import { practice } from "../copy/id/practice.ts"
 import { ui } from "../copy/id/ui.ts"
+import { signed10 } from "../format.ts"
 import { StatChip } from "../ui/stat-chip.tsx"
-import { hiddenOvr, signed10 } from "./summary.ts"
+import { hiddenOvr } from "./summary.ts"
 
 export interface TeamChipsProps {
   catalog: Catalog

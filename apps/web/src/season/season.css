@@ -251,7 +251,6 @@ section.musim-table {
 
   .action-bar__hint {
     flex: none;
-    font-size: var(--text-xs);
     text-align: center;
     text-wrap: balance;
   }

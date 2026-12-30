@@ -1,4 +1,5 @@
 import type { GameEvent, Standing } from "@moonrise/engine"
+import { stageName } from "./stages.ts"
 
 export interface LineWords {
   readonly team: string
@@ -39,20 +40,6 @@ export const eventLines: Readonly<Record<GameEvent["k"], readonly Line[]>> = {
   ],
 }
 
-const stageNames: Readonly<Record<string, string>> = {
-  p1: "Playoff babak 1",
-  p2: "Playoff babak 2",
-  p3: "Playoff: final atas",
-  p4: "Playoff: final bawah",
-  p5: "Grand final playoff",
-  e1: "Purnama: perempat final",
-  e2: "Purnama: ronde 2",
-  e3: "Purnama: bawah ronde 2",
-  e4: "Purnama: final atas",
-  e5: "Purnama: final bawah",
-  e6: "Purnama: grand final",
-}
-
 const decidedBy: Readonly<Record<Standing["decidedBy"], string | null>> = {
   wins: null,
   games: "selisih game",
@@ -63,7 +50,7 @@ const decidedBy: Readonly<Record<Standing["decidedBy"], string | null>> = {
 
 export const broadcastCopy = {
   screen: "Siaran pertandingan",
-  stage: (stageId: string) => stageNames[stageId] ?? `Pekan ${stageId.slice(1)}`,
+  stage: stageName,
   bestOf: (games: number) => `Bo${games}`,
   game: (no: number) => `Game ${no}`,
   seriesOf: (no: number, total: number) => `Laga ${no}/${total}`,

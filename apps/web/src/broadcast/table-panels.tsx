@@ -1,11 +1,9 @@
-import type { SeriesResult, Standing } from "@moonrise/engine"
+import { PLAYOFF_TEAMS, type SeriesResult, type Standing } from "@moonrise/engine"
 import { Fragment } from "react"
 import { broadcastCopy as copy } from "../copy/id/broadcast.ts"
 import { ui } from "../copy/id/ui.ts"
 import { type BeforeAfter, type BroadcastNames, teamName } from "./model.ts"
 import { seriesScore } from "./progress.ts"
-
-const PLAYOFF_PLACES = 6
 
 export interface StandingsProps {
   readonly table: BeforeAfter<Standing>
@@ -50,7 +48,7 @@ export function Standings({ table, names, isStageShown }: StandingsProps) {
                   </td>
                   <td>{gameDiff === 0 ? 0 : ui.signed(gameDiff)}</td>
                 </tr>
-                {i === PLAYOFF_PLACES - 1 && rows.length > PLAYOFF_PLACES && (
+                {i === PLAYOFF_TEAMS - 1 && rows.length > PLAYOFF_TEAMS && (
                   <tr className="bc-table__cut">
                     <td colSpan={4}>{copy.cutLine}</td>
                   </tr>

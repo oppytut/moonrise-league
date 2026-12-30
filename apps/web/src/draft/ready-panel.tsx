@@ -1,6 +1,7 @@
 import { type Catalog, findTeam, HARD_BUDGET, ME, type OvrPart } from "@moonrise/engine"
 import { draft } from "../copy/id/draft.ts"
-import { formatTenths, summarizeOvr } from "./model.ts"
+import { ovrText } from "../format.ts"
+import { summarizeOvr } from "./model.ts"
 
 export interface ReadyPanelProps {
   readonly catalog: Catalog
@@ -26,7 +27,7 @@ export function ReadyPanel({ catalog, parts, starterIds, table, coachName, budge
       <dl className="ready__numbers">
         <div>
           <dt>{draft.ready.ovr}</dt>
-          <dd className="num">{summary.total10 === null ? draft.ovr.none : formatTenths(summary.total10)}</dd>
+          <dd className="num">{summary.total10 === null ? draft.ovr.none : ovrText(summary.total10)}</dd>
         </div>
         <div>
           <dt>{draft.ready.chemistry}</dt>
@@ -45,7 +46,7 @@ export function ReadyPanel({ catalog, parts, starterIds, table, coachName, budge
             <li key={teamId} data-me={teamId === ME || undefined}>
               <span className="num">{index + 1}</span>
               <span>{teamId === ME ? draft.ready.mine : findTeam(catalog, teamId).name}</span>
-              <span className="num">{formatTenths(ovr10)}</span>
+              <span className="num">{ovrText(ovr10)}</span>
             </li>
           ))}
         </ol>

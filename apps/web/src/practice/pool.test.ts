@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs"
 import { type Catalog, leagueTeams, type PlayerOption } from "@moonrise/engine"
 import { describe, expect, it } from "vitest"
 import { practice } from "../copy/id/practice.ts"
+import { signed10 } from "../format.ts"
 import {
   availability,
   buildPool,
@@ -12,7 +13,7 @@ import {
   searchCards,
   searchPlayers,
 } from "./pool.ts"
-import { hiddenOvr, signed10 } from "./summary.ts"
+import { hiddenOvr } from "./summary.ts"
 
 const catalog: Catalog = JSON.parse(
   readFileSync(new URL("../../../../packages/engine/test/fixtures/catalog.json", import.meta.url), "utf8"),

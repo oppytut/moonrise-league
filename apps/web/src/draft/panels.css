@@ -27,9 +27,10 @@
   font-size: var(--text-s);
 }
 
-.draft__list {
+/* Two classes, because the season screen resets every list inside it. */
+.panel .draft__list {
   margin: 0;
-  padding: 0 0 var(--space-4);
+  padding: 0 0 var(--space-6);
   list-style: none;
 }
 

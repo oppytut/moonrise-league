@@ -88,5 +88,3 @@ export function summarizeOvr(parts: readonly OvrPart[], starterIds: readonly str
     starters,
   }
 }
-
-export const formatTenths = (value10: number): string => `${Math.trunc(value10 / 10)},${Math.abs(value10 % 10)}`

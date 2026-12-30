@@ -1,6 +1,7 @@
 import type { OvrPart, PlayerOption, Role, RunState } from "@moonrise/engine"
 import { describe, expect, it } from "vitest"
-import { formatTenths, redirectFor, sortOptions, summarizeOvr, tapSlot } from "./model.ts"
+import { ovrText } from "../format.ts"
+import { redirectFor, sortOptions, summarizeOvr, tapSlot } from "./model.ts"
 import { flickerCodes } from "./spin.ts"
 
 const option = (playerId: string, slots: readonly Role[], blocked: PlayerOption["blocked"] = null): PlayerOption => ({
@@ -88,10 +89,10 @@ describe("summarizeOvr", () => {
   })
 })
 
-describe("formatTenths", () => {
+describe("tenths of OVR", () => {
   it("writes tenths with a decimal comma", () => {
-    expect(formatTenths(820)).toBe("82,0")
-    expect(formatTenths(795)).toBe("79,5")
+    expect(ovrText(820)).toBe("82,0")
+    expect(ovrText(795)).toBe("79,5")
   })
 })
 

@@ -55,6 +55,7 @@ export const practice = {
   noSkillEffect: "Hanya Anak Didik.",
 
   status: {
+    redirecting: "Membuka halaman yang pas\u2026",
     loading: "Memuat data pemain\u2026",
     failedTitle: "Data pemain gagal dimuat",
     failed: "Periksa koneksimu, lalu coba lagi.",

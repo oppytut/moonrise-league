@@ -1,6 +1,15 @@
-import { foldStats, type GameEvent, type PlayerStat, ROLES, type Role, type RoleStats } from "@moonrise/engine"
+import {
+  compareMvps,
+  foldStats,
+  type GameEvent,
+  type PlayerStat,
+  ROLES,
+  type Role,
+  type RoleStats,
+} from "@moonrise/engine"
 import { broadcastCopy as copy } from "../copy/id/broadcast.ts"
 import { ui } from "../copy/id/ui.ts"
+import { ovrText } from "../format.ts"
 import { RoleGlyph } from "../ui/role-glyph.tsx"
 import { commentary } from "./commentary.ts"
 import {
@@ -8,7 +17,6 @@ import {
   type BroadcastNames,
   type BroadcastSeries,
   minutesText,
-  ovrText,
   playerName,
   type Side,
   teamName,
@@ -63,7 +71,7 @@ function SeasonStats({
   names: BroadcastNames
   isAfter: boolean
 }) {
-  const mine = rows.filter((row) => row.teamId === "me").sort((a, b) => b.mvps - a.mvps || b.kills - a.kills)
+  const mine = rows.filter((row) => row.teamId === "me").sort(compareMvps)
   return (
     <>
       <h2 className="bc-heading">{copy.seasonStats}</h2>

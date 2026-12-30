@@ -18,6 +18,7 @@ import {
 } from "@moonrise/engine"
 import { expect, type Locator, type Page, test } from "@playwright/test"
 import { result as copy } from "../apps/web/src/copy/id/result.ts"
+import { matchName, seriesName } from "../apps/web/src/copy/id/stages.ts"
 import { type BotName, bots, configFor, type PlayedRun, playRun } from "../packages/engine/balance/bots.ts"
 
 const RUN_KEY = "moonrise.v1.run"
@@ -221,14 +222,18 @@ async function checkBracket(panel: Locator, series: readonly SeriesResult[], pla
     .locator(".bracket__series")
     .evaluateAll((items) =>
       items.map((item) =>
-        [...item.children].map((side) => [
-          side.firstElementChild?.firstChild?.textContent,
-          side.lastElementChild?.textContent,
-        ]),
+        [...item.children].map((part) =>
+          part.classList.contains("bracket__name")
+            ? part.textContent
+            : [part.firstElementChild?.firstChild?.textContent, part.lastElementChild?.textContent],
+        ),
       ),
     )
   expect(shown).toEqual(
-    series.map((entry) => entry.teamIds.map((teamId, side) => [teamName(teamId), `${scoreOf(entry)[side]}`])),
+    series.map((entry) => [
+      seriesName(entry.id),
+      ...entry.teamIds.map((teamId, side) => [teamName(teamId), `${scoreOf(entry)[side]}`]),
+    ]),
   )
   const listed = await panel
     .locator(".places li")
@@ -258,6 +263,7 @@ async function checkMatches(season: Locator, run: PlayedRun) {
   await expect(cards).toHaveCount(mine.length)
   const shown = await cards.evaluateAll((items) =>
     items.map((item) => ({
+      stage: item.querySelector(".match__stage")?.textContent,
       opponent: item.querySelector(".match__opponent")?.textContent,
       score: item.querySelector(".match__score")?.textContent,
       mvps: [...item.querySelectorAll(".match__games li")].map(
@@ -270,6 +276,7 @@ async function checkMatches(season: Locator, run: PlayedRun) {
       const side = series.teamIds.indexOf("me")
       const score = scoreOf(series)
       return {
+        stage: copy.series(matchName(series.id), series.bestOf),
         opponent: copy.matches.versus(teamName(series.teamIds[side === 0 ? 1 : 0])),
         score: `${score[side]}\u2013${score[side === 0 ? 1 : 0]}`,
         mvps: series.games.map(({ winner, mvp }) => copy.matches.mvp(playerName(series.lineups[winner][mvp]))),

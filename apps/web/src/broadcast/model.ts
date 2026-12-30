@@ -61,10 +61,6 @@ export function playerName(names: BroadcastNames, playerId: string): string {
   return names.players[playerId] ?? playerId
 }
 
-export function ovrText(ovr10: number): string {
-  return `${Math.trunc(ovr10 / 10)},${Math.abs(ovr10 % 10)}`
-}
-
 export function minutesText(seconds: number): string {
   return `${String(Math.floor(seconds / 60)).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`
 }
