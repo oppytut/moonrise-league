@@ -29,6 +29,8 @@ GitHub menjalankan semuanya kecuali `pnpm test:balance` pada setiap pull request
 pnpm exec playwright install firefox webkit
 ```
 
+Di Linux, tambahkan `--with-deps` kalau browsernya tidak mau terbuka karena ada pustaka sistem yang kurang.
+
 Untuk menjalankan satu berkas di ukuran layar HP saja:
 
 ```sh
