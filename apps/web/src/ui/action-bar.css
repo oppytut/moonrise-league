@@ -10,6 +10,11 @@
   background: var(--ink);
 }
 
+/* Keeps whatever gets the keyboard focus clear of the bar that lies over the end of the page. */
+html:has(.action-bar) {
+  scroll-padding-bottom: 6rem;
+}
+
 .action-bar__hint {
   flex: 1 1 6rem;
   color: var(--muted);
