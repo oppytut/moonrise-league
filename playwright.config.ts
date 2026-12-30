@@ -6,8 +6,10 @@ const port = Number(process.env.E2E_PORT ?? 4173)
 const parityPort = port + 1000
 const mode = `--mode e2e-${port}`
 const parityOnly = /parity\.spec\.ts/
+// Without an installed Chrome: E2E_CHANNEL=chromium-headless-shell, after `playwright install --only-shell chromium`.
+const channel = process.env.E2E_CHANNEL ?? "chrome"
 const chrome = (width: number, height: number, isMobile: boolean) => ({
-  channel: "chrome",
+  channel,
   viewport: { width, height },
   isMobile,
   hasTouch: isMobile,
