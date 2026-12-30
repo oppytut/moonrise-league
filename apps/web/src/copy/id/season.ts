@@ -53,6 +53,7 @@ export const season = {
     reserve: "Cadangan",
     form: "Panah = form untuk tahap berikutnya, menambah atau mengurangi rating (tanpa panah: tetap). Angka besar = rating dasar.",
     noForm: "Angka besar = rating dasar.",
+    reserveLater: "Form cadangan terlihat mulai pekan 2, saat dia bisa dimainkan.",
     coach: (name: string, skill: string) => `Pelatih: ${name} \u00b7 ${skill}`,
     noSkill: "tanpa keahlian khusus",
     advice: "Lihat saran pergantian",

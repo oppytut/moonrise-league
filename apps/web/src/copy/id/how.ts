@@ -190,6 +190,19 @@ const topics: readonly Topic[] = [
     ],
   },
   {
+    title: "Angka di siaran dan tabel",
+    text: [
+      "Saat siaran, skor besar di atas adalah jumlah kill kedua tim di game itu. Pemenangnya tim yang menghancurkan markas lawan, jadi tim dengan kill lebih sedikit tetap bisa menang.",
+    ],
+    points: [
+      "K/D/A: kill, mati, dan assist (membantu kill teman).",
+      "MVP game: pemain tim pemenang dengan nilai tertinggi. Nilainya 6 \u00d7 kill + 3 \u00d7 assist \u2212 4 \u00d7 mati.",
+      "MVP musim: pemain timmu yang paling sering jadi MVP game.",
+      "M\u2013K: seri menang dan kalah. Selisih: game menang dikurangi game kalah.",
+      "Sorotan: hanya laga penting yang disiarkan penuh, sisanya langsung tampil hasilnya. Matikan kalau mau menonton semuanya.",
+    ],
+  },
+  {
     title: "Playoff liga",
     text: [
       "Angka #1 sampai #6 adalah peringkat klasemen. Yang kalah di babak 1 langsung tersingkir. Mulai babak 2, tim yang kalah di jalur atas masih dapat satu kesempatan lagi di jalur bawah.",

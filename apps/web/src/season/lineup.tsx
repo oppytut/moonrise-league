@@ -48,6 +48,7 @@ export function Lineup({ state, catalog, parts, reserveForm, children }: LineupP
           <p>{copy.lineup.coach(coach.name, coach.skill ? coachSkills[coach.skill].name : copy.lineup.noSkill)}</p>
         )}
         <p>{hasForm ? copy.lineup.form : copy.lineup.noForm}</p>
+        {hasForm && reserveForm === null && <p>{copy.lineup.reserveLater}</p>}
         {children}
       </div>
     </section>

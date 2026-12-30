@@ -17,6 +17,7 @@ export const practice = {
   chemistryRule:
     "Setiap pasangan pemain inti dari organisasi yang sama bernilai 1 poin, atau 2 poin kalau satu tim dan musim. Paling banyak 6 poin, tiap poin +0,5 OVR.",
   penalty: "Penalti",
+  penaltyUnit: "Dihitung dalam OVR: tiap 1 poin rating bernilai 0,2 OVR.",
   noPenalty: "Semua pemain inti ada di peran yang pas.",
 
   season: (number: number, leagueName: string | null) => `${leagueName ?? ui.season} ${number}`,

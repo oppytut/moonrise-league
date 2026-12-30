@@ -37,7 +37,14 @@ export function TeamChips({ catalog, parts }: TeamChipsProps) {
         <p>{practice.chemistryRule}</p>
       </StatChip>
       <StatChip label={practice.penalty} value={signed10(penalty10)}>
-        {penalties.length === 0 ? <p>{practice.noPenalty}</p> : <ul className="practice-parts">{penaltyList}</ul>}
+        {penalties.length === 0 ? (
+          <p>{practice.noPenalty}</p>
+        ) : (
+          <>
+            <ul className="practice-parts">{penaltyList}</ul>
+            <p>{practice.penaltyUnit}</p>
+          </>
+        )}
       </StatChip>
     </div>
   )
