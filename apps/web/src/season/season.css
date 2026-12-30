@@ -131,9 +131,12 @@
   }
 }
 
+/* The target reaches up over its label, so it is full size without making the row taller. */
 .musim-stats__ovr {
   min-width: var(--touch);
-  padding: 0;
+  min-height: var(--touch);
+  margin-top: -1.25rem;
+  padding: 1.25rem 0 0;
   border: 0;
   background: none;
   color: var(--you);
