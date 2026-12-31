@@ -69,8 +69,9 @@ export const broadcastCopy = {
   speedName: (speed: number) => `${speed}x`,
   highlights: "Sorotan",
   highlightsHint: "Mode Sorotan: laga yang mudah ditampilkan sebagai hasil singkat",
-  quickResultNote:
-    "Mode Sorotan aktif: laga yang mudah ditampilkan sebagai hasil singkat. Matikan tombol Sorotan untuk menonton semua game.",
+  quickResultNote: "Mode Sorotan: ditampilkan ringkas.",
+  highlightsExplain:
+    "Saat tombol Sorotan menyala, hanya laga penting yang disiarkan penuh; laga lain langsung tampil sebagai hasil singkat. Matikan tombol Sorotan di atas peta kalau kamu ingin menonton semuanya.",
   skip: "Lewati",
   tabs: "Menu siaran",
   tabMap: "Peta",

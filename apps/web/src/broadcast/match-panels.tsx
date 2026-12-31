@@ -182,6 +182,8 @@ export function Detail({ names, series, mine, events, decided }: MatchPanelProps
           </li>
         ))}
       </ul>
+      <h2 className="bc-heading">{copy.highlights}</h2>
+      <p className="bc-note">{copy.highlightsExplain}</p>
     </>
   )
 }

@@ -321,6 +321,7 @@ test("tabs switch the panel, each scrolls by itself, and the page never scrolls"
     await page.getByRole("tab", { name }).click()
     await page.clock.runFor(100)
     await expect(page.getByRole("tabpanel", { name })).toBeVisible()
+    if (name === "Detail") await expect(page.getByRole("tabpanel", { name })).toContainText(copy.highlightsExplain)
     expect(await scrollOverflow(page)).toEqual(NO_OVERFLOW)
     expect(await page.getByRole("tabpanel", { name }).evaluate((node) => getComputedStyle(node).overflowY)).toBe("auto")
     await capture(page, `tab-${name.toLowerCase().replace(" ", "-")}`)
