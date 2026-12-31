@@ -51,6 +51,13 @@ The code accepts a catalog with `"kind": "real"`, but this folder holds none. Th
 - Other uses go through the [LiquipediaDB API](https://liquipedia.net/api). Its free plan covers open-source, non-commercial public websites, needs approval, and is usually limited in time.
 - We found no clause about publishing the result as a static file. An application must therefore ask for exactly that, and must mention the planned phone apps.
 
+Re-checked on 31 December 2026 against the live [API terms](https://liquipedia.net/api-terms-of-use) and [Liquipedia:Copyrights](https://liquipedia.net/commons/Liquipedia:Copyrights):
+
+- Caching is explicitly encouraged: "Re-use / cache your API results for as long as possible - do not issue repeated requests which return the same data."
+- The rate limit now follows the plan: "Keep all your requests within the rate limit your plan provides" (the older fixed 60/hour line is gone).
+- Attribution must say the content is from Liquipedia and link to Liquipedia or the article itself. Never commit an API key ("Do not share your API Keys with third parties").
+- Applications go through the short contact form at the bottom of `https://liquipedia.net/api` (plan option `Free (check FAQ first)`, message capped at 2,000 characters). Because the message is that short, confirm the static-file, snapshot-after-expiry and app-store permissions in the written reply before committing data. `#api-help` on the official Discord is the follow-up channel if a form request is rejected or unclear.
+
 ### When real data may be committed
 
 One of these two must be true:
