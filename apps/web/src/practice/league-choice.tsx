@@ -2,7 +2,7 @@ import { type Catalog, drawnTeamId, findTeam, type RunState } from "@moonrise/en
 import { useId, useMemo } from "react"
 import { practice } from "../copy/id/practice.ts"
 import { ui } from "../copy/id/ui.ts"
-import { seasonStrengths } from "../season-strength.ts"
+import { seasonStrengths } from "../league-strength.ts"
 import { Pill } from "../ui/pill.tsx"
 import type { Pool } from "./pool.ts"
 

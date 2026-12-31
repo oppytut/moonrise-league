@@ -17,7 +17,7 @@ import {
 import { expect, type Locator, type Page, test } from "@playwright/test"
 import { draft as copy } from "../apps/web/src/copy/id/draft.ts"
 import { ui } from "../apps/web/src/copy/id/ui.ts"
-import { seasonStrengths } from "../apps/web/src/season-strength.ts"
+import { seasonStrengths } from "../apps/web/src/league-strength.ts"
 
 const RUN_KEY = "moonrise.v1.run"
 const SLOT_COUNT = 6
@@ -383,8 +383,15 @@ test("the league sheet compares the weight of every season without showing ratin
   )
   const list = sheet.getByRole("list", { name: ui.seasonStrength.listLabel })
   await expect(list.getByRole("listitem")).toHaveCount(catalog.seasons.length)
+  for (const [index, entry] of catalog.seasons.entries()) {
+    await expect(list.getByRole("listitem").nth(index).locator("strong")).toHaveText(
+      ui.seasonStrength[strengths[entry.id] ?? "typical"],
+    )
+  }
 
-  const other = catalog.seasons.find(({ id }) => id !== currentId)
+  const currentStrength = strengths[currentId] ?? "typical"
+  const candidates = catalog.seasons.filter(({ id }) => id !== currentId)
+  const other = candidates.find(({ id }) => (strengths[id] ?? "typical") !== currentStrength) ?? candidates[0]
   if (!other) throw new Error("the catalog has only one season")
   await sheet.getByRole("button", { name: `Musim ${other.number}`, exact: true }).click()
   await expect(sheet.getByTestId("league-strength")).toHaveText(

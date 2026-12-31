@@ -11,7 +11,7 @@ import {
 } from "@moonrise/engine"
 import { expect, type Locator, type Page, test } from "@playwright/test"
 import { ui } from "../apps/web/src/copy/id/ui.ts"
-import { seasonStrengths } from "../apps/web/src/season-strength.ts"
+import { seasonStrengths } from "../apps/web/src/league-strength.ts"
 
 const RUN_KEY = "moonrise.v1.run"
 const HISTORY_KEY = "moonrise.v1.history"
@@ -409,6 +409,12 @@ test("no rating, price, record or OVR is anywhere in the DOM before the season s
   await capture(page, "ovr")
   await page.keyboard.press("Escape")
 
+  await page.getByRole("button", { name: /^Penalti/ }).click()
+  const penaltyDialog = page.getByRole("dialog", { name: /^Penalti/ })
+  await expect(penaltyDialog).toContainText("Dihitung dalam OVR")
+  await page.keyboard.press("Escape")
+  await expect(penaltyDialog).toBeHidden()
+
   await openSlot(page, "SUB")
   await expect(rows(page)).toHaveCount(leaguePlayers.length)
   await expectNothingHidden(page)
@@ -539,9 +545,11 @@ test("the league section explains how heavy the chosen season is", async ({ page
   )
   if (!saved) throw new Error("practice did not save a run")
   const state = replay(saved.config, saved.actions, catalog)
-  await expect(box).toContainText(ui.seasonStrength.sentence[strengths[state.seasonId] ?? "typical"])
+  const currentStrength = strengths[state.seasonId] ?? "typical"
+  await expect(box).toContainText(ui.seasonStrength.sentence[currentStrength])
 
-  const other = catalog.seasons.find(({ id }) => id !== state.seasonId)
+  const candidates = catalog.seasons.filter(({ id }) => id !== state.seasonId)
+  const other = candidates.find(({ id }) => (strengths[id] ?? "typical") !== currentStrength) ?? candidates[0]
   if (!other) throw new Error("the catalog has only one season")
   await page
     .getByRole("group", { name: "Musim liga" })

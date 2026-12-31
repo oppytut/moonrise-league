@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs"
 import type { Catalog } from "@moonrise/engine"
 import { expect, test } from "vitest"
 import { ui } from "./copy/id/ui.ts"
-import { seasonStrengths } from "./season-strength.ts"
+import { seasonStrengths } from "./league-strength.ts"
 
 const catalog: Catalog = JSON.parse(
   readFileSync(new URL("../../../packages/engine/test/fixtures/catalog.json", import.meta.url), "utf8"),
