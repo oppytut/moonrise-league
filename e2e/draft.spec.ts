@@ -16,6 +16,8 @@ import {
 } from "@moonrise/engine"
 import { expect, type Locator, type Page, test } from "@playwright/test"
 import { draft as copy } from "../apps/web/src/copy/id/draft.ts"
+import { ui } from "../apps/web/src/copy/id/ui.ts"
+import { seasonStrengths } from "../apps/web/src/season-strength.ts"
 
 const RUN_KEY = "moonrise.v1.run"
 const SLOT_COUNT = 6
@@ -367,6 +369,30 @@ test("the chips and the league choice explain themselves", async ({ page }) => {
   await sheet.getByRole("button", { name: findTeam(catalog, other).name }).click()
   expect((await stateOf(page)).replacedTeamId).toBe(other)
   await sheet.getByRole("button", { name: "Selesai" }).click()
+  await fits(page)
+})
+
+test("the league sheet compares the weight of every season without showing ratings", async ({ page }) => {
+  await startDraft(page, "Normal")
+  const strengths = seasonStrengths(catalog)
+  await page.getByRole("button", { name: /^Ganti tim yang digantikan/ }).click()
+  const sheet = page.getByRole("dialog", { name: "Liga dan tim" })
+  const currentId = (await stateOf(page)).seasonId
+  await expect(sheet.getByTestId("league-strength")).toHaveText(
+    ui.seasonStrength.sentence[strengths[currentId] ?? "typical"],
+  )
+  const list = sheet.getByRole("list", { name: ui.seasonStrength.listLabel })
+  await expect(list.getByRole("listitem")).toHaveCount(catalog.seasons.length)
+
+  const other = catalog.seasons.find(({ id }) => id !== currentId)
+  if (!other) throw new Error("the catalog has only one season")
+  await sheet.getByRole("button", { name: `Musim ${other.number}`, exact: true }).click()
+  await expect(sheet.getByTestId("league-strength")).toHaveText(
+    ui.seasonStrength.sentence[strengths[other.id] ?? "typical"],
+  )
+  await expectNoHiddenValues(page)
+  await page.keyboard.press("Escape")
+  await expect(sheet).toBeHidden()
   await fits(page)
 })
 

@@ -1,6 +1,8 @@
 import { type Catalog, drawnTeamId, findTeam, type RunState } from "@moonrise/engine"
-import { useId } from "react"
+import { useId, useMemo } from "react"
 import { practice } from "../copy/id/practice.ts"
+import { ui } from "../copy/id/ui.ts"
+import { seasonStrengths } from "../season-strength.ts"
 import { Pill } from "../ui/pill.tsx"
 import type { Pool } from "./pool.ts"
 
@@ -15,6 +17,7 @@ export interface LeagueChoiceProps {
 export function LeagueChoice({ catalog, seasons, state, disabled, onChoose }: LeagueChoiceProps) {
   const id = useId()
   const current = catalog.seasons.find((season) => season.id === state.seasonId)
+  const strengths = useMemo(() => seasonStrengths(catalog), [catalog])
 
   const chooseSeason = (seasonId: string) => {
     const season = catalog.seasons.find((entry) => entry.id === seasonId)
@@ -37,6 +40,12 @@ export function LeagueChoice({ catalog, seasons, state, disabled, onChoose }: Le
           </Pill>
         ))}
       </fieldset>
+      <div className="practice-league__strength" data-testid="practice-season-strength">
+        <p className="practice-league__hint">
+          <strong>{ui.seasonStrength.sentence[strengths[state.seasonId] ?? "typical"]}</strong>
+        </p>
+        <p className="practice-league__hint">{ui.seasonStrength.explain}</p>
+      </div>
       <label className="picker__field">
         <span>{practice.replaced}</span>
         <select

@@ -1,7 +1,9 @@
 import { type Catalog, drawnTeamId, findTeam, type SeasonEntry } from "@moonrise/engine"
 import { ArrowLeftRight } from "lucide-react"
-import { useState } from "react"
+import { useMemo, useState } from "react"
 import { draft } from "../copy/id/draft.ts"
+import { ui } from "../copy/id/ui.ts"
+import { seasonStrengths } from "../season-strength.ts"
 import { Button } from "../ui/button.tsx"
 import { Pill } from "../ui/pill.tsx"
 import { Sheet } from "../ui/sheet.tsx"
@@ -20,6 +22,8 @@ export function LeagueRow({ catalog, draftSeed, seasonId, teamId, disabled, onCh
   const [open, setOpen] = useState(false)
   const season = catalog.seasons.find(({ id }) => id === seasonId)
   const team = findTeam(catalog, teamId)
+  const strengths = useMemo(() => seasonStrengths(catalog), [catalog])
+  const currentStrength = strengths[seasonId] ?? "typical"
   // Picking the season that is already chosen must not throw away a team the player chose.
   const chooseSeason = (next: SeasonEntry) => {
     if (next.id !== seasonId) onChange(next.id, drawnTeamId(draftSeed, next))
@@ -65,6 +69,18 @@ export function LeagueRow({ catalog, draftSeed, seasonId, teamId, disabled, onCh
           <p>{draft.league.note}</p>
           <h3>{draft.league.seasons}</h3>
           <div className="league-sheet__pills">{seasonPills}</div>
+          <p className="league-sheet__strength-now" data-testid="league-strength">
+            {ui.seasonStrength.sentence[currentStrength]}
+          </p>
+          <ul className="league-sheet__strength-list" aria-label={ui.seasonStrength.listLabel}>
+            {catalog.seasons.map((entry) => (
+              <li key={entry.id} data-current={entry.id === seasonId || undefined}>
+                <span>{seasonName(catalog, entry.id)}</span>
+                <strong>{ui.seasonStrength[strengths[entry.id] ?? "typical"]}</strong>
+              </li>
+            ))}
+          </ul>
+          <p className="league-sheet__season">{ui.seasonStrength.explain}</p>
           <h3>{draft.league.teams}</h3>
           <p className="league-sheet__season">{seasonName(catalog, seasonId)}</p>
           <div className="league-sheet__pills">

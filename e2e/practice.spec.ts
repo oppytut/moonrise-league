@@ -5,10 +5,13 @@ import {
   legal,
   type PlayerEntry,
   type Role,
+  type RunConfig,
   replay,
   type TeamSeason,
 } from "@moonrise/engine"
 import { expect, type Locator, type Page, test } from "@playwright/test"
+import { ui } from "../apps/web/src/copy/id/ui.ts"
+import { seasonStrengths } from "../apps/web/src/season-strength.ts"
 
 const RUN_KEY = "moonrise.v1.run"
 const HISTORY_KEY = "moonrise.v1.history"
@@ -524,4 +527,27 @@ test("a failed catalog request offers a retry", async ({ page }) => {
   await expect(startButton(page)).toBeVisible()
   // The aborted request is this test's own doing.
   problems = problems.filter((text) => !text.includes("ERR_FAILED"))
+})
+
+test("the league section explains how heavy the chosen season is", async ({ page }) => {
+  await openPractice(page)
+  const strengths = seasonStrengths(catalog)
+  const box = page.getByTestId("practice-season-strength")
+  const saved = await page.evaluate<{ config: RunConfig; actions: Action[] } | null, string>(
+    (key) => JSON.parse(localStorage.getItem(key) ?? "null"),
+    RUN_KEY,
+  )
+  if (!saved) throw new Error("practice did not save a run")
+  const state = replay(saved.config, saved.actions, catalog)
+  await expect(box).toContainText(ui.seasonStrength.sentence[strengths[state.seasonId] ?? "typical"])
+
+  const other = catalog.seasons.find(({ id }) => id !== state.seasonId)
+  if (!other) throw new Error("the catalog has only one season")
+  await page
+    .getByRole("group", { name: "Musim liga" })
+    .getByRole("button", { name: `Musim ${other.number}` })
+    .click()
+  await expect(box).toContainText(ui.seasonStrength.sentence[strengths[other.id] ?? "typical"])
+  await expectNothingHidden(page)
+  await noSidewaysScroll(page)
 })

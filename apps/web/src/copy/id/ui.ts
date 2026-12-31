@@ -43,4 +43,17 @@ export const ui = {
   close: "Tutup",
   season: "Musim",
   moons: (won: number, lost: number, left: number) => `${won} menang, ${lost} kalah, ${left} belum dimainkan`,
+  seasonStrength: {
+    lighter: "Lebih ringan",
+    typical: "Sedang",
+    heavier: "Lebih berat",
+    sentence: {
+      lighter: "Musim yang dipilih tergolong lebih ringan daripada musim lain.",
+      typical: "Beratnya musim yang dipilih setara rata-rata musim lain.",
+      heavier: "Musim yang dipilih tergolong lebih berat daripada musim lain.",
+    } as Record<"lighter" | "typical" | "heavier", string>,
+    listLabel: "Perbandingan musim",
+    explain:
+      "Label membandingkan kekuatan empat tim teratas di tiap musim. Tim yang kamu gantikan dan tim yang kamu susun juga ikut menentukan hasil.",
+  },
 } as const

@@ -41,6 +41,7 @@ const topics: readonly Topic[] = [
       "Pilihan pemain terakhir bisa dibatalkan satu langkah, selama roda belum diputar lagi.",
       "Tim yang tidak punya pemain yang bisa kamu ambil dilewati tanpa biaya.",
       "Sebelum liga dimulai, kamu bisa mengganti musim liga dan tim yang digantikan timmu. Awalnya dipakai musim terbaru, dengan tim yang dipilih acak.",
+      "Keterangan Lebih ringan, Sedang, atau Lebih berat di pilihan liga membandingkan kekuatan empat tim teratas tiap musim. Tim yang kamu gantikan dan susunan timmu juga ikut menentukan hasilnya.",
     ],
   },
   {

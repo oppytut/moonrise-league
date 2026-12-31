@@ -223,6 +223,36 @@
   font-size: var(--text-s);
 }
 
+.league-sheet__strength-now {
+  font-size: var(--text-s);
+  font-weight: 700;
+}
+
+.league-sheet__strength-list {
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-m);
+  list-style: none;
+  font-size: var(--text-s);
+}
+
+.league-sheet__strength-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.league-sheet__strength-list li:last-child {
+  border-bottom: 0;
+}
+
+.league-sheet__strength-list li[data-current] {
+  background: color-mix(in srgb, var(--you) 12%, transparent);
+}
+
 .league-sheet__pills {
   display: flex;
   flex-wrap: wrap;

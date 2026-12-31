@@ -243,6 +243,20 @@
   font-size: var(--text-s);
 }
 
+.practice-league__strength {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.practice-league__strength p {
+  margin: 0;
+}
+
+.practice-league__strength strong {
+  color: var(--text);
+}
+
 .picker__field {
   display: flex;
   flex-direction: column;
