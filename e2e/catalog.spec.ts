@@ -99,13 +99,20 @@ for (const { name, kind, catalog, badges, isLabelled } of cases) {
       await capture(page, `${kind}-practice`)
     })
 
-    test("and Tentang shows its license and attribution", async ({ page }) => {
+    test("and Tentang shows its license, linked sources and attribution", async ({ page }) => {
       const { license, attribution } = catalog
       if (!license || !attribution) throw new Error("the catalog names no license or attribution")
       await page.goto("/#/tentang")
       const credit = page.getByRole("heading", { name: "Data pemain dan tim" }).locator("..")
       await expect(credit).toContainText(`Lisensi data: ${license}.`)
       await expect(credit).toContainText(attribution)
+      const licenseLink = credit.getByRole("link", { name: license, exact: true })
+      await expect(licenseLink).toBeVisible()
+      await expect(licenseLink).toHaveAttribute("href", /creativecommons\.org/)
+      await expect(credit.getByRole("link", { name: "Buka berkas data (JSON)" })).toHaveAttribute(
+        "href",
+        /\/assets\/sample-[^/]*\.json$/,
+      )
       await credit.scrollIntoViewIfNeeded()
       await capture(page, `${kind}-about`)
     })

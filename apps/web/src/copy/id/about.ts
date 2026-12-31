@@ -10,8 +10,9 @@ export const about = {
   },
   data: {
     title: "Data pemain dan tim",
-    license: (license: string) => `Lisensi data: ${license}.`,
+    licensePrefix: "Lisensi data: ",
     noLicense: "Berkas data ini tidak mencantumkan lisensi.",
+    rawFile: "Buka berkas data (JSON)",
   },
   disclaimer: "Sanggahan",
   source: {

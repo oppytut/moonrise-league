@@ -1,6 +1,7 @@
 import { ArrowLeft, ExternalLink } from "lucide-react"
+import { Fragment, type ReactNode } from "react"
 import { PRODUCT_NAME, SOURCE_URL } from "../brand.ts"
-import { retryCatalog, useCatalog } from "../catalog.ts"
+import { catalogFileUrl, retryCatalog, useCatalog } from "../catalog.ts"
 import { about } from "../copy/id/about.ts"
 import { home } from "../copy/id/home.ts"
 import { shell } from "../copy/id/shell.ts"
@@ -50,6 +51,25 @@ export default function About() {
   )
 }
 
+const LICENSE_LINKS: Readonly<Record<string, string>> = {
+  "CC0-1.0": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "CC-BY-SA-3.0": "https://creativecommons.org/licenses/by-sa/3.0/",
+}
+
+function attributionNodes(text: string): ReactNode {
+  return text.split(/(https?:\/\/[^\s()]+)/g).map((part, i) => (
+    <Fragment key={i}>
+      {part.startsWith("http") ? (
+        <a href={part} rel="noreferrer">
+          {part}
+        </a>
+      ) : (
+        part
+      )}
+    </Fragment>
+  ))
+}
+
 function CatalogCredit() {
   const state = useCatalog()
   switch (state.status) {
@@ -67,10 +87,31 @@ function CatalogCredit() {
       )
     case "ready": {
       const { license, attribution } = state.catalog
+      const href = license ? LICENSE_LINKS[license] : undefined
       return (
         <>
-          <p>{license ? about.data.license(license) : about.data.noLicense}</p>
-          {attribution && <p>{attribution}</p>}
+          {license ? (
+            <p>
+              {about.data.licensePrefix}
+              {href ? (
+                <a href={href} rel="noreferrer">
+                  {license}
+                </a>
+              ) : (
+                license
+              )}
+              .
+            </p>
+          ) : (
+            <p>{about.data.noLicense}</p>
+          )}
+          {attribution && <p>{attributionNodes(attribution)}</p>}
+          <p>
+            <a className="page__link" href={catalogFileUrl} rel="noreferrer">
+              {about.data.rawFile}
+              <ExternalLink aria-hidden size={16} />
+            </a>
+          </p>
         </>
       )
     }

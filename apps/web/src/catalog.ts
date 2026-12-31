@@ -2,6 +2,8 @@ import catalogUrl from "@moonrise/data/sample.json?url&no-inline"
 import { type Catalog, digest } from "@moonrise/engine"
 import { useSyncExternalStore } from "react"
 
+export const catalogFileUrl: string = catalogUrl
+
 export interface CatalogFile extends Catalog {
   readonly license?: string
   readonly attribution?: string
