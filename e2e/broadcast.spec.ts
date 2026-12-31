@@ -263,32 +263,32 @@ test("a stalled page does not fast-forward when it wakes", async ({ page }) => {
 })
 
 test("markers glide with motion and jump between events without it", async ({ page }) => {
+  // Between two jumps in reduced motion at least about a second of game time passes, so positions never
+  // change in two adjacent 50 ms samples. Glide moves on sample after sample. No commentary text involved.
   const count = async () => {
     let moves = 0
-    let movesBetweenEvents = 0
-    let previous = { places: "", line: "" }
+    let chainedMoves = 0
+    let previousPlaces = ""
+    let previousMoved = false
     for (let frame = 0; frame < 80; frame++) {
       await page.clock.runFor(50)
-      const next = {
-        places: JSON.stringify(await markerBoxes(page)),
-        line: (await page.getByTestId("ticker").textContent()) ?? "",
-      }
-      if (frame > 0 && next.places !== previous.places) {
-        moves++
-        if (next.line === previous.line) movesBetweenEvents++
-      }
-      previous = next
+      const places = JSON.stringify(await markerBoxes(page))
+      const moved = frame > 0 && places !== previousPlaces
+      if (moved) moves++
+      if (moved && previousMoved) chainedMoves++
+      previousPlaces = places
+      previousMoved = moved
     }
-    return { moves, movesBetweenEvents }
+    return { moves, chainedMoves }
   }
   await openWithClock(page)
-  expect((await count()).movesBetweenEvents).toBeGreaterThan(10)
+  expect((await count()).chainedMoves).toBeGreaterThan(10)
 
   await page.emulateMedia({ reducedMotion: "reduce" })
   await open(page, "", true)
   const reduced = await count()
   expect(reduced.moves).toBeGreaterThan(0)
-  expect(reduced.movesBetweenEvents).toBe(0)
+  expect(reduced.chainedMoves).toBe(0)
 })
 
 test("the ticker speaks at most once every 3 s", async ({ page }) => {
