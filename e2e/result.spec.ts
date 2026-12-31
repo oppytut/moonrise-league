@@ -207,6 +207,7 @@ async function checkRoster(season: Locator, { state }: PlayedRun) {
 
 async function checkStandings(season: Locator, { state }: PlayedRun) {
   const panel = await openTab(season, copy.tabs.table)
+  await expect(panel.getByText(copy.table.note)).toBeVisible()
   const rows = await cells(panel.locator("table"))
   expect(rows).toHaveLength(state.table.length)
   for (const [index, { teamId, won, lost, gameDiff }] of state.table.entries()) {

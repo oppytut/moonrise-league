@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs"
 import { expect, type Page, test } from "@playwright/test"
+import { broadcastCopy as copy } from "../apps/web/src/copy/id/broadcast.ts"
 
 interface Game {
   readonly winner: 0 | 1
@@ -208,6 +209,8 @@ test("highlights show the easy series as a result card for 1.2 s", async ({ page
   await openWithClock(page, "?pekan")
   await page.clock.runFor(100)
   await expect(page.getByTestId("card")).toContainText("Hasil singkat")
+  await expect(page.getByTestId("card")).toContainText(copy.quickResultNote)
+  await expect(page.getByRole("button", { name: "Sorotan" })).toHaveAttribute("title", copy.highlightsHint)
   await capture(page, "result-card")
   await page.clock.runFor(900)
   expect(await kind(page)).toBe("card")
@@ -324,6 +327,7 @@ test("tabs switch the panel, each scrolls by itself, and the page never scrolls"
   }
   await page.getByRole("tab", { name: "Klasemen" }).click()
   await expect(page.getByText("Batas playoff: 6 besar lolos")).toBeVisible()
+  await expect(page.getByRole("tabpanel", { name: "Klasemen" })).toContainText(copy.recordNote)
   await expect(page.getByRole("tab", { name: "Peta" })).toHaveCount(isLaptop() ? 0 : 1)
   if (isLaptop()) await expect(page.getByTestId("map")).toBeVisible()
 })

@@ -83,7 +83,7 @@ export const result = {
     record: "M\u2013K",
     recordLong: "Menang dan kalah",
     diff: "Selisih",
-    note: "Selisih = game menang dikurangi game kalah.",
+    note: "M–K = seri menang dan kalah. Selisih = game menang dikurangi game kalah.",
   },
   places: (title: string) => `Posisi akhir ${title}`,
   league: "liga",

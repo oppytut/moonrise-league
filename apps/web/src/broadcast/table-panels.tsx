@@ -17,6 +17,7 @@ export function Standings({ table, names, isStageShown }: StandingsProps) {
   return (
     <>
       <p className="bc-note">{isStageShown ? copy.tableAfter : copy.tableBefore}</p>
+      <p className="bc-note">{copy.recordNote}</p>
       <table className="bc-table">
         <caption className="visually-hidden">{copy.tabTable}</caption>
         <thead>

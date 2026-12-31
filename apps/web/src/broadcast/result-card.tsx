@@ -45,6 +45,7 @@ export function ResultCard(props: ResultCardProps) {
           </li>
         ))}
       </ul>
+      {cursor.kind === "card" && <p className="bc-note">{copy.quickResultNote}</p>}
       {cursor.kind === "pause" && (
         <Button variant="primary" onClick={onNext}>
           {isLastGame ? copy.nextSeries : copy.nextGame(cursor.game + 2)}

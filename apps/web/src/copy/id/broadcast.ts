@@ -68,7 +68,9 @@ export const broadcastCopy = {
   speed: "Kecepatan",
   speedName: (speed: number) => `${speed}x`,
   highlights: "Sorotan",
-  highlightsHint: "Hanya laga penting yang disiarkan",
+  highlightsHint: "Mode Sorotan: laga yang mudah ditampilkan sebagai hasil singkat",
+  quickResultNote:
+    "Mode Sorotan aktif: laga yang mudah ditampilkan sebagai hasil singkat. Matikan tombol Sorotan untuk menonton semua game.",
   skip: "Lewati",
   tabs: "Menu siaran",
   tabMap: "Peta",
@@ -105,6 +107,7 @@ export const broadcastCopy = {
   team: "Tim",
   record: "M–K",
   recordLong: "Menang dan kalah",
+  recordNote: "M–K = seri menang dan kalah. Selisih = game menang dikurangi game kalah.",
   gameDiff: "Selisih",
   decidedBy: (step: Standing["decidedBy"]) => decidedBy[step],
   ahead: (reason: string) => `Unggul ${reason}`,
