@@ -9,6 +9,8 @@ import { Button } from "../ui/button.tsx"
 import { Notice } from "../ui/notice.tsx"
 import "./pages.css"
 
+const AGPL_URL = "https://www.gnu.org/licenses/agpl-3.0.html"
+
 export default function About() {
   return (
     <div className="screen page">
@@ -21,33 +23,35 @@ export default function About() {
         {PRODUCT_NAME} {about.intro}
       </p>
       <section className="page__section">
-        <h2>{about.code.title}</h2>
-        <p>
-          {about.code.text} <span className="page__id">({about.code.id}).</span>
-        </p>
-        <p>{about.code.store}</p>
+        <h2>{about.disclaimer}</h2>
+        <p>{shell.footer}</p>
       </section>
       <section className="page__section">
         <h2>{about.data.title}</h2>
         <CatalogCredit />
       </section>
       <section className="page__section">
-        <h2>{about.disclaimer}</h2>
-        <p>{shell.footer}</p>
+        <h2>{about.code.title}</h2>
+        <p>{about.code.text}</p>
+        <PageLink href={AGPL_URL}>{about.code.license}</PageLink>
+        <p>{about.code.store}</p>
       </section>
       <section className="page__section">
         <h2>{about.source.title}</h2>
         <p>{about.source.text}</p>
-        <a className="page__link" href={SOURCE_URL} rel="noreferrer">
-          {about.source.repository}
-          <ExternalLink aria-hidden size={16} />
-        </a>
-        <a className="page__link" href={`${SOURCE_URL}/blob/main/NOTICE.md`} rel="noreferrer">
-          {about.source.notice}
-          <ExternalLink aria-hidden size={16} />
-        </a>
+        <PageLink href={SOURCE_URL}>{about.source.repository}</PageLink>
+        <PageLink href={`${SOURCE_URL}/blob/main/NOTICE.md`}>{about.source.notice}</PageLink>
       </section>
     </div>
+  )
+}
+
+function PageLink({ href, children }: { href: string; children: ReactNode }) {
+  return (
+    <a className="page__link" href={href} rel="noreferrer">
+      {children}
+      <ExternalLink aria-hidden size={16} />
+    </a>
   )
 }
 
@@ -93,25 +97,13 @@ function CatalogCredit() {
           {license ? (
             <p>
               {about.data.licensePrefix}
-              {href ? (
-                <a href={href} rel="noreferrer">
-                  {license}
-                </a>
-              ) : (
-                license
-              )}
-              .
+              {href ? <PageLink href={href}>{license}</PageLink> : license}.
             </p>
           ) : (
             <p>{about.data.noLicense}</p>
           )}
           {attribution && <p>{attributionNodes(attribution)}</p>}
-          <p>
-            <a className="page__link" href={catalogFileUrl} rel="noreferrer">
-              {about.data.rawFile}
-              <ExternalLink aria-hidden size={16} />
-            </a>
-          </p>
+          <PageLink href={catalogFileUrl}>{about.data.rawFile}</PageLink>
         </>
       )
     }

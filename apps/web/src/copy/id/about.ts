@@ -3,8 +3,8 @@ export const about = {
   intro: "adalah game komunitas tentang menyusun tim esports dan mengejar purnama sepanjang satu musim.",
   code: {
     title: "Lisensi kode",
-    text: "Kode game ini bebas dipakai dan diubah di bawah GNU Affero General Public License versi 3 atau yang lebih baru",
-    id: "AGPL-3.0-or-later",
+    text: "Kode game ini bebas dipakai dan diubah di bawah GNU Affero General Public License versi 3 atau yang lebih baru.",
+    license: "Baca lisensi AGPL-3.0-or-later",
     store:
       "Ada izin tambahan untuk toko aplikasi: game ini boleh dibagikan lewat toko seperti Google Play atau Apple App Store, asalkan kode sumber lengkap versi yang sama tersedia gratis di tempat tanpa batasan toko, dan pengguna diberi tahu di mana mendapatkannya.",
   },

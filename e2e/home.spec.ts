@@ -203,7 +203,7 @@ test("the resume card says how far the season really is", async ({ page }) => {
   ] as const
   for (const [run, watched, text] of cases) {
     await openWithRun(page, run, watched)
-    await expect(page.locator(".resume__progress")).toContainText(text)
+    await expect(page.locator(".resume__progress")).toContainText(`${text} Disimpan hari ini.`)
   }
 })
 
@@ -279,7 +279,7 @@ test("the moon row shows the best saved season", async ({ page }) => {
   await page.reload()
 
   await expect(page.getByRole("img", { name: /^Musim terbaik: 9 menang, 5 kalah, 0/ })).toBeVisible()
-  await expect(page.getByText("Peringkat 2 liga")).toBeVisible()
+  await expect(page.getByText("Peringkat 2 liga (akhir) \u00b7 9 menang, 5 kalah \u00b7 Normal")).toBeVisible()
   await capture(page, "home-best")
 })
 
@@ -326,6 +326,9 @@ test("the rules and the about page are reachable and fit the width", async ({ pa
   await open(page)
   await page.getByRole("link", { name: "Cara main" }).click()
   await expect(page.getByRole("heading", { level: 1, name: "Cara main" })).toBeVisible()
+  const topic = (title: string) => page.getByRole("heading", { level: 2, name: title }).locator("..")
+  await expect(topic("Alur satu musim").locator("ol > li")).toHaveCount(5)
+  await expect(topic("Tiga mode").locator("strong")).toHaveText(["Normal:", "Sulit:", "Latihan:"])
   await noSidewaysScroll(page)
   await capture(page, "how")
 
@@ -333,7 +336,16 @@ test("the rules and the about page are reachable and fit the width", async ({ pa
   await page.getByRole("link", { name: "Tentang" }).click()
   await expect(page.getByRole("heading", { level: 1, name: "Tentang" })).toBeVisible()
   await expect(page.getByText("Lisensi data: CC0-1.0.")).toBeVisible()
-  await expect(page.getByText("AGPL-3.0-or-later")).toBeVisible()
+  await expect(page.getByRole("link", { name: "Baca lisensi AGPL-3.0-or-later" })).toHaveAttribute(
+    "href",
+    "https://www.gnu.org/licenses/agpl-3.0.html",
+  )
+  await expect(page.getByRole("heading", { level: 2 })).toHaveText([
+    "Sanggahan",
+    "Data pemain dan tim",
+    "Lisensi kode",
+    "Kode sumber",
+  ])
   await expect(page.getByRole("link", { name: "Baca NOTICE.md" })).toHaveAttribute("href", /\/NOTICE\.md$/)
   await noSidewaysScroll(page)
   await capture(page, "about")

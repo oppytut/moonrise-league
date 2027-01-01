@@ -1,5 +1,5 @@
 .home {
-  gap: var(--space-3);
+  gap: var(--space-6);
   padding-block: var(--space-4);
 }
 
@@ -15,11 +15,10 @@
 }
 
 .home__play {
-  gap: var(--space-3);
+  gap: var(--space-6);
 }
 
 .wordmark {
-  display: inline;
   font-size: 2.75rem;
   line-height: 1;
   letter-spacing: -0.01em;
@@ -29,12 +28,13 @@
   display: block;
 }
 
-.home__title .sample-badge {
-  margin-inline-start: var(--space-2);
+.home__hero .sample-badge {
+  align-self: flex-start;
 }
 
 .home__tagline {
   color: var(--muted);
+  text-wrap: balance;
 }
 
 .home__best {
@@ -47,6 +47,7 @@
 .home__best p {
   color: var(--muted);
   font-size: var(--text-s);
+  text-wrap: balance;
 }
 
 .home__best strong {
@@ -107,12 +108,17 @@
 }
 
 .home__modes h2 {
+  margin-bottom: var(--space-1);
   font-size: var(--text-m);
+}
+
+.home__modes .home__name {
+  margin-bottom: var(--space-2);
 }
 
 .button.mode {
   justify-content: flex-start;
-  gap: var(--space-4);
+  gap: var(--space-3);
   padding: var(--space-3) var(--space-4);
   background: var(--surface);
   text-align: left;
@@ -122,6 +128,10 @@
   .button.mode:hover:enabled {
     background: var(--raised);
   }
+
+  .button.mode[data-mode="normal"]:hover:enabled {
+    background: var(--hairline);
+  }
 }
 
 .button.mode:disabled {
@@ -129,26 +139,35 @@
 }
 
 .mode__mark {
+  display: grid;
   flex: none;
-  width: 32px;
-  height: 32px;
-  fill: var(--ink);
-  stroke: var(--control);
-  stroke-width: 1.5;
+  place-items: center;
+  width: var(--touch);
+  height: var(--touch);
+  border-radius: var(--radius-m);
+  background: var(--hairline);
 }
 
-.mode__mark[data-mode="hard"] {
-  fill: var(--text);
-  stroke: var(--text);
+.mode__mark svg {
+  fill: currentColor;
 }
 
-.mode__mark path {
-  fill: var(--text);
-  stroke: none;
+.mode__go {
+  flex: none;
+  color: var(--muted);
 }
 
-.mode__mark[data-mode="practice"] {
-  stroke: var(--text);
+.mode[data-mode="normal"]:enabled {
+  background: var(--raised);
+
+  .mode__mark {
+    background: var(--you);
+    color: var(--on-you);
+  }
+
+  .mode__go {
+    color: var(--you);
+  }
 }
 
 .button.mode:disabled .mode__mark {
@@ -157,7 +176,9 @@
 
 .mode__text {
   display: flex;
+  flex: 1;
   flex-direction: column;
+  gap: var(--space-1);
   min-width: 0;
 }
 
@@ -171,6 +192,8 @@
   color: var(--muted);
   font-size: var(--text-s);
   font-weight: 450;
+  line-height: 1.35;
+  text-wrap: balance;
 }
 
 .home__links {
@@ -194,14 +217,10 @@
 @media (max-width: 1023px) and (min-height: 760px) {
   .home {
     gap: var(--space-8);
-    padding-block: var(--space-8);
+    padding-block: var(--space-6);
   }
 
   .home__hero {
-    gap: var(--space-4);
-  }
-
-  .home__play {
     gap: var(--space-4);
   }
 
@@ -214,7 +233,7 @@
 @media (min-width: 1024px) {
   .home {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 30rem);
     align-content: center;
     align-items: center;
     flex: 1;
@@ -234,5 +253,10 @@
 
   .home__tagline {
     font-size: var(--text-l);
+  }
+
+  .home__best p,
+  .mode__line {
+    font-size: var(--text-m);
   }
 }

@@ -5,6 +5,7 @@ import { ui } from "../apps/web/src/copy/id/ui.ts"
 import { type CatalogFile, validateCatalog } from "../packages/data/src/index.ts"
 
 const RUN_KEY = "moonrise.v1.run"
+const TOUCH_TARGET = 44
 const catalogRequest = /\/assets\/sample-[^/]*\.json$/
 
 function parsed(text: string): CatalogFile {
@@ -109,6 +110,7 @@ for (const { name, kind, catalog, badges, isLabelled } of cases) {
       const licenseLink = credit.getByRole("link", { name: license, exact: true })
       await expect(licenseLink).toBeVisible()
       await expect(licenseLink).toHaveAttribute("href", /creativecommons\.org/)
+      expect((await licenseLink.boundingBox())?.height).toBeGreaterThanOrEqual(TOUCH_TARGET)
       await expect(credit.getByRole("link", { name: "Buka berkas data (JSON)" })).toHaveAttribute(
         "href",
         /\/assets\/sample-[^/]*\.json$/,

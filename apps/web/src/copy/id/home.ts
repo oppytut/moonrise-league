@@ -52,7 +52,7 @@ export const home = {
     title: "Musim terbaik",
     empty: "Purnamamu masih menunggu.",
     line: (leaguePlace: Place, won: number, lost: number, mode: Mode) =>
-      `Peringkat ${place(leaguePlace)} liga \u00b7 ${won} menang, ${lost} kalah \u00b7 ${modes[mode].name}`,
+      `Peringkat ${place(leaguePlace)} liga (akhir) \u00b7 ${won} menang, ${lost} kalah \u00b7 ${modes[mode].name}`,
   },
   resume: {
     title: "Musim berjalan",
@@ -64,7 +64,7 @@ export const home = {
     started: "Pekan 1 siap dimainkan.",
     unwatched: "Siaran pekan 1 belum selesai ditonton.",
     watched: (stages: number) => `Sudah ditonton ${stages} tahap.`,
-    age: (days: number) => (days === 0 ? "Disimpan kurang dari sehari lalu." : `Disimpan ${days} hari lalu.`),
+    age: (days: number) => (days === 0 ? "Disimpan hari ini." : `Disimpan ${days} hari lalu.`),
   },
   mismatch: {
     title: "Musim tersimpan tidak bisa dilanjutkan",

@@ -1,6 +1,6 @@
 import { ArrowLeft } from "lucide-react"
 import { home } from "../copy/id/home.ts"
-import { how, type Table, type Topic } from "../copy/id/how.ts"
+import { how, type Table, type Term, type Topic } from "../copy/id/how.ts"
 import "./pages.css"
 
 export default function How() {
@@ -26,11 +26,18 @@ function TopicSection({ topic }: { topic: Topic }) {
       {topic.text.map((paragraph) => (
         <p key={paragraph}>{paragraph}</p>
       ))}
+      {topic.steps && (
+        <ol>
+          {topic.steps.map((step) => (
+            <li key={step}>{step}</li>
+          ))}
+        </ol>
+      )}
       {topic.table && <RuleTable title={topic.title} table={topic.table} />}
       {topic.points && (
         <ul>
           {topic.points.map((point) => (
-            <li key={point}>{point}</li>
+            <Point key={typeof point === "string" ? point : point.term} point={point} />
           ))}
         </ul>
       )}
@@ -38,6 +45,15 @@ function TopicSection({ topic }: { topic: Topic }) {
         <p key={paragraph}>{paragraph}</p>
       ))}
     </section>
+  )
+}
+
+function Point({ point }: { point: string | Term }) {
+  if (typeof point === "string") return <li>{point}</li>
+  return (
+    <li>
+      <strong>{point.term}:</strong> {point.text}
+    </li>
   )
 }
 

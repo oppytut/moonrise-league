@@ -5,11 +5,17 @@ export interface Table {
   readonly rows: readonly (readonly [string, string])[]
 }
 
+export interface Term {
+  readonly term: string
+  readonly text: string
+}
+
 export interface Topic {
   readonly title: string
   readonly text: readonly string[]
+  readonly steps?: readonly string[]
   readonly table?: Table
-  readonly points?: readonly string[]
+  readonly points?: readonly (string | Term)[]
   readonly after?: readonly string[]
 }
 
@@ -17,17 +23,27 @@ const topics: readonly Topic[] = [
   {
     title: "Alur satu musim",
     text: [
-      "Ini game menyusun tim esports. Pertandingan antara dua tim disebut seri, dan satu seri berisi beberapa game. Kamu tidak memainkan game-nya. Tugasmu menyusun tim: lima pemain inti, satu cadangan, dan satu pelatih.",
-      "Lima pemain inti punya lima peran: EXP Lane, Jungler, Mid Lane, Gold Lane, dan Roamer. Setelah tim jadi, kamu ikut liga. Kalau lolos, lanjut ke playoff. Dua finalis playoff lalu tampil di Kejuaraan Purnama.",
+      "Ini game menyusun tim esports. Kamu tidak memainkan game\u2011nya, tugasmu menyusun tim.",
+      "Pertandingan antara dua tim disebut seri, dan satu seri berisi beberapa game.",
+    ],
+    steps: [
+      "Susun tim: lima pemain inti, satu cadangan, dan satu pelatih.",
+      "Isi lima peran inti: EXP Lane, Jungler, Mid Lane, Gold Lane, dan Roamer.",
+      "Ikut liga bersama timmu.",
+      "Kalau lolos, lanjut ke playoff.",
+      "Dua finalis playoff tampil di Kejuaraan Purnama.",
     ],
   },
   {
     title: "Tiga mode",
     text: [],
     points: [
-      "Normal: rating pemain disembunyikan sampai timmu lengkap.",
-      "Sulit: rating terlihat, tapi belanja pemain dibatasi 40 poin.",
-      "Latihan: pilih pemain dan pelatih sebebasnya, tanpa harga. Rating baru terlihat setelah liga dimulai, pelatih boleh kosong, tidak ada tawaran tengah musim, dan hasilnya tidak masuk riwayat.",
+      { term: "Normal", text: "rating pemain disembunyikan sampai timmu lengkap." },
+      { term: "Sulit", text: "rating terlihat, tapi belanja pemain dibatasi 40 poin." },
+      {
+        term: "Latihan",
+        text: "pilih pemain dan pelatih sebebasnya, tanpa harga. Rating baru terlihat setelah liga dimulai, pelatih boleh kosong, tidak ada tawaran tengah musim, dan hasilnya tidak masuk riwayat.",
+      },
     ],
   },
   {

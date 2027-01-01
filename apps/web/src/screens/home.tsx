@@ -1,4 +1,5 @@
 import type { Action, Legal, Mode } from "@moonrise/engine"
+import { ChevronRight, Dumbbell, type LucideIcon, Moon, Star } from "lucide-react"
 import { useState } from "react"
 import { appStore } from "../app-store.ts"
 import { PRODUCT_NAME } from "../brand.ts"
@@ -16,6 +17,7 @@ import { Sheet } from "../ui/sheet.tsx"
 import "./home.css"
 
 const MODES: readonly Mode[] = ["normal", "hard", "practice"]
+const MODE_ICONS: Readonly<Record<Mode, LucideIcon>> = { normal: Moon, hard: Star, practice: Dumbbell }
 const EMPTY_SEASON_MOONS = 16
 const DAY_MS = 24 * 60 * 60 * 1000
 
@@ -51,15 +53,13 @@ export default function Home() {
   return (
     <div className="screen home">
       <header className="home__hero">
-        <div className="home__title">
-          <h1 className="wordmark">
-            {PRODUCT_NAME.split(" ").map((word) => (
-              <span key={word}>{word} </span>
-            ))}
-          </h1>{" "}
-          <SampleBadge />
-        </div>
+        <h1 className="wordmark">
+          {PRODUCT_NAME.split(" ").map((word) => (
+            <span key={word}>{word} </span>
+          ))}
+        </h1>
         <p className="home__tagline">{home.tagline}</p>
+        <SampleBadge />
         <BestSeason entry={bestSeason(history)} />
       </header>
 
@@ -93,28 +93,35 @@ export default function Home() {
         ))}
         <CatalogStatus status={catalog.status} />
 
-        <label className="home__name">
-          <span>{home.name.label}</span>
-          <input
-            type="text"
-            value={name}
-            placeholder={home.name.placeholder}
-            maxLength={16}
-            autoComplete="nickname"
-            enterKeyHint="done"
-            onChange={(event) => setTypedName(event.target.value)}
-          />
-        </label>
-
         <section className="home__modes" aria-labelledby="modes-title">
           <h2 id="modes-title">{home.start}</h2>
+          <label className="home__name">
+            <span>{home.name.label}</span>
+            <input
+              type="text"
+              value={name}
+              placeholder={home.name.placeholder}
+              maxLength={16}
+              autoComplete="nickname"
+              enterKeyHint="done"
+              onChange={(event) => setTypedName(event.target.value)}
+            />
+          </label>
           {MODES.map((mode) => (
-            <Button key={mode} block className="mode" disabled={!canStart} onClick={() => choose(mode)}>
+            <Button
+              key={mode}
+              block
+              className="mode"
+              data-mode={mode}
+              disabled={!canStart}
+              onClick={() => choose(mode)}
+            >
               <ModeMark mode={mode} />
               <span className="mode__text">
                 <span className="mode__name">{home.modes[mode].name}</span>
                 <span className="mode__line">{home.modes[mode].line}</span>
               </span>
+              <ChevronRight className="mode__go" aria-hidden size={20} />
             </Button>
           ))}
         </section>
@@ -227,10 +234,10 @@ function CatalogStatus({ status }: { status: CatalogState["status"] }) {
 }
 
 function ModeMark({ mode }: { mode: Mode }) {
+  const Icon = MODE_ICONS[mode]
   return (
-    <svg className="mode__mark" data-mode={mode} viewBox="0 0 24 24" aria-hidden="true">
-      <circle cx="12" cy="12" r="10" />
-      {mode === "practice" && <path d="M12 2a10 10 0 0 1 0 20z" />}
-    </svg>
+    <span className="mode__mark">
+      <Icon aria-hidden size={24} />
+    </span>
   )
 }
