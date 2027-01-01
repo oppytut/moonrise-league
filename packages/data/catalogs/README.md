@@ -60,6 +60,8 @@ Re-checked on 31 December 2026 against the live [API terms](https://liquipedia.n
 
 ### When real data may be committed
 
+A real catalog in this folder must be named `real.json`. Any other file with `"kind": "real"` fails `pnpm test`. The repository name scan (third-party brand words allowed only in the disclaimer lines) exempts only `packages/data/catalogs/real.json` and `packages/data/PERMISSION.md`; every other file, including the UI copy and the other catalogs here, stays free of those words. Names of real leagues, teams and players come from the data at run time, not from the interface text. Approved by the owner on 1 January 2027.
+
 One of these two must be true:
 
 1. The owner of this repository has written approval that names a static JSON file in a public repository, saved as `packages/data/PERMISSION.md`. That file does not exist today.
@@ -116,7 +118,7 @@ Each entry in `teams` has the same fields as in the sample, plus `sourceUrl`, th
 }
 ```
 
-`validate` rejects a real catalog without `attribution`, with another `license`, or with a team that has no `sourceUrl`. It cannot tell how the data was collected, so a reviewer has to ask. `buildRealCatalog` in `packages/data/src/real/convert.ts` turns a season of source rows into such a catalog and checks it with the same validator; it never touches the network and is tested with invented names only.
+`validate` rejects a real catalog without `attribution`, with another `license`, or with a team that has no `sourceUrl`. It cannot tell how the data was collected, so a reviewer has to ask. `buildRealCatalog` in `packages/data/src/real/convert.ts` turns a season of source rows into such a catalog and checks it with the same validator; it never touches the network and is tested with invented names only. Player ratings default to its deterministic value per person page unless `ratings` overrides are supplied (owner decision, 1 January 2027).
 
 ### License of real data, and the apps
 
