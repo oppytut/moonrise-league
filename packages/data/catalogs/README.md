@@ -116,7 +116,7 @@ Each entry in `teams` has the same fields as in the sample, plus `sourceUrl`, th
 }
 ```
 
-`validate` rejects a real catalog without `attribution`, with another `license`, or with a team that has no `sourceUrl`. It cannot tell how the data was collected, so a reviewer has to ask.
+`validate` rejects a real catalog without `attribution`, with another `license`, or with a team that has no `sourceUrl`. It cannot tell how the data was collected, so a reviewer has to ask. `buildRealCatalog` in `packages/data/src/real/convert.ts` turns a season of source rows into such a catalog and checks it with the same validator; it never touches the network and is tested with invented names only.
 
 ### License of real data, and the apps
 
