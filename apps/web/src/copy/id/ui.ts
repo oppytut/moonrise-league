@@ -48,9 +48,9 @@ export const ui = {
     typical: "Sedang",
     heavier: "Lebih berat",
     sentence: {
-      lighter: "Musim yang dipilih tergolong lebih ringan daripada musim lain.",
-      typical: "Beratnya musim yang dipilih setara rata-rata musim lain.",
-      heavier: "Musim yang dipilih tergolong lebih berat daripada musim lain.",
+      lighter: "Kesulitan musim ini: lebih ringan dari musim lain.",
+      typical: "Kesulitan musim ini: sedang.",
+      heavier: "Kesulitan musim ini: lebih berat dari musim lain.",
     } as Record<"lighter" | "typical" | "heavier", string>,
     listLabel: "Perbandingan musim",
     explain:

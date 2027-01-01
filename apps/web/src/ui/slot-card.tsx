@@ -1,25 +1,23 @@
-import type { Role, Slot } from "@moonrise/engine"
-import { Armchair, ClipboardList } from "lucide-react"
+import type { Slot } from "@moonrise/engine"
 import { ui } from "../copy/id/ui.ts"
 import { Rating } from "./rating.tsx"
-import { RoleGlyph } from "./role-glyph.tsx"
+import { SlotGlyph } from "./slot-glyph.tsx"
 import "./slot-card.css"
 
 export interface SlotCardProps {
   slot: Slot | "COACH"
   name: string | null
   rating?: number | null | undefined
-  roleId?: Role | undefined
   skill?: string | undefined
   penalty?: 0 | -1 | -10 | undefined
 }
 
-export function SlotCard({ slot, name, rating, roleId, skill, penalty }: SlotCardProps) {
+export function SlotCard({ slot, name, rating, skill, penalty }: SlotCardProps) {
   const filled = name !== null
   return (
     <div className="slot-card" data-filled={filled || undefined}>
       <span className="slot-card__head">
-        <SlotIcon slot={slot} roleId={roleId} />
+        <SlotGlyph slot={slot} />
         <span className="slot-card__code dense" aria-hidden="true">
           {ui.slotShort[slot]}
         </span>
@@ -39,10 +37,4 @@ export function SlotCard({ slot, name, rating, roleId, skill, penalty }: SlotCar
       )}
     </div>
   )
-}
-
-function SlotIcon({ slot, roleId }: { slot: Slot | "COACH"; roleId: Role | undefined }) {
-  if (slot === "COACH") return <ClipboardList aria-hidden size={16} />
-  if (slot !== "SUB") return <RoleGlyph roleId={slot} />
-  return roleId ? <RoleGlyph roleId={roleId} label={ui.slotName[roleId]} /> : <Armchair aria-hidden size={16} />
 }

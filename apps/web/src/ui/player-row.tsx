@@ -1,5 +1,5 @@
 import type { PlayerOption, Role } from "@moonrise/engine"
-import { Ban, Check } from "lucide-react"
+import { Ban, Check, ChevronRight } from "lucide-react"
 import { ui } from "../copy/id/ui.ts"
 import { FormArrow } from "./form-arrow.tsx"
 import { Rating } from "./rating.tsx"
@@ -23,11 +23,12 @@ export interface PlayerRowProps {
 export function PlayerRow(props: PlayerRowProps) {
   const { roleId, name, meta, rating, strength, price, penalty, form, selected, disabledReason, onPick } = props
   const disabled = disabledReason !== undefined
+  const opens = onPick !== undefined && selected === undefined
   const sub = price != null ? ui.price(price) : strength ? ui.strength[strength] : null
   const content = (
     <span className="player-row__grid">
       <span className="player-row__role">
-        <RoleGlyph roleId={roleId} size={20} />
+        <RoleGlyph roleId={roleId} />
         <span className="dense">{roleId}</span>
       </span>
       <span className="player-row__main">
@@ -46,14 +47,17 @@ export function PlayerRow(props: PlayerRowProps) {
           )
         )}
       </span>
-      <span className="player-row__check">{selected && <Check aria-hidden size={20} strokeWidth={3} />}</span>
-      <span className="player-row__stat">
+      {!opens && (
+        <span className="player-row__check">{selected && <Check aria-hidden size={20} strokeWidth={3} />}</span>
+      )}
+      <span className="player-row__stat" data-hidden={rating === null || undefined}>
         <span className="player-row__score">
           {form !== undefined && <FormArrow steps={form} />}
           <Rating value={rating} />
         </span>
         {sub && <span className="player-row__sub">{sub}</span>}
       </span>
+      {opens && <span className="player-row__action">{!disabled && <ChevronRight aria-hidden size={20} />}</span>}
     </span>
   )
 

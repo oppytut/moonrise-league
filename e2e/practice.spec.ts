@@ -53,7 +53,8 @@ const enabledRows = (page: Page) => dialog(page).locator("li:not([hidden]) > .pl
 const search = (page: Page) => dialog(page).getByRole("searchbox", { name: "Cari" })
 const seasonFilter = (page: Page) => dialog(page).getByRole("combobox", { name: "Musim" })
 const roleFilter = (page: Page) => dialog(page).getByRole("combobox", { name: "Peran" })
-const startButton = (page: Page) => page.getByRole("button", { name: /^(Isi \d slot lagi|Mulai liga)$/ })
+const startButton = (page: Page) => page.getByRole("button", { name: "Mulai liga", exact: true })
+const slotsLeft = (page: Page) => page.getByText(/^Masih perlu \d slot lagi\.$/)
 
 const readRun = (page: Page): Promise<Saved | null> =>
   page.evaluate((key) => JSON.parse(localStorage.getItem(key) ?? "null"), RUN_KEY)
@@ -168,7 +169,7 @@ test("builds a full team with a coach and starts the league", async ({ page }) =
   await openPractice(page)
   await expect(page.getByText("Data contoh", { exact: true })).toBeVisible()
   await expect(page.getByText("Hasil latihan tidak dicatat di riwayat.")).toBeVisible()
-  await expect(startButton(page)).toHaveText("Isi 6 slot lagi")
+  await expect(slotsLeft(page)).toHaveText("Masih perlu 6 slot lagi.")
   await expect(startButton(page)).toBeDisabled()
   await noSidewaysScroll(page)
   await capture(page, "empty")
@@ -182,7 +183,8 @@ test("builds a full team with a coach and starts the league", async ({ page }) =
   for (const [index, slot] of SLOT_IDS.entries()) {
     await fillSlot(page, slot)
     const left = SLOT_IDS.length - index - 1
-    await expect(startButton(page)).toHaveText(left > 0 ? `Isi ${left} slot lagi` : "Mulai liga")
+    if (left > 0) await expect(slotsLeft(page)).toHaveText(`Masih perlu ${left} slot lagi.`)
+    else await expect(slotsLeft(page)).toHaveCount(0)
   }
   await expect(startButton(page)).toBeEnabled()
 
@@ -230,7 +232,7 @@ test("the coach is optional and a filled slot can be changed or emptied", async 
   await dialog(page).getByRole("button", { name: "Kosongkan slot" }).click()
   await expect(dialog(page)).toBeHidden()
   expect((await savedSlots(page)).MID).toBeNull()
-  await expect(startButton(page)).toHaveText("Isi 1 slot lagi")
+  await expect(slotsLeft(page)).toHaveText("Masih perlu 1 slot lagi.")
   await expect(startButton(page)).toBeDisabled()
 
   await openSlot(page, "COACH")
@@ -277,6 +279,8 @@ test("search and filters narrow the list and an empty result says how to widen i
     players.filter((player) => player.role === role || player.alt.includes(role)).length
   await expect(roleFilter(page)).toHaveValue("MID")
   await expect(rows(page)).toHaveCount(covers(leaguePlayers, "MID"))
+  const count = dialog(page).getByRole("status")
+  await expect(count).toHaveText(`${covers(leaguePlayers, "MID")} pemain bisa mengisi Mid Lane`)
 
   const [team] = leagueTeams
   if (!team) throw new Error("the catalog has no league team")
@@ -288,6 +292,7 @@ test("search and filters narrow the list and an empty result says how to widen i
   await roleFilter(page).selectOption("")
   await seasonFilter(page).selectOption("")
   await expect(rows(page)).toHaveCount(leaguePlayers.length)
+  await expect(count).toHaveText(`${leaguePlayers.length} pemain`)
 
   await search(page).fill(`${team.name.toUpperCase()} musim ${season.number}`)
   await expect(rows(page)).toHaveCount(team.players.length)
@@ -383,7 +388,7 @@ test("a reload keeps the team, the coach and the league choice", async ({ page }
   const before = await readRun(page)
   const names = await page.locator(".practice-slot__name").allTextContents()
   await page.reload()
-  await expect(startButton(page)).toHaveText("Isi 4 slot lagi")
+  await expect(slotsLeft(page)).toHaveText("Masih perlu 4 slot lagi.")
   await expect(page.locator(".practice-slot__name")).toHaveText(names)
   await expect(league.getByRole("button", { name: `Musim ${oldest.number}` })).toHaveAttribute("aria-pressed", "true")
   await expect(team).toHaveValue(other)

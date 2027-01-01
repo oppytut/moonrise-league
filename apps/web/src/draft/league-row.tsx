@@ -1,5 +1,4 @@
 import { type Catalog, drawnTeamId, findTeam, type SeasonEntry } from "@moonrise/engine"
-import { ArrowLeftRight } from "lucide-react"
 import { useMemo, useState } from "react"
 import { draft } from "../copy/id/draft.ts"
 import { ui } from "../copy/id/ui.ts"
@@ -49,10 +48,7 @@ export function LeagueRow({ catalog, draftSeed, seasonId, teamId, disabled, onCh
         aria-label={draft.league.change(team.name)}
         onClick={() => setOpen(true)}
       >
-        <span>
-          <ArrowLeftRight aria-hidden size={16} />
-          {team.short}
-        </span>
+        <span>{draft.league.replaced(team.short)}</span>
       </button>
 
       <Sheet
@@ -60,7 +56,7 @@ export function LeagueRow({ catalog, draftSeed, seasonId, teamId, disabled, onCh
         title={draft.league.sheetTitle}
         onClose={() => setOpen(false)}
         footer={
-          <Button variant="primary" onClick={() => setOpen(false)}>
+          <Button variant="primary" block onClick={() => setOpen(false)}>
             {draft.league.done}
           </Button>
         }
@@ -74,8 +70,11 @@ export function LeagueRow({ catalog, draftSeed, seasonId, teamId, disabled, onCh
           </p>
           <ul className="league-sheet__strength-list" aria-label={ui.seasonStrength.listLabel}>
             {catalog.seasons.map((entry) => (
-              <li key={entry.id} data-current={entry.id === seasonId || undefined}>
-                <span>{seasonName(catalog, entry.id)}</span>
+              <li key={entry.id}>
+                <span>
+                  {seasonName(catalog, entry.id)}
+                  {entry.id === seasonId && <span className="league-sheet__current"> {draft.league.current}</span>}
+                </span>
                 <strong>{ui.seasonStrength[strengths[entry.id] ?? "typical"]}</strong>
               </li>
             ))}

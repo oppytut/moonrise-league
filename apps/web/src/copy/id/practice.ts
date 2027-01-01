@@ -1,6 +1,8 @@
-import type { Slot } from "@moonrise/engine"
+import type { Role, Slot } from "@moonrise/engine"
 import { coachSkills } from "./coach.ts"
 import { ui } from "./ui.ts"
+
+const start = "Mulai liga"
 
 export const practice = {
   title: "Latihan",
@@ -8,7 +10,12 @@ export const practice = {
   intro: "Pilih siapa saja, tanpa roda dan tanpa harga. Hasil latihan tidak dicatat di riwayat.",
 
   team: "Tim kamu",
-  pickFor: (slot: Slot | "COACH") => (slot === "COACH" ? "Pilih pelatih (opsional)" : `Pilih ${ui.slotName[slot]}`),
+  pickFor: (slot: Slot | "COACH") => {
+    if (slot === "COACH") return "Pilih pelatih (opsional)"
+    return slot === "SUB" ? "Pilih cadangan" : `Pilih ${ui.slotName[slot]}`
+  },
+  ownRole: (role: Role) => `Peran asli: ${ui.slotName[role]}`,
+  skill: (name: string) => `Keahlian: ${name}`,
   change: "Ganti",
 
   ovr: "OVR",
@@ -26,8 +33,8 @@ export const practice = {
   replaced: "Tim yang digantikan timmu",
   replacedHint: "Awalnya tim ini dipilih acak. Kamu boleh ganti.",
 
-  slotsLeft: (count: number) => `Isi ${count} slot lagi`,
-  start: "Mulai liga",
+  slotsNeeded: (count: number) => `Masih perlu ${count} slot lagi.`,
+  start,
   coachOptional: "Pelatih boleh kosong.",
   ready: "Rating terbuka setelah liga mulai.",
 
@@ -38,7 +45,8 @@ export const practice = {
     allSeasons: "Semua musim",
     role: "Peran",
     allRoles: "Semua peran",
-    players: (count: number) => `${count} pemain`,
+    players: (count: number, role: Role | null) =>
+      role === null ? `${count} pemain` : `${count} pemain bisa mengisi ${ui.slotName[role]}`,
     coaches: (count: number) => `${count} pelatih`,
     empty: "Tidak ada yang cocok.",
     widenPlayers: "Hapus kata pencarian, atau pilih Semua musim dan Semua peran.",

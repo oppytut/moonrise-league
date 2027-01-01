@@ -4,6 +4,7 @@ import { practice } from "../copy/id/practice.ts"
 import { ui } from "../copy/id/ui.ts"
 import { seasonStrengths } from "../league-strength.ts"
 import { Pill } from "../ui/pill.tsx"
+import { SelectField } from "./picker-shell.tsx"
 import type { Pool } from "./pool.ts"
 
 export interface LeagueChoiceProps {
@@ -46,21 +47,19 @@ export function LeagueChoice({ catalog, seasons, state, disabled, onChoose }: Le
         </p>
         <p className="practice-league__hint">{ui.seasonStrength.explain}</p>
       </div>
-      <label className="picker__field">
-        <span>{practice.replaced}</span>
-        <select
-          value={state.replacedTeamId}
-          disabled={disabled}
-          aria-describedby={`${id}-hint`}
-          onChange={(event) => onChoose(state.seasonId, event.target.value)}
-        >
-          {current?.teamIds.map((teamId) => (
-            <option key={teamId} value={teamId}>
-              {findTeam(catalog, teamId).name}
-            </option>
-          ))}
-        </select>
-      </label>
+      <SelectField
+        label={practice.replaced}
+        value={state.replacedTeamId}
+        disabled={disabled}
+        aria-describedby={`${id}-hint`}
+        onChange={(event) => onChoose(state.seasonId, event.target.value)}
+      >
+        {current?.teamIds.map((teamId) => (
+          <option key={teamId} value={teamId}>
+            {findTeam(catalog, teamId).name}
+          </option>
+        ))}
+      </SelectField>
       <p id={`${id}-hint`} className="practice-league__hint">
         {practice.replacedHint}
       </p>

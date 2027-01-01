@@ -26,7 +26,7 @@ import { tapSlot } from "./model.ts"
 import { ReadyPanel } from "./ready-panel.tsx"
 import { type SlotChoice, SlotSheet } from "./slot-sheet.tsx"
 import { flickerCodes } from "./spin.ts"
-import { seasonNumber, starterIds } from "./team.ts"
+import { seasonNumber } from "./team.ts"
 import { TeamList } from "./team-list.tsx"
 import { TeamStrip } from "./team-strip.tsx"
 import { Wheel } from "./wheel.tsx"
@@ -107,16 +107,7 @@ export function DraftBoard({ state, legal, catalog, dispatch }: DraftBoardProps)
       case "coachTake":
         return offered && <CoachPanel key={offered.id} catalog={catalog} teamId={offered.id} />
       case "ready":
-        return (
-          <ReadyPanel
-            catalog={catalog}
-            parts={parts}
-            starterIds={starterIds(state.slots)}
-            table={predictTable(state, catalog)}
-            coachName={catalog.teams.find(({ coach }) => coach.id === state.coachId)?.coach.name}
-            budget={legal.budget}
-          />
-        )
+        return <ReadyPanel catalog={catalog} table={predictTable(state, catalog)} budget={legal.budget} />
       // The screen sends these to Practice or to the season before the board is drawn.
       case "build":
       case "between":

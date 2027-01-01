@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs"
 import { type Action, type Catalog, digest, legal, type RunConfig, type RunState, replay } from "@moonrise/engine"
 import { expect, type Page, test } from "@playwright/test"
 import { broadcastCopy } from "../apps/web/src/copy/id/broadcast.ts"
+import { practice as practiceCopy } from "../apps/web/src/copy/id/practice.ts"
 import { result as resultCopy } from "../apps/web/src/copy/id/result.ts"
 import { season as copy } from "../apps/web/src/copy/id/season.ts"
 
@@ -183,7 +184,7 @@ for (const { mode, label, makeTeam, recorded } of MODES) {
     await button(page, resultCopy.again).click()
     if (mode === "practice") {
       await expect(page.locator(".practice-slot[data-filled]")).toHaveCount(0)
-      await expect(button(page, `Isi ${SLOT_COUNT} slot lagi`)).toBeVisible()
+      await expect(button(page, practiceCopy.start)).toBeDisabled()
     } else {
       await spinButton(page).click()
       await expect(listedPlayers(page).first()).toBeVisible()

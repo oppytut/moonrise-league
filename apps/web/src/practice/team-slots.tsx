@@ -1,10 +1,10 @@
 import type { PlayerOption, Slot } from "@moonrise/engine"
-import { Armchair, ChevronRight, ClipboardList, Plus } from "lucide-react"
+import { ChevronRight, Plus } from "lucide-react"
 import type { ReactNode } from "react"
 import { practice } from "../copy/id/practice.ts"
 import { ui } from "../copy/id/ui.ts"
 import { Rating } from "../ui/rating.tsx"
-import { RoleGlyph } from "../ui/role-glyph.tsx"
+import { SlotGlyph } from "../ui/slot-glyph.tsx"
 import { availability, type CoachCard, type PlayerCard } from "./pool.ts"
 
 const SLOTS: readonly Slot[] = ["EXP", "JGL", "MID", "GOLD", "ROAM", "SUB"]
@@ -19,38 +19,43 @@ export interface TeamSlotsProps {
 }
 
 export function TeamSlots({ players, options, coach, onOpen }: TeamSlotsProps) {
+  const left = SLOTS.filter((slot) => players[slot] === null).length
   return (
-    <ul className="practice-slots">
-      {SLOTS.map((slot) => (
-        <li key={slot}>
-          <PlayerSlot
-            slot={slot}
-            card={players[slot]}
-            option={options.get(players[slot]?.player.id ?? "")}
-            onOpen={() => onOpen(slot)}
-          />
+    <>
+      <ul className="practice-slots">
+        {SLOTS.map((slot) => (
+          <li key={slot}>
+            <PlayerSlot
+              slot={slot}
+              card={players[slot]}
+              option={options.get(players[slot]?.player.id ?? "")}
+              onOpen={() => onOpen(slot)}
+            />
+          </li>
+        ))}
+        <li className="practice-slots__coach">
+          <SlotButton target="COACH" name={coach?.coach.name ?? null} onOpen={() => onOpen("COACH")}>
+            {coach && (
+              <>
+                <span className="practice-slot__meta">
+                  <span>{`${coach.team.name} \u00b7 ${coach.seasonName}`}</span>
+                </span>
+                <span className="practice-slot__meta">
+                  <span>
+                    {coach.coach.skill ? practice.skill(practice.skills[coach.coach.skill].name) : practice.noSkill}
+                  </span>
+                </span>
+              </>
+            )}
+          </SlotButton>
         </li>
-      ))}
-      <li className="practice-slots__coach">
-        <SlotButton
-          target="COACH"
-          icon={<ClipboardList aria-hidden size={20} />}
-          name={coach?.coach.name ?? null}
-          onOpen={() => onOpen("COACH")}
-        >
-          {coach && (
-            <>
-              <span className="practice-slot__meta">
-                <span>{`${coach.team.name} \u00b7 ${coach.seasonName}`}</span>
-              </span>
-              <span className="practice-slot__meta">
-                <span>{coach.coach.skill ? practice.skills[coach.coach.skill].name : practice.noSkill}</span>
-              </span>
-            </>
-          )}
-        </SlotButton>
-      </li>
-    </ul>
+      </ul>
+      {left > 0 && (
+        <p className="practice-slots__left" role="status">
+          {practice.slotsNeeded(left)}
+        </p>
+      )}
+    </>
   )
 }
 
@@ -64,18 +69,16 @@ interface PlayerSlotProps {
 function PlayerSlot({ slot, card, option, onOpen }: PlayerSlotProps) {
   const fit = availability(option, slot)
   const penalty = fit.free ? fit.penalty : 0
-  const icon = slot === "SUB" ? <Armchair aria-hidden size={20} /> : <RoleGlyph roleId={slot} size={20} />
   return (
     <SlotButton
       target={slot}
-      icon={icon}
       name={card?.player.name ?? null}
       onOpen={onOpen}
       stat={
         option && (
           <>
-            <Rating value={option.rating} />
             {option.label && <span className="practice-slot__label">{ui.strength[option.label]}</span>}
+            <Rating value={option.rating} />
           </>
         )
       }
@@ -87,7 +90,7 @@ function PlayerSlot({ slot, card, option, onOpen }: PlayerSlotProps) {
           </span>
           {(slot === "SUB" || penalty !== 0) && (
             <span className="practice-slot__meta">
-              {slot === "SUB" && <span>{ui.slotName[card.player.role]}</span>}
+              {slot === "SUB" && <span>{practice.ownRole(card.player.role)}</span>}
               {penalty !== 0 && <span className="practice-slot__penalty">{ui.penalty(penalty)}</span>}
             </span>
           )}
@@ -99,14 +102,13 @@ function PlayerSlot({ slot, card, option, onOpen }: PlayerSlotProps) {
 
 interface SlotButtonProps {
   target: Target
-  icon: ReactNode
   name: string | null
   stat?: ReactNode | undefined
   children: ReactNode
   onOpen: () => void
 }
 
-function SlotButton({ target, icon, name, stat, children, onOpen }: SlotButtonProps) {
+function SlotButton({ target, name, stat, children, onOpen }: SlotButtonProps) {
   const filled = name !== null
   return (
     <button
@@ -117,7 +119,7 @@ function SlotButton({ target, icon, name, stat, children, onOpen }: SlotButtonPr
       onClick={onOpen}
     >
       <span className="practice-slot__role">
-        {icon}
+        <SlotGlyph slot={target} />
         <span className="dense" aria-hidden="true">
           {ui.slotShort[target]}
         </span>

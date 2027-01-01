@@ -11,7 +11,7 @@ export default function SlotCardDemo() {
           <SlotCard slot="MID" name="Sasmita" rating={null} />
           <SlotCard slot="GOLD" name={null} />
           <SlotCard slot="ROAM" name="Arunika Pratama" rating={78} penalty={-10} />
-          <SlotCard slot="SUB" name="Tirta" roleId="ROAM" rating={81} />
+          <SlotCard slot="SUB" name="Tirta" rating={81} />
           <SlotCard slot="COACH" name="Bagaskara" skill="Penentu" />
         </div>
       </DemoState>

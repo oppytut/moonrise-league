@@ -17,7 +17,7 @@ export function StatChip({ label, value, children }: StatChipProps) {
       <button type="button" className="stat-chip" popoverTarget={id}>
         <span className="stat-chip__label">
           {label}
-          <Info aria-hidden size="1em" />
+          <Info aria-hidden size={16} />
         </span>
         <span className="stat-chip__value num">{value}</span>
       </button>

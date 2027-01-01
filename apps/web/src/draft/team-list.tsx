@@ -29,15 +29,13 @@ export function TeamList({ catalog, teamId, options, onPick }: TeamListProps) {
       <ul className="draft__list">
         {sorted.map((option) => {
           const player = findPlayer(catalog, option.playerId)
-          const roles = [ui.slotName[player.role]]
-          if (player.alt.length > 0)
-            roles.push(draft.pick.also(player.alt.map((role) => ui.slotShort[role]).join(", ")))
+          const otherRoles = player.alt.map((role) => ui.slotShort[role]).join(", ")
           return (
             <li key={option.playerId}>
               <PlayerRow
                 roleId={player.role}
                 name={player.name}
-                meta={roles.join(" · ")}
+                meta={otherRoles ? draft.pick.also(otherRoles) : undefined}
                 rating={option.rating}
                 strength={option.label}
                 price={option.price}

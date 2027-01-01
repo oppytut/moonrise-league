@@ -22,7 +22,6 @@ export function TeamStrip({ state, catalog, ratingsVisible }: TeamStripProps) {
             key={slot}
             slot={slot}
             name={player.name}
-            roleId={player.role}
             rating={ratingsVisible ? player.rating : null}
             penalty={penalty(player, slot)}
           />

@@ -3,7 +3,7 @@ import { memo, useDeferredValue, useMemo, useState } from "react"
 import { practice } from "../copy/id/practice.ts"
 import { ui } from "../copy/id/ui.ts"
 import { PlayerRow } from "../ui/player-row.tsx"
-import { Results, SearchField, SeasonField } from "./picker-shell.tsx"
+import { Results, SearchField, SeasonField, SelectField } from "./picker-shell.tsx"
 import { availability, type PlayerCard, type Pool, presetRole, searchPlayers } from "./pool.ts"
 
 export interface PlayerPickerProps {
@@ -36,23 +36,21 @@ export function PlayerPicker({ slot, pool, options, selectedId, onPick }: Player
       <search className="picker__filters">
         <SearchField value={query} onChange={setQuery} />
         <SeasonField seasons={pool.seasons} value={seasonId} onChange={setSeasonId} />
-        <label className="picker__field">
-          <span>{practice.picker.role}</span>
-          <select
-            value={role ?? ""}
-            onChange={(event) => setRole(ROLES.find((id) => id === event.target.value) ?? null)}
-          >
-            <option value="">{practice.picker.allRoles}</option>
-            {ROLES.map((id) => (
-              <option key={id} value={id}>
-                {ui.slotName[id]}
-              </option>
-            ))}
-          </select>
-        </label>
+        <SelectField
+          label={practice.picker.role}
+          value={role ?? ""}
+          onChange={(event) => setRole(ROLES.find((id) => id === event.target.value) ?? null)}
+        >
+          <option value="">{practice.picker.allRoles}</option>
+          {ROLES.map((id) => (
+            <option key={id} value={id}>
+              {ui.slotName[id]}
+            </option>
+          ))}
+        </SelectField>
       </search>
       <Results
-        count={practice.picker.players(found.length)}
+        count={practice.picker.players(found.length, role)}
         empty={found.length === 0}
         widen={practice.picker.widenPlayers}
         onReset={reset}

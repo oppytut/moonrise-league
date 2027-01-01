@@ -189,6 +189,11 @@
   padding-inline: var(--space-2);
 }
 
+.draft__bar .button[data-variant="primary"]:not(:only-child) {
+  flex-shrink: 0;
+  max-width: 60%;
+}
+
 .draft__bar .button:not([data-variant="primary"]) {
   font-size: var(--text-s);
 }
@@ -237,12 +242,13 @@
       ". stage"
       ". bar";
     column-gap: var(--space-6);
-    padding: var(--space-2) var(--space-4) 0;
+    padding: var(--space-2) var(--space-4) var(--space-3);
   }
 
   .draft__head {
     grid-area: head;
     padding-block-end: var(--space-2);
+    padding-inline-end: 0;
   }
 
   .draft__strip {
@@ -283,7 +289,10 @@
 
   .draft__bar {
     grid-area: bar;
-    border-inline: 1px solid var(--hairline);
+    border: 1px solid var(--hairline);
+    border-top: 0;
+    border-radius: 0 0 var(--radius-l) var(--radius-l);
+    overflow: hidden;
   }
 
   .draft__bar .action-bar__hint {

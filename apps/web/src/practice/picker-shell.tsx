@@ -1,5 +1,5 @@
-import { Search } from "lucide-react"
-import type { ReactNode } from "react"
+import { ChevronDown, Search } from "lucide-react"
+import type { ComponentProps, ReactNode } from "react"
 import { practice } from "../copy/id/practice.ts"
 import { Button } from "../ui/button.tsx"
 import type { Pool } from "./pool.ts"
@@ -17,7 +17,7 @@ const focusOnOpen = (input: HTMLInputElement | null) => {
 export function SearchField({ value, onChange }: SearchFieldProps) {
   return (
     <label className="picker__field picker__search">
-      <span>{practice.picker.search}</span>
+      <span className="visually-hidden">{practice.picker.search}</span>
       <span className="picker__input">
         <Search aria-hidden size={18} />
         <input
@@ -35,6 +35,22 @@ export function SearchField({ value, onChange }: SearchFieldProps) {
   )
 }
 
+export interface SelectFieldProps extends ComponentProps<"select"> {
+  label: string
+}
+
+export function SelectField({ label, ...rest }: SelectFieldProps) {
+  return (
+    <label className="picker__field">
+      <span>{label}</span>
+      <span className="picker__select">
+        <select {...rest} />
+        <ChevronDown aria-hidden size={18} />
+      </span>
+    </label>
+  )
+}
+
 export interface SeasonFieldProps {
   seasons: Pool["seasons"]
   value: string | null
@@ -43,17 +59,18 @@ export interface SeasonFieldProps {
 
 export function SeasonField({ seasons, value, onChange }: SeasonFieldProps) {
   return (
-    <label className="picker__field">
-      <span>{practice.picker.season}</span>
-      <select value={value ?? ""} onChange={(event) => onChange(event.target.value || null)}>
-        <option value="">{practice.picker.allSeasons}</option>
-        {seasons.map((season) => (
-          <option key={season.id} value={season.id}>
-            {season.name}
-          </option>
-        ))}
-      </select>
-    </label>
+    <SelectField
+      label={practice.picker.season}
+      value={value ?? ""}
+      onChange={(event) => onChange(event.target.value || null)}
+    >
+      <option value="">{practice.picker.allSeasons}</option>
+      {seasons.map((season) => (
+        <option key={season.id} value={season.id}>
+          {season.name}
+        </option>
+      ))}
+    </SelectField>
   )
 }
 

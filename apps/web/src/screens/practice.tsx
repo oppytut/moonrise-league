@@ -147,7 +147,6 @@ function Builder({ catalog, state, legal, dispatch }: BuilderProps) {
     navigate("/musim")
   }
 
-  const left = legal.openSlots.length
   const canStart = legal.actions.includes("start")
   const filled = target !== null && (target === "COACH" ? state.coachId !== null : state.slots[target] !== null)
 
@@ -169,7 +168,7 @@ function Builder({ catalog, state, legal, dispatch }: BuilderProps) {
           />
           <ActionBar hint={canStart ? practice.ready : state.coachId === null ? practice.coachOptional : undefined}>
             <Button variant="primary" disabled={!canStart} onClick={start}>
-              {left > 0 ? practice.slotsLeft(left) : practice.start}
+              {practice.start}
             </Button>
           </ActionBar>
         </div>

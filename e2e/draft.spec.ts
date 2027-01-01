@@ -9,6 +9,7 @@ import {
   findTeam,
   legal,
   type Mode,
+  PLAYOFF_TEAMS,
   type RunConfig,
   type RunState,
   reduce,
@@ -219,6 +220,10 @@ async function keyboardDraft(page: Page, mode: "normal" | "hard") {
   await expect(page.getByRole("heading", { name: "Timmu siap" })).toBeFocused()
   await expect(page.getByRole("button", { name: /^OVR \d+,\d$/ })).toBeVisible()
   await expect(page.getByText(/^\d dari [89]$/)).toBeVisible()
+  const ready = page.locator(".ready")
+  await expect(ready.getByRole("heading", { name: copy.ready.table })).toBeVisible()
+  await expect(ready.locator(".ready__numbers")).toHaveText(/^Perkiraan peringkat\d dari [89]$/)
+  await expect(ready.locator(".ready__table li").nth(PLAYOFF_TEAMS)).toHaveText(copy.ready.cut(PLAYOFF_TEAMS))
   await expect(undoButton(page)).toHaveCount(0)
   await fits(page)
   await capture(page, `${mode}-6-ready`)
@@ -329,14 +334,14 @@ test("two rerolls are counted down and then refused", async ({ page }) => {
   await startDraft(page, "Normal")
   await spinAndStop(page)
   for (const left of [2, 1]) {
-    await expect(rerollButton(page)).toHaveText(`Putar ulang · ${left}`)
+    await expect(rerollButton(page)).toHaveText(`Putar ulang (sisa ${left})`)
     const before = (await stateOf(page)).offer
     await enter(page, rerollButton(page))
     await enter(page, stopButton(page))
     await expect(teamHeading(page)).toBeFocused()
     expect((await stateOf(page)).offer).not.toBe(before)
   }
-  await expect(rerollButton(page)).toHaveText("Putar ulang · 0")
+  await expect(rerollButton(page)).toHaveText("Putar ulang (sisa 0)")
   await expect(rerollButton(page)).toBeDisabled()
 })
 
@@ -360,6 +365,7 @@ test("the chips and the league choice explain themselves", async ({ page }) => {
   await page.getByRole("button", { name: /^Ganti tim yang digantikan/ }).click()
   const sheet = page.getByRole("dialog", { name: "Liga dan tim" })
   await expect(sheet).toContainText("usulan")
+  await expect(sheet.getByRole("listitem").filter({ hasText: copy.league.current })).toHaveCount(1)
   await capture(page, "league-sheet")
   const oldest = catalog.seasons[0]
   if (!oldest) throw new Error("the catalog has no season")
