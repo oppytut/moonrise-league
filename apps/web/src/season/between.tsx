@@ -72,7 +72,11 @@ export function Between(props: SeasonViewProps) {
 
   const lineup = (
     <Lineup state={state} catalog={catalog} parts={next.parts} reserveForm={reserve}>
-      {offers.length > 0 && <Button onClick={() => setKeptKey(null)}>{copy.lineup.advice}</Button>}
+      {offers.length > 0 && (
+        <Button block onClick={() => setKeptKey(null)}>
+          {copy.lineup.advice}
+        </Button>
+      )}
     </Lineup>
   )
   const table =
@@ -101,15 +105,18 @@ export function Between(props: SeasonViewProps) {
         <div>
           <dt>{copy.stats.ovr}</dt>
           <dd>
-            <button
-              type="button"
-              className="musim-stats__ovr"
-              aria-label={`${copy.stats.ovr} ${ovrText(ovr10)}. ${copy.stats.ovrHint}`}
-              disabled={next.parts.length === 0}
-              onClick={() => setOvrOpen(true)}
-            >
-              {ovrText(ovr10)}
-            </button>
+            {next.parts.length === 0 ? (
+              ovrText(ovr10)
+            ) : (
+              <button
+                type="button"
+                className="musim-stats__ovr"
+                aria-label={`${copy.stats.ovr} ${ovrText(ovr10)}. ${copy.stats.ovrHint}`}
+                onClick={() => setOvrOpen(true)}
+              >
+                {ovrText(ovr10)}
+              </button>
+            )}
           </dd>
         </div>
       </dl>
@@ -119,7 +126,12 @@ export function Between(props: SeasonViewProps) {
 
   return (
     <div className="musim" data-view="between" data-kind={kind} data-stage={stageId} data-out={isOut || undefined}>
-      <SeasonHeader title={broadcastCopy.stage(stageId)} state={state} catalog={catalog} />
+      <SeasonHeader
+        title={broadcastCopy.stage(stageId)}
+        state={state}
+        catalog={catalog}
+        status={view.exit ? copy.out.status[view.exit.kind] : undefined}
+      />
       <StoreNotices />
       {isWide ? (
         <div className="musim__body musim__body--wide">
@@ -156,7 +168,7 @@ export function Between(props: SeasonViewProps) {
             </Button>
           ) : (
             <Button variant="primary" onClick={() => dispatch({ t: "play" })}>
-              <Play aria-hidden size={18} />
+              <Play aria-hidden size={16} />
               {playLabel(kind, stageId, next)}
             </Button>
           )}

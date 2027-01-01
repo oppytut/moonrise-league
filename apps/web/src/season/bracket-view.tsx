@@ -1,7 +1,7 @@
 import { type Catalog, ME, type RunState, type SeriesResult } from "@moonrise/engine"
 import { useEffect, useRef } from "react"
 import { season as copy } from "../copy/id/season.ts"
-import { type BracketMatch, type BracketSide, bracketRounds } from "./bracket.ts"
+import { type BracketMatch, type BracketSide, bracketName, bracketRounds, originText } from "./bracket.ts"
 import { type StageKind, stageKind } from "./model.ts"
 import "./bracket.css"
 
@@ -36,7 +36,10 @@ export function Bracket({ kind, state, next, catalog }: BracketProps) {
       <ol className="musim-bracket__rounds">
         {rounds.map(({ stageId, matches }) => (
           <li key={stageId} data-next={matches.some((match) => match.status === "next")}>
-            <h3>{copy.bracket.stage(stageId)}</h3>
+            <h3>
+              {copy.bracket.stage(stageId)}{" "}
+              <small className="musim-bracket__of">{copy.bracket.stageOf(rounds.length)}</small>
+            </h3>
             {matches.map((match) => (
               <Match key={match.id} match={match} state={state} catalog={catalog} />
             ))}
@@ -52,7 +55,7 @@ function Match({ match, state, catalog }: { match: BracketMatch; state: RunState
   return (
     <div className="musim-match" data-status={status} data-mine={isMine || undefined} data-series={id}>
       <p className="musim-match__label">
-        <span>{copy.bracket.series(id)}</span>
+        <span>{bracketName(id)}</span>
         {status === "next" && <span>{copy.bracket.next}</span>}
       </p>
       <ul>
@@ -65,11 +68,11 @@ function Match({ match, state, catalog }: { match: BracketMatch; state: RunState
 }
 
 function Side({ side, state, catalog }: { side: BracketSide; state: RunState; catalog: Catalog }) {
-  const { teamId, wins, isWinner } = side
+  const { teamId, origin, wins, isWinner } = side
   if (teamId === null)
     return (
       <li className="musim-match__side" data-unknown="true">
-        <span>{copy.bracket.unknown}</span>
+        <span>{origin && originText(origin)}</span>
       </li>
     )
   const team = catalog.teams.find((entry) => entry.id === teamId)

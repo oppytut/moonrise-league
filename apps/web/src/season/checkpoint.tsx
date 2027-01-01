@@ -1,14 +1,12 @@
 import { type Catalog, findPlayer, type OvrPart, type Role, type RunState } from "@moonrise/engine"
-import { ArrowDownRight, ArrowUpRight } from "lucide-react"
-import { useMemo } from "react"
+import { useEffect, useMemo, useRef } from "react"
 import { season as copy } from "../copy/id/season.ts"
 import { ui } from "../copy/id/ui.ts"
 import { ovrText, signed10 } from "../format.ts"
 import { Button } from "../ui/button.tsx"
-import { FormArrow } from "../ui/form-arrow.tsx"
-import { Rating } from "../ui/rating.tsx"
 import { Sheet } from "../ui/sheet.tsx"
 import { formOf, type SwapOffer, swapReasons } from "./model.ts"
+import { Score } from "./score.tsx"
 import "./sheets.css"
 
 export interface CheckpointSheetProps {
@@ -27,6 +25,16 @@ export function CheckpointSheet(props: CheckpointSheetProps) {
     () => (open ? offers.map((offer) => ({ offer, reasons: swapReasons(state, catalog, offer) })) : []),
     [open, offers, state, catalog],
   )
+  const body = useRef<HTMLDivElement>(null)
+
+  // The sheet opens by itself, so the focus starts at what it says and not at the button that closes it.
+  useEffect(() => {
+    const title = open ? body.current?.closest("dialog")?.querySelector("h2") : null
+    if (!title) return
+    title.tabIndex = -1
+    title.focus()
+  }, [open])
+
   return (
     <Sheet
       open={open}
@@ -38,7 +46,7 @@ export function CheckpointSheet(props: CheckpointSheetProps) {
         </Button>
       }
     >
-      <div className="musim-swaps">
+      <div ref={body} className="musim-swaps">
         <p>{copy.swap.intro}</p>
         <ul>
           {explained.map(({ offer: { role, inId, outId, gain10 }, reasons }) => {
@@ -52,18 +60,14 @@ export function CheckpointSheet(props: CheckpointSheetProps) {
                   <strong className="num">{copy.swap.gain(ovrText(gain10))}</strong>
                 </p>
                 <p className="musim-swap__player" data-way="in">
-                  <ArrowUpRight aria-hidden size={18} />
                   <span className="musim-swap__way">{copy.swap.incoming}</span>
                   <Name name={incoming.name} penalty={inPenalty} />
-                  <Rating value={incoming.rating} />
-                  <FormArrow steps={inForm} />
+                  <Score rating={incoming.rating} form={inForm} />
                 </p>
                 <p className="musim-swap__player" data-way="out">
-                  <ArrowDownRight aria-hidden size={18} />
                   <span className="musim-swap__way">{copy.swap.outgoing}</span>
                   <Name name={outgoing.name} penalty={outPenalty} />
-                  <Rating value={outgoing.rating} />
-                  <FormArrow steps={formOf(parts, outId)} />
+                  <Score rating={outgoing.rating} form={formOf(parts, outId)} />
                 </p>
                 {chemistry10 !== 0 && <p className="musim-note">{copy.swap.chemistry(signed10(chemistry10))}</p>}
                 {coach10 !== 0 && <p className="musim-note">{copy.swap.coach(signed10(coach10))}</p>}

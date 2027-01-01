@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs"
 import type { Catalog } from "@moonrise/engine"
 import { describe, expect, test } from "vitest"
 import { randomRun } from "../../../../packages/engine/test/random-run.ts"
-import { bracketRounds } from "./bracket.ts"
+import { bracketName, bracketRounds, ORIGINS, originText } from "./bracket.ts"
 import { myShort } from "./names.ts"
 
 const catalog: Catalog = JSON.parse(
@@ -43,6 +43,34 @@ describe("the bracket", () => {
     expect(later.flatMap(({ sides }) => sides.map(({ teamId }) => teamId)).every((teamId) => teamId === null)).toBe(
       true,
     )
+  })
+
+  test("says where every team of a later series comes from, as the engine decides it", () => {
+    for (const prefix of ["p", "e"]) {
+      const played = seriesOf(prefix)
+      const first = `${prefix}1`
+      expect(Object.keys(ORIGINS).filter((id) => id.startsWith(prefix))).toEqual(
+        played.filter(({ stageId }) => stageId !== first).map(({ id }) => id),
+      )
+      for (const { id, teamIds } of played.filter(({ stageId }) => stageId !== first)) {
+        const comesFrom = ORIGINS[id]?.map((origin) => {
+          if (origin.from === "rank") return run.state.table[origin.rank - 1]?.teamId
+          const source = played.find((series) => series.id === origin.seriesId)
+          const loser = source?.winner === 0 ? 1 : 0
+          return source?.teamIds[origin.from === "winner" ? source.winner : loser]
+        })
+        expect(comesFrom, id).toEqual(teamIds)
+      }
+    }
+  })
+
+  test("names the series a team comes from, with a letter where a round has twins", () => {
+    const texts = (id: string) => ORIGINS[id]?.map(originText)
+
+    expect(texts("p2-0")).toEqual(["Peringkat 1 liga", "Pemenang Babak pertama\u00a0B"])
+    expect(texts("p4-0")).toEqual(["Yang kalah di Final atas", "Pemenang Semifinal bawah"])
+    expect(bracketName("e1-3")).toBe("Perempat final\u00a0D")
+    expect(bracketName("e6-0")).toBe("Grand final")
   })
 })
 

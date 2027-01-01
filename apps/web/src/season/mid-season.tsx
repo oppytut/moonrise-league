@@ -1,4 +1,4 @@
-import { findPlayer, findTeam, ME, type PlayerOption, ratingsVisible, type Slot } from "@moonrise/engine"
+import { findPlayer, findTeam, ME, type PlayerOption, price, ratingsVisible, type Slot } from "@moonrise/engine"
 import { useCallback, useEffect, useRef, useState } from "react"
 import { useMedia } from "../broadcast/use-media.ts"
 import { season as copy } from "../copy/id/season.ts"
@@ -62,16 +62,25 @@ export function MidSeason({ state, legal, catalog, dispatch }: SeasonViewProps) 
     return (
       <div className="musim-offer">
         <div className="musim-offer__text">
-          {position && (
-            <p className="musim-offer__rank">
-              {copy.stats.position} {copy.stats.positionValue(position.rank, position.of)}
-            </p>
-          )}
+          <dl className="musim-stats">
+            {position && (
+              <div>
+                <dt>{copy.stats.position}</dt>
+                <dd>{copy.stats.positionValue(position.rank, position.of)}</dd>
+              </div>
+            )}
+            {isHard && legal.budget !== null && (
+              <div data-budget>
+                <dt>{copy.mid.budget}</dt>
+                <dd>{legal.budget}</dd>
+              </div>
+            )}
+          </dl>
           <p>{copy.mid.offer}</p>
           <p className="musim-note">{copy.mid.penalty}</p>
-          {isHard && legal.budget !== null && <p className="musim-note">{copy.mid.hard(legal.budget)}</p>}
+          {isHard && <p className="musim-note">{copy.mid.hard}</p>}
         </div>
-        <Lineup state={state} catalog={catalog} parts={[]} reserveForm={null} />
+        <Lineup state={state} catalog={catalog} parts={[]} reserveForm={null} arePricesShown={isHard} />
       </div>
     )
   }
@@ -90,7 +99,14 @@ export function MidSeason({ state, legal, catalog, dispatch }: SeasonViewProps) 
       </p>
       <div className="musim__bar">
         <ActionBar
-          hint={state.phase === "midOffer" || legal.budget === null ? undefined : `${copy.mid.budget} ${legal.budget}`}
+          hint={
+            state.phase === "midPick" &&
+            legal.budget !== null && (
+              <span>
+                {copy.mid.budget} <strong className="musim-budget__left num">{legal.budget}</strong>
+              </span>
+            )
+          }
         >
           {revealing ? (
             <Button data-stop onClick={stop}>
@@ -145,21 +161,28 @@ function ReplaceSheet({ option, state, catalog, onClose, onReplace }: ReplaceShe
       {option && state.phase === "midPick" && (
         <div className="musim-replace">
           <p className="musim-note">{copy.mid.replaceNote}</p>
-          {replaceChoices(state, catalog, option).map(({ slot, penalty, outId, ovr10, budget }) => (
-            <Button key={slot} block data-slot={slot} onClick={() => onReplace(option.playerId, slot)}>
-              <span className="musim-replace__who">
-                <strong>{findPlayer(catalog, outId).name}</strong>
-                <span className="musim-note">{ui.slotName[slot]}</span>
-                <span className="musim-note" data-penalty={penalty !== 0 || undefined}>
-                  {penalty === 0 ? copy.mid.noPenalty : ui.penalty(penalty)}
+          {replaceChoices(state, catalog, option).map(({ slot, penalty, outId, ovr10, budget }) => {
+            const outgoing = findPlayer(catalog, outId)
+            return (
+              <Button key={slot} block data-slot={slot} onClick={() => onReplace(option.playerId, slot)}>
+                <span className="musim-replace__who">
+                  <strong>{outgoing.name}</strong>
+                  <span className="musim-note">
+                    {[ui.slotName[slot], budget !== null && ui.price(price(outgoing.rating))]
+                      .filter(Boolean)
+                      .join(" \u00b7 ")}
+                  </span>
+                  <span className="musim-note" data-penalty={penalty !== 0 || undefined}>
+                    {penalty === 0 ? copy.mid.noPenalty : ui.penalty(penalty)}
+                  </span>
                 </span>
-              </span>
-              <span className="musim-replace__ovr">
-                <span className="num">{copy.mid.ovrChange(before, ovrText(ovr10))}</span>
-                {budget !== null && <span className="musim-note">{copy.mid.budgetAfter(budget)}</span>}
-              </span>
-            </Button>
-          ))}
+                <span className="musim-replace__ovr">
+                  <span className="num">{copy.mid.ovrChange(before, ovrText(ovr10))}</span>
+                  {budget !== null && <span className="musim-note">{copy.mid.budgetAfter(budget)}</span>}
+                </span>
+              </Button>
+            )
+          })}
         </div>
       )}
     </Sheet>

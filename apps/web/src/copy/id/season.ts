@@ -1,9 +1,6 @@
 import type { Mode, Place, Role } from "@moonrise/engine"
 import { seriesName } from "./stages.ts"
 
-const HARD_BUDGET_NOTE =
-  "Mode Sulit: harga pemain baru paling mahal sisa budget ditambah harga pemain yang kamu lepas. Sisa budget sekarang"
-
 const modes: Readonly<Record<Mode, string>> = { normal: "Normal", hard: "Sulit", practice: "Latihan" }
 
 const place = ([best, worst]: Place): string => (best === worst ? `${best}` : `${best}\u2013${worst}`)
@@ -50,9 +47,9 @@ export const season = {
   },
   lineup: {
     title: "Susunan timmu",
-    reserve: "Cadangan",
-    form: "Panah = form untuk tahap berikutnya, menambah atau mengurangi rating (tanpa panah: tetap). Angka besar = rating dasar.",
-    noForm: "Angka besar = rating dasar.",
+    reserve: (role: string) => `Cadangan \u00b7 ${role}`,
+    form: "Panah: form tahap berikutnya. Angka besar: rating dasar.",
+    noForm: "Angka besar: rating dasar.",
     reserveLater: "Form cadangan terlihat mulai pekan 2, saat dia bisa dimainkan.",
     coach: (name: string, skill: string) => `Pelatih: ${name} \u00b7 ${skill}`,
     noSkill: "tanpa keahlian khusus",
@@ -74,7 +71,7 @@ export const season = {
   },
   swap: {
     title: "Saran pergantian",
-    intro: "Cadanganmu bisa menambah OVR di tahap berikutnya. Panah = form, sudah ikut dihitung.",
+    intro: "Cadanganmu bisa menambah OVR di tahap berikutnya. Panah: form, sudah ikut dihitung.",
     chemistry: (value: string) => `Chemistry ${value} OVR`,
     coach: (value: string) => `Efek pelatih ${value} OVR`,
     incoming: "Masuk",
@@ -86,11 +83,9 @@ export const season = {
   },
   mid: {
     title: "Tawaran tengah musim",
-    offer:
-      "Timmu di luar enam besar, jadi kamu dapat satu putaran roda untuk mengganti satu pemain di kursi mana saja.",
-    penalty:
-      "Pemain di luar peran aslinya kena penalti rating: \u22121 untuk peran sampingan, \u221210 untuk peran lain.",
-    hard: (left: number) => `${HARD_BUDGET_NOTE} ${left}.`,
+    offer: "Timmu di luar enam besar. Dapat satu putaran roda untuk mengganti satu pemain di slot mana saja.",
+    penalty: "Di luar peran asli, rating kena penalti: \u22121 peran sampingan, \u221210 peran lain.",
+    hard: "Harga pemain baru paling tinggi: sisa budget ditambah harga pemain yang kamu lepas.",
     spin: "Putar roda",
     skip: "Lewati tawaran",
     spinning: "Roda berputar\u2026",
@@ -111,8 +106,9 @@ export const season = {
     playoffs: (rank: Place) => `Timmu tersingkir di playoff dan finis di peringkat ${place(rank)} liga.`,
     event: (rank: Place) =>
       `Timmu tersingkir di Kejuaraan Purnama di peringkat ${place(rank)}. Sudah sejauh itu, patut bangga.`,
-    rest: "Tidak ada keputusan lagi. Sisa turnamen bisa langsung dihitung.",
+    rest: "Lihat ringkasan untuk langsung menghitung sisa turnamen.",
     action: "Lihat ringkasan",
+    status: { missed: "Timmu tidak lolos", playoffs: "Timmu tersingkir", event: "Timmu tersingkir" },
   },
   bracket: {
     playoffs: "Playoff liga",
@@ -121,7 +117,10 @@ export const season = {
     eventNote: "Dua finalis playoff melawan enam tim undangan. Kalah dua kali berarti tersingkir.",
     series: seriesName,
     stage: (stageId: string) => `Babak ${stageId.slice(1)}`,
-    unknown: "Menunggu",
+    stageOf: (stages: number) => `dari ${stages}`,
+    winnerOf: (series: string) => `Pemenang ${series}`,
+    loserOf: (series: string) => `Yang kalah di ${series}`,
+    ranked: (rank: number) => `Peringkat ${rank} liga`,
     next: "Berikutnya",
     mine: "Timmu",
     winner: "menang",

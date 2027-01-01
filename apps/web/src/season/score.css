@@ -1,0 +1,19 @@
+.musim-score {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-3);
+
+  /* The arrow is followed by its sign, so the form never reads as a digit of the rating. */
+  .form-arrow svg {
+    order: -1;
+  }
+
+  .form-arrow[data-direction="up"]::before {
+    content: "+";
+  }
+
+  .form-arrow[data-direction="down"]::before {
+    content: "\2212";
+  }
+}

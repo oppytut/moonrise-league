@@ -63,8 +63,14 @@
   }
 
   p {
+    margin-block-start: 2px;
     color: var(--muted);
     font-size: var(--text-xs);
+    line-height: 1.25;
+  }
+
+  strong {
+    color: var(--text);
   }
 }
 
@@ -144,10 +150,6 @@
   text-align: start;
   text-decoration: underline dotted;
   text-underline-offset: 4px;
-
-  &:disabled {
-    text-decoration: none;
-  }
 }
 
 .musim-next {
@@ -187,8 +189,8 @@
 .musim-next__shape {
   width: 10px;
   height: 10px;
-  border: 2px solid var(--opponent);
   border-radius: 2px;
+  background: var(--opponent);
 }
 
 .musim-out {
@@ -199,11 +201,21 @@
   border-radius: var(--radius-m);
   background: var(--surface);
   font-size: var(--text-s);
+
+  p {
+    text-wrap: balance;
+  }
 }
 
 .musim-note {
   color: var(--muted);
   font-size: var(--text-s);
+  text-wrap: balance;
+}
+
+.musim-lineup__action {
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--hairline);
 }
 
 .musim-lineup .player-row {
@@ -214,10 +226,20 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--space-1);
-  padding: var(--space-2) var(--space-3) var(--space-3);
+  gap: var(--space-2);
+  padding: var(--space-3);
   color: var(--muted);
   font-size: var(--text-s);
+
+  p {
+    text-wrap: balance;
+  }
+}
+
+.musim-lineup__coach {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
 }
 
 p.musim-table {
@@ -289,10 +311,30 @@ section.musim-table {
   border-bottom: 1px solid var(--hairline);
 }
 
-.musim-offer__rank {
+.musim-offer__text p {
+  text-wrap: balance;
+}
+
+.musim-offer .musim-stats {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 0;
+
+  [data-budget] dd {
+    color: var(--you);
+  }
+}
+
+.musim-budget__left {
+  margin-inline-start: var(--space-1);
   color: var(--you);
-  font-weight: 800;
-  font-stretch: 125%;
+  font-size: var(--text-m);
+}
+
+/* Two equal columns, so the way out never looks heavier than the spin. */
+.musim[data-view="mid"] .action-bar__actions {
+  display: grid;
+  grid-auto-columns: minmax(min-content, 1fr);
+  grid-auto-flow: column;
 }
 
 @media (min-width: 1024px) {

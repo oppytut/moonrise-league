@@ -8,6 +8,7 @@ import {
   legal,
   ME,
   type Mode,
+  price,
   type RunConfig,
   type RunState,
   replay,
@@ -15,6 +16,7 @@ import {
 } from "@moonrise/engine"
 import { expect, type Page, test } from "@playwright/test"
 import { season as copy } from "../apps/web/src/copy/id/season.ts"
+import { ui } from "../apps/web/src/copy/id/ui.ts"
 import { bots, configFor, type PlayedRun, playRun } from "../packages/engine/balance/bots.ts"
 
 const RUN_KEY = "moonrise.v1.run"
@@ -311,9 +313,15 @@ test("a reload at a checkpoint and in the middle of a broadcast restores the sam
   await expect(checkpoint(page)).toContainText(copy.swap.incoming)
   await expect(checkpoint(page)).toContainText(copy.swap.outgoing)
   await expect(checkpoint(page)).toContainText(/OVR \+\d+,\d/)
+  await expect(checkpoint(page).getByRole("heading", { name: copy.swap.title })).toBeFocused()
   await capture(page, "3-checkpoint")
   await keep(page).click()
-  await page.getByRole("button", { name: copy.lineup.advice }).click()
+  const advice = page.getByRole("button", { name: copy.lineup.advice })
+  await expect(advice).toBeInViewport({ ratio: 1 })
+  await expect(page.locator('.musim-lineup [data-slot="SUB"]')).toContainText(ui.slotShort.SUB)
+  await fits(page)
+  await capture(page, "3-advice")
+  await advice.click()
   await expect(checkpoint(page)).toBeVisible()
   const [offer] = legal(run.state, catalog).swaps.filter(({ gain10 }) => gain10 > 0)
   const reserveId = run.state.slots.SUB
@@ -350,7 +358,16 @@ const outsideTopSix = search("hard", "mid", (config) => {
 test("the mid-season offer survives a reload and replaces any one player", async ({ page }) => {
   await openRun(page, outsideTopSix)
   await expect(midView(page)).toContainText(copy.mid.offer)
-  await expect(midView(page)).toContainText(copy.mid.hard(legal(outsideTopSix.state, catalog).budget ?? Number.NaN))
+  await expect(midView(page)).toContainText(copy.mid.hard)
+  await expect(midView(page).locator("[data-budget] dd")).toHaveText(
+    `${legal(outsideTopSix.state, catalog).budget ?? Number.NaN}`,
+  )
+  for (const [slot, playerId] of Object.entries(outsideTopSix.state.slots))
+    await expect(midView(page).locator(`.musim-lineup [data-slot="${slot}"]`)).toContainText(
+      ui.price(price(findPlayer(catalog, playerId ?? "").rating)),
+    )
+  const [skipBox, spinBox] = [await midSkip(page).boundingBox(), await midSpin(page).boundingBox()]
+  expect(skipBox?.width).toBeCloseTo(spinBox?.width ?? Number.NaN, 0)
   await fits(page)
   await capture(page, "5-mid-offer")
 
@@ -406,6 +423,9 @@ test("a reload in the playoffs and during the event final offers the same view a
 
   await openRun(page, upTo("p3"))
   await expect(between(page)).toHaveAttribute("data-kind", "playoffs")
+  const final = page.locator('.musim-match[data-series="p4-0"]')
+  await expect(final).toContainText(copy.bracket.loserOf("Final atas"))
+  await expect(final).toContainText(copy.bracket.winnerOf("Semifinal bawah"))
   const bracket = await page.locator(".musim-bracket__rounds").innerText()
   await reloadKeeps(page)
   await expect(page.locator(".musim-bracket__rounds")).toHaveText(bracket, { useInnerText: true })
@@ -437,6 +457,7 @@ test("a team that is out sees no decision and jumps to the summary", async ({ pa
 
   await expect(between(page)).toContainText(copy.out.title)
   await expect(between(page)).toContainText("di luar enam besar")
+  await expect(between(page).locator(".musim__head")).toContainText(copy.out.status.missed)
   await expect(checkpoint(page)).toBeHidden()
   await expect(playButton(page)).toHaveCount(0)
   await fits(page)
