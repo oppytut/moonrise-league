@@ -32,6 +32,8 @@ export interface MatchPanelProps {
   readonly decided: number
 }
 
+const BIG_MOMENTS: ReadonlySet<GameEvent["k"]> = new Set(["lord", "base"])
+
 type StatRows = Readonly<Record<Role, RoleStats>>
 
 function KdaTable({ names, series, side, stats }: MatchPanelProps & { side: Side; stats: StatRows }) {
@@ -132,16 +134,6 @@ export function Detail({ names, series, mine, events, decided }: MatchPanelProps
   const { teamIds, ovr10, games, lineups } = series.result
   return (
     <>
-      <h2 className="bc-heading">{copy.strength}</h2>
-      <ul className="bc-list">
-        {([mine, mine === 0 ? 1 : 0] as const).map((side) => (
-          <li key={side}>
-            {teamName(names, teamIds[side]).name}: {copy.ovr(ovrText(ovr10[side]))}
-            {teamIds[side] !== "me" && `, ${copy.cohesion}`}
-          </li>
-        ))}
-        {names.coach && <li>{copy.coach(names.coach)}</li>}
-      </ul>
       <h2 className="bc-heading">{copy.gameList}</h2>
       {decided === 0 ? (
         <p className="bc-note">{copy.noGames}</p>
@@ -165,13 +157,26 @@ export function Detail({ names, series, mine, events, decided }: MatchPanelProps
             .map((event, index) => ({ event, index }))
             .reverse()
             .map(({ event, index }) => (
-              <li key={index} data-mine={event.side === mine}>
+              <li key={index} data-mine={event.side === mine} data-big={BIG_MOMENTS.has(event.k) || undefined}>
+                <span className="bc-shape" aria-hidden="true" />
                 <span className="num">{minutesText(event.at)}</span>
                 <span>{commentary(event, series.result, names)}</span>
               </li>
             ))}
         </ol>
       )}
+      <h2 className="bc-heading">{copy.strength}</h2>
+      <ul className="bc-strength">
+        {([mine, mine === 0 ? 1 : 0] as const).map((side) => (
+          <li key={side}>
+            <span>
+              {teamName(names, teamIds[side]).name}: {copy.ovr(ovrText(ovr10[side]))}
+            </span>
+            {teamIds[side] !== "me" && <span className="bc-note">{copy.cohesion}</span>}
+            {teamIds[side] === "me" && names.coach && <span className="bc-note">{copy.coach(names.coach)}</span>}
+          </li>
+        ))}
+      </ul>
       <h2 className="bc-heading">{copy.legend}</h2>
       <p className="bc-note">{copy.mapShapes}</p>
       <ul className="bc-legend">

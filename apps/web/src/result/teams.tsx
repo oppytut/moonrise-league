@@ -17,15 +17,26 @@ export function TeamsPanel({ report: { teams, names, eventName } }: { report: Se
             </span>
           </div>
           <p className="team__places">
-            {invited && <span className="team__tag">{copy.teams.invited}</span>}
-            {league && <span>{copy.teams.league(league)}</span>}
-            {event && <span>{copy.teams.event(event, eventName)}</span>}
+            {invited && (
+              <>
+                <span className="team__tag">{copy.teams.invited}</span>
+                {event && " · "}
+              </>
+            )}
+            {[league && copy.teams.league(league), event && copy.teams.event(event, eventName)]
+              .filter(Boolean)
+              .join(" · ")}
           </p>
           <ul className="team__starters">
             {starters.map(({ role, name }) => (
               <li key={role}>
-                <RoleGlyph roleId={role} size={12} label={ui.slotName[role]} />
-                {name}
+                <RoleGlyph roleId={role} label={ui.slotName[role]} />
+                <span>
+                  <span className="team__role dense" aria-hidden="true">
+                    {ui.slotShort[role]}
+                  </span>
+                  {name}
+                </span>
               </li>
             ))}
           </ul>

@@ -9,6 +9,9 @@ export interface MoonRowProps {
   label?: string | undefined
 }
 
+/** Every row is laid out on the longest season, so a moon has the same size in a shorter one. */
+const LONGEST_SEASON = 16
+
 export function MoonRow({ total, results, label = ui.season }: MoonRowProps) {
   const played = results.slice(0, total)
   const won = played.filter((result) => result === "win").length
@@ -18,7 +21,7 @@ export function MoonRow({ total, results, label = ui.season }: MoonRowProps) {
       className="moon-row"
       role="img"
       aria-label={spoken}
-      style={{ gridTemplateColumns: `repeat(${total}, minmax(0, 1.25rem))` }}
+      style={{ gridTemplateColumns: `repeat(${Math.max(total, LONGEST_SEASON)}, minmax(0, 1.25rem))` }}
     >
       {Array.from({ length: total }, (_, match) => (
         <Moon key={match} state={played[match] ?? "pending"} />

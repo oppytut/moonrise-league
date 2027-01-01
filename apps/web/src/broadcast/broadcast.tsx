@@ -199,7 +199,10 @@ function Match(props: BroadcastProps) {
           </div>
         )}
       </div>
-      <Ticker line={line} isMine={cursor.kind === "card" || !event ? null : event.side === mine} />
+      <Ticker
+        line={line}
+        isMine={cursor.kind === "card" ? result.winner === mine : event ? event.side === mine : null}
+      />
       {!isWide && tabBar}
     </section>
   )

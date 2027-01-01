@@ -32,11 +32,11 @@ export function ResultCard(props: ResultCardProps) {
       <h2>{title(props)}</h2>
       <p className="bc-card__score num">
         <span className="visually-hidden">{copy.seriesScore} </span>
-        <span>{teamName(names, series.teamIds[mine]).short}</span>
+        <span data-mine="true">{teamName(names, series.teamIds[mine]).short}</span>
         <strong>
-          {score[mine]} – {score[theirs]}
+          <span data-mine="true">{score[mine]}</span> – <span data-mine="false">{score[theirs]}</span>
         </strong>
-        <span>{teamName(names, series.teamIds[theirs]).short}</span>
+        <span data-mine="false">{teamName(names, series.teamIds[theirs]).short}</span>
       </p>
       <ul>
         {listed.map(({ no, winner, mvp }) => (

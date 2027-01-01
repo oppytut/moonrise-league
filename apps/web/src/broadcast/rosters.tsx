@@ -22,6 +22,10 @@ export function FormLegend() {
         <Minus aria-hidden size={12} strokeWidth={3} />
         {copy.formFlat}
       </span>
+      <span className="bc-legend-line__kda" aria-hidden="true">
+        <span className="num">{copy.kdaSample}</span>
+        {copy.kdaLegend}
+      </span>
     </p>
   )
 }

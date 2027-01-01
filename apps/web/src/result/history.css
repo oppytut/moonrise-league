@@ -9,6 +9,16 @@
   outline: none;
 }
 
+/* Alone on the page, the list already has the page title above it. */
+.result:not([data-season]) > .history:not(.unwatched ~ *) > h2 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .history__list {
   display: flex;
   flex-direction: column;
@@ -30,7 +40,7 @@
   flex-direction: column;
   gap: var(--space-2);
   width: 100%;
-  padding: var(--space-3);
+  padding: var(--space-3) 2.75rem var(--space-3) var(--space-3);
   border: 0;
   border-radius: var(--radius-m);
   background: transparent;
@@ -38,7 +48,6 @@
 }
 
 button.entry__head {
-  padding-inline-end: 2.75rem;
   transition: background-color var(--motion);
 }
 
@@ -54,15 +63,28 @@ button.entry__head {
 
 .entry__top {
   display: flex;
-  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
   gap: var(--space-2);
 }
 
 .entry__place {
+  min-width: 0;
   font-weight: 800;
-  font-stretch: 125%;
+  text-wrap: balance;
+}
+
+.entry__score {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1.2;
+}
+
+.entry__score-label {
+  color: var(--muted);
+  font-size: var(--text-xs);
 }
 
 .entry__place[data-champion] {
@@ -76,6 +98,12 @@ button.entry__head {
 .entry__meta {
   color: var(--muted);
   font-size: var(--text-s);
+}
+
+.entry__current {
+  display: block;
+  color: var(--text);
+  font-weight: 700;
 }
 
 .entry__chevron {

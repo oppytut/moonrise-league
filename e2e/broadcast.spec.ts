@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs"
+import type { Standing } from "@moonrise/engine"
 import { expect, type Page, test } from "@playwright/test"
 import { broadcastCopy as copy } from "../apps/web/src/copy/id/broadcast.ts"
 
@@ -7,13 +8,23 @@ interface Game {
   readonly events: readonly { readonly k: string; readonly side: 0 | 1 }[]
 }
 interface Series {
+  readonly winner: 0 | 1
   readonly teamIds: readonly [string, string]
   readonly games: readonly Game[]
 }
 
-const fixture: { readonly series: Series; readonly earlier: { readonly series: Series } } = JSON.parse(
-  readFileSync(new URL("../apps/web/src/broadcast/fixture.json", import.meta.url), "utf8"),
-)
+interface Row {
+  readonly teamId: string
+  readonly won: number
+  readonly decidedBy: Standing["decidedBy"]
+}
+
+const fixture: {
+  readonly series: Series
+  readonly earlier: { readonly series: Series }
+  readonly table: { readonly before: readonly Row[]; readonly after: readonly Row[] }
+  readonly names: { readonly teams: Readonly<Record<string, { readonly name: string }>> }
+} = JSON.parse(readFileSync(new URL("../apps/web/src/broadcast/fixture.json", import.meta.url), "utf8"))
 
 const mine = fixture.series.teamIds[0] === "me" ? 0 : 1
 const theirs = mine === 0 ? 1 : 0
@@ -25,6 +36,7 @@ function killsOf(game: Game, side: 0 | 1): number {
 const lastGame = fixture.series.games.at(-1)
 if (!lastGame) throw new Error("the fixture series has no games")
 const finalKills = `${killsOf(lastGame, mine)}–${killsOf(lastGame, theirs)}`
+const winnerIsMine = ({ teamIds, winner }: Series) => teamIds[winner] === "me"
 const winsOf = (side: 0 | 1) => fixture.series.games.filter((game) => game.winner === side).length
 const finalSeries = `${winsOf(mine)}–${winsOf(theirs)}`
 
@@ -136,7 +148,7 @@ test("starts on screen, without scrolling, with a map and both rosters", async (
   await expect(page.getByTestId("ticker")).toContainText("Game dimulai")
   await expect(page.locator(".bc-marker")).toHaveCount(10)
   await expect(page.getByText("Form pemain:")).toBeVisible()
-  await expect(screen(page).getByText("Kekompakan +1,0")).toBeVisible()
+  await expect(screen(page).getByText(copy.cohesion)).toBeVisible()
   expect(await scrollOverflow(page)).toEqual(NO_OVERFLOW)
   expect(await layoutFaults(page)).toEqual([])
   await capture(page, "start")
@@ -211,6 +223,7 @@ test("highlights show the easy series as a result card for 1.2 s", async ({ page
   await expect(page.getByTestId("card")).toContainText("Hasil singkat")
   await expect(page.getByTestId("card")).toContainText(copy.quickResultNote)
   await expect(page.getByRole("button", { name: "Sorotan" })).toHaveAttribute("title", copy.highlightsHint)
+  await expect(page.locator(".bc-ticker")).toHaveAttribute("data-mine", String(winnerIsMine(fixture.earlier.series)))
   await capture(page, "result-card")
   await page.clock.runFor(900)
   expect(await kind(page)).toBe("card")
@@ -331,6 +344,33 @@ test("tabs switch the panel, each scrolls by itself, and the page never scrolls"
   await expect(page.getByRole("tabpanel", { name: "Klasemen" })).toContainText(copy.recordNote)
   await expect(page.getByRole("tab", { name: "Peta" })).toHaveCount(isLaptop() ? 0 : 1)
   if (isLaptop()) await expect(page.getByTestId("map")).toBeVisible()
+})
+
+test("a tie-break is credited to the team that stands higher", async ({ page }) => {
+  await openWithClock(page)
+  const panel = page.getByRole("tabpanel", { name: "Klasemen" })
+  const check = async (rows: readonly Row[]) => {
+    const expected = rows.flatMap(({ teamId, won }, i) => {
+      const below = rows[i + 1]
+      if (!below || below.decidedBy === "wins") return []
+      expect(won).toBe(below.won)
+      return [[fixture.names.teams[teamId]?.name, copy.ahead(below.decidedBy)]]
+    })
+    expect(expected.length).toBeGreaterThan(0)
+    const shown = await panel
+      .locator("tbody th:has(.bc-table__reason)")
+      .evaluateAll((cells) => cells.map((cell) => [cell.firstChild?.textContent, cell.lastChild?.textContent]))
+    expect(shown).toEqual(expected)
+  }
+  await page.getByRole("tab", { name: "Klasemen" }).click()
+  await expect(panel).toContainText(copy.tableBefore)
+  await check(fixture.table.before)
+  await page.getByRole("button", { name: "Lewati" }).click()
+  await page.clock.runFor(100)
+  await expect(panel).toContainText(copy.tableAfter)
+  await check(fixture.table.after)
+  const lastRow = panel.locator("tbody tr").last()
+  if (isLaptop()) await expect(lastRow).toBeInViewport({ ratio: 1 })
 })
 
 test("a stage without my match shows the other results and counts as shown", async ({ page }) => {

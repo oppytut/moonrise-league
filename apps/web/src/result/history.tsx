@@ -71,12 +71,15 @@ function Entry({ entry: { summary, finishedAt }, isCurrent, isOpen, onToggle, ch
         <strong className="entry__place" data-champion={summary.place[1] === 1 || undefined}>
           {copy.leagueHeadline(summary.place)}
         </strong>
-        <span className="entry__score num">{copy.history.score(summary.won, summary.lost)}</span>
+        <span className="entry__score">
+          <span className="num">{copy.history.score(summary.won, summary.lost)}</span>
+          <span className="entry__score-label">{copy.history.scoreLabel}</span>
+        </span>
       </span>
       <MoonRow total={summary.moons.length} results={summary.moons.map((won) => (won ? "win" : "loss"))} />
       <span className="entry__meta">
         {copy.seasonLine(summary.season, summary.mode)} · {copy.history.date(finishedAt)}
-        {isCurrent && <span className="entry__current"> · {copy.history.current}</span>}
+        {isCurrent && <span className="entry__current">{copy.history.current}</span>}
       </span>
     </>
   )

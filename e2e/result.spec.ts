@@ -17,6 +17,7 @@ import {
   teamOvr10,
 } from "@moonrise/engine"
 import { expect, type Locator, type Page, test } from "@playwright/test"
+import { broadcastCopy } from "../apps/web/src/copy/id/broadcast.ts"
 import { result as copy } from "../apps/web/src/copy/id/result.ts"
 import { matchName, seriesName } from "../apps/web/src/copy/id/stages.ts"
 import { type BotName, bots, configFor, type PlayedRun, playRun } from "../packages/engine/balance/bots.ts"
@@ -213,7 +214,10 @@ async function checkStandings(season: Locator, { state }: PlayedRun) {
   for (const [index, { teamId, won, lost, gameDiff }] of state.table.entries()) {
     const [rank, name, record, diff] = rows[index] ?? []
     expect([rank, record, diff]).toEqual([`${index + 1}`, `${won}\u2013${lost}`, signed(gameDiff)])
-    expect(name?.startsWith(teamName(teamId))).toBe(true)
+    const below = state.table[index + 1]
+    const isTied = below !== undefined && below.decidedBy !== "wins"
+    if (isTied) expect(won).toBe(below.won)
+    expect(name).toBe(`${teamName(teamId)}${isTied ? broadcastCopy.ahead(below.decidedBy) : ""}`)
   }
 }
 

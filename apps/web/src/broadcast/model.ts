@@ -61,6 +61,12 @@ export function playerName(names: BroadcastNames, playerId: string): string {
   return names.players[playerId] ?? playerId
 }
 
+/** The engine notes on each row what ranks it below the row above, so the reason a team is ahead stands one row down. */
+export function aheadReason(rows: readonly Standing[], index: number): Exclude<Standing["decidedBy"], "wins"> | null {
+  const step = rows[index + 1]?.decidedBy
+  return step === undefined || step === "wins" ? null : step
+}
+
 export function minutesText(seconds: number): string {
   return `${String(Math.floor(seconds / 60)).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`
 }

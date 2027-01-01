@@ -4,7 +4,7 @@
   grid-area: arena;
   place-items: center;
   min-width: 0;
-  min-height: 240px;
+  min-height: 232px;
   container-type: size;
 }
 
@@ -13,6 +13,7 @@
   width: min(100cqw, 100cqh, 300px);
   height: min(100cqw, 100cqh, 300px);
   container-type: size;
+  transition: opacity var(--motion);
 
   > svg {
     display: block;
@@ -21,6 +22,10 @@
     fill: none;
     stroke-linecap: round;
   }
+}
+
+.bc[data-kind]:not([data-kind="game"]) .bc-map {
+  opacity: 0.4;
 }
 
 .bc-map__ground {

@@ -32,7 +32,7 @@ export const result = {
   eventName: "Kejuaraan Purnama",
   modes,
   span,
-  leagueHeadline: (place: Place) => (place[1] === 1 ? "Juara liga" : `Peringkat ${span(place)} liga`),
+  leagueHeadline: (place: Place) => (place[1] === 1 ? "Juara liga" : `Peringkat ${span(place)} liga (akhir)`),
   eventHeadline: (place: Place | null, event: string) => {
     if (place === null) return `Tidak lolos ke ${event}`
     return place[1] === 1 ? `Juara ${event}` : `Peringkat ${span(place)} di ${event}`
@@ -109,20 +109,21 @@ export const result = {
   teams: {
     ovr: "OVR dasar",
     invited: "Undangan",
-    league: (place: Place) => `Liga: peringkat ${span(place)}`,
+    league: (place: Place) => `Akhir liga: peringkat ${span(place)}`,
     event: (place: Place, event: string) => `${event}: peringkat ${span(place)}`,
   },
   history: {
     title: "Riwayat musim",
     jump: "Riwayat",
     device:
-      "Riwayat disimpan di perangkat ini saja, paling banyak 20 musim. Sebagian browser menghapusnya kalau game tidak dibuka selama seminggu.",
+      "Riwayat disimpan di perangkat ini saja, paling banyak 20 musim. Kalau game ini tidak dibuka selama seminggu, sebagian browser bisa menghapus riwayat ini.",
     emptyTitle: "Langit masih kosong",
     empty: "Belum ada musim di riwayat. Selesaikan satu musim Normal atau Sulit, dan ceritanya tersimpan di sini.",
     start: "Pilih mode dan mulai",
-    current: "Ditampilkan di atas",
+    current: "Sedang ditampilkan",
     date: (finishedAt: number) =>
       new Date(finishedAt).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" }),
+    scoreLabel: "Menang-kalah",
     score: (won: number, lost: number) => `${won}\u2013${lost}`,
     changed:
       "Rincian musim ini tidak bisa dibuka lagi karena data pemain atau aturan game sudah berubah sejak musim itu. Yang masih ada ringkasannya, di bawah ini.",

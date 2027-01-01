@@ -5,7 +5,7 @@ import { ui } from "../copy/id/ui.ts"
 import { ovrText } from "../format.ts"
 import type { SeasonSummary } from "../store/records.ts"
 import { MoonRow } from "../ui/moon-row.tsx"
-import { RoleGlyph } from "../ui/role-glyph.tsx"
+import { SlotGlyph } from "../ui/slot-glyph.tsx"
 import type { RosterLine, SeasonReport } from "./model.ts"
 import { ReportTabs } from "./tabs.tsx"
 import { verdictOf } from "./verdict.ts"
@@ -37,7 +37,7 @@ export function SeasonView({ summary, report, actions }: SeasonViewProps) {
           </p>
           <div className="verdict__moons">
             <MoonRow total={moons.length} results={moons.map((win) => (win ? "win" : "loss"))} label={copy.moons} />
-            <p>
+            <p className="verdict__record">
               <span className="verdict__record-label">{copy.record}</span>{" "}
               <strong className="num">{copy.recordValue(won, lost)}</strong>
             </p>
@@ -99,10 +99,10 @@ function Roster({ lines }: { lines: readonly RosterLine[] }) {
         {lines.map(({ slot, name, team, season, rating, skill }) => (
           <li key={slot}>
             <span className="roster__slot">
-              <span className="roster__glyph">
-                {slot !== "SUB" && slot !== "COACH" && <RoleGlyph roleId={slot} size={14} />}
+              <SlotGlyph slot={slot} />
+              <span className="dense" title={ui.slotName[slot]}>
+                {ui.slotShort[slot]}
               </span>
-              <span title={ui.slotName[slot]}>{ui.slotShort[slot]}</span>
             </span>
             <span className="roster__who">
               <strong>{name}</strong>

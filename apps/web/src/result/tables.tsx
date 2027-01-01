@@ -1,6 +1,6 @@
 import { compareMvps, PLAYOFF_TEAMS, type PlayerStat } from "@moonrise/engine"
 import { Fragment } from "react"
-import { playerName, teamName } from "../broadcast/model.ts"
+import { aheadReason, playerName, teamName } from "../broadcast/model.ts"
 import { broadcastCopy } from "../copy/id/broadcast.ts"
 import { result as copy } from "../copy/id/result.ts"
 import { ui } from "../copy/id/ui.ts"
@@ -28,8 +28,8 @@ export function StandingsPanel({ report }: { report: SeasonReport }) {
           </tr>
         </thead>
         <tbody>
-          {table.map(({ teamId, won, lost, gameDiff, decidedBy }, i) => {
-            const reason = broadcastCopy.decidedBy(decidedBy)
+          {table.map(({ teamId, won, lost, gameDiff }, i) => {
+            const reason = aheadReason(table, i)
             return (
               <Fragment key={teamId}>
                 <tr data-mine={teamId === "me" || undefined}>
@@ -93,7 +93,7 @@ function StatTable({ title, rows, report: { names }, showTeam = false }: StatTab
         {rows.map(({ teamId, playerId, role, games, kills, deaths, assists, mvps }) => (
           <tr key={`${teamId}/${playerId}`} data-mine={(showTeam && teamId === "me") || undefined}>
             <th scope="row" className="sheet-table__name">
-              <RoleGlyph roleId={role} size={12} label={ui.slotName[role]} />
+              <RoleGlyph roleId={role} size={16} label={ui.slotName[role]} />
               {playerName(names, playerId)}
               {showTeam && <span className="sheet-table__reason">{teamName(names, teamId).name}</span>}
             </th>

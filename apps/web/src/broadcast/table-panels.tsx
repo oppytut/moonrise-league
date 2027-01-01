@@ -2,7 +2,7 @@ import { PLAYOFF_TEAMS, type SeriesResult, type Standing } from "@moonrise/engin
 import { Fragment } from "react"
 import { broadcastCopy as copy } from "../copy/id/broadcast.ts"
 import { ui } from "../copy/id/ui.ts"
-import { type BeforeAfter, type BroadcastNames, teamName } from "./model.ts"
+import { aheadReason, type BeforeAfter, type BroadcastNames, teamName } from "./model.ts"
 import { seriesScore } from "./progress.ts"
 
 export interface StandingsProps {
@@ -17,7 +17,6 @@ export function Standings({ table, names, isStageShown }: StandingsProps) {
   return (
     <>
       <p className="bc-note">{isStageShown ? copy.tableAfter : copy.tableBefore}</p>
-      <p className="bc-note">{copy.recordNote}</p>
       <table className="bc-table">
         <caption className="visually-hidden">{copy.tabTable}</caption>
         <thead>
@@ -33,8 +32,8 @@ export function Standings({ table, names, isStageShown }: StandingsProps) {
           </tr>
         </thead>
         <tbody>
-          {rows.map(({ teamId, won, lost, gameDiff, decidedBy }, i) => {
-            const reason = copy.decidedBy(decidedBy)
+          {rows.map(({ teamId, won, lost, gameDiff }, i) => {
+            const reason = aheadReason(rows, i)
             return (
               <Fragment key={teamId}>
                 <tr data-mine={teamId === "me" || undefined}>
@@ -59,6 +58,7 @@ export function Standings({ table, names, isStageShown }: StandingsProps) {
           })}
         </tbody>
       </table>
+      <p className="bc-note">{copy.recordNote}</p>
     </>
   )
 }
