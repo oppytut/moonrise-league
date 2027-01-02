@@ -23,10 +23,18 @@
 
   [data-mine="true"] {
     --side: var(--you);
+    --side-plate: var(--gradient-gold);
   }
 
   [data-mine="false"] {
     --side: var(--opponent);
+    --side-plate: linear-gradient(color-mix(in srgb, var(--opponent) 78%, white), var(--opponent) 45%);
+  }
+
+  .num {
+    font-weight: 850;
+    font-stretch: var(--display-stretch);
+    word-spacing: var(--display-word-gap);
   }
 }
 
@@ -55,6 +63,7 @@
   min-height: 44px;
   padding: 0 var(--space-3);
   border-bottom: 1px solid var(--hairline);
+  background: linear-gradient(var(--surface), var(--ink));
 
   h1 {
     display: flex;
@@ -97,18 +106,42 @@
   gap: var(--space-2);
   min-height: 60px;
   padding: var(--space-1) var(--space-3);
+  background:
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--you) 20%, transparent),
+      transparent 36% 64%,
+      color-mix(in srgb, var(--opponent) 24%, transparent)
+    ),
+    var(--surface);
+  box-shadow: var(--edge-light);
   line-height: 1.2;
   container-type: inline-size;
 }
 
 .bc-team {
+  display: grid;
+  grid-template:
+    "crest name" auto
+    "crest ovr" auto
+    "bonus bonus" auto
+    / auto minmax(0, 1fr);
+  column-gap: var(--space-2);
   min-width: 0;
+
+  .team-crest {
+    grid-area: crest;
+    align-self: center;
+  }
 
   /* The bonus line is wider than the column and runs to the left, below the kill score and beside the clock. */
   &[data-mine="false"] {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
+    grid-template:
+      "name crest" auto
+      "ovr crest" auto
+      "bonus bonus" auto
+      / minmax(0, 1fr) auto;
+    justify-items: end;
     text-align: right;
   }
 }
@@ -116,12 +149,14 @@
 .bc-team__name {
   display: flex;
   flex-wrap: wrap;
+  grid-area: name;
   align-items: center;
-  gap: 6px;
+  column-gap: 6px;
   color: var(--side);
   font-size: var(--text-m);
-  font-weight: 800;
-  font-stretch: 125%;
+  font-weight: 850;
+  font-stretch: var(--display-stretch);
+  letter-spacing: var(--display-tracking);
 
   abbr {
     text-decoration: none;
@@ -143,11 +178,15 @@
   white-space: nowrap;
 }
 
-.bc-team__ovr {
+.bc .bc-team__ovr {
+  grid-area: ovr;
+  font-stretch: 75%;
+  white-space: nowrap;
   font-size: var(--text-s);
 }
 
 .bc-team__cohesion {
+  grid-area: bonus;
   color: var(--muted);
   font-size: var(--text-xs);
   font-stretch: 75%;
@@ -161,19 +200,25 @@
 
 .bc-score__kills {
   display: flex;
+  align-items: center;
   justify-content: center;
-  gap: var(--space-2);
+  gap: 6px;
   font-size: var(--text-xl);
   line-height: 1.1;
 
   [data-mine] {
-    min-width: 1.4em;
-    color: var(--side);
+    min-width: 1.55em;
+    padding-inline: 0.24em;
+    background: var(--side-plate);
+    color: var(--on-you);
+    font-weight: 900;
+    clip-path: polygon(0 0, 100% 0, calc(100% - 7px) 100%, 7px 100%);
   }
 }
 
 .bc-score__clock {
-  color: var(--muted);
+  color: var(--text);
+  letter-spacing: 0.04em;
 }
 
 .bc-controls {
@@ -305,9 +350,17 @@
     line-height: 18px;
   }
 
+  li > svg {
+    color: var(--accent);
+  }
+
   .form-arrow {
     justify-content: flex-end;
     min-width: 1.6rem;
+  }
+
+  .player-face {
+    display: none;
   }
 }
 
@@ -315,15 +368,17 @@
   display: flex;
   align-items: center;
   gap: 6px;
+  padding-inline: var(--space-1);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--side) 26%, transparent), transparent);
   color: var(--side);
   font-size: var(--text-s);
-  font-stretch: 100%;
   line-height: 18px;
 }
 
 .bc-roster__role {
-  color: var(--muted);
+  color: var(--accent);
   font-size: var(--text-xs);
+  font-weight: 700;
 }
 
 .bc-roster__name {
@@ -388,7 +443,9 @@
   min-height: 36px;
   padding: 0 var(--space-3);
   border-top: 1px solid var(--hairline);
-  background: var(--surface);
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--side, transparent) 18%, transparent), transparent 50%),
+    var(--surface);
 
   p[data-testid="ticker"] {
     display: -webkit-box;
@@ -468,8 +525,23 @@
 
   .bc-score {
     grid-template-columns: minmax(0, 320px) minmax(160px, auto) minmax(0, 320px);
+    align-items: center;
     justify-content: center;
     min-height: 72px;
+  }
+
+  .bc-team {
+    grid-template-rows: auto auto;
+    grid-template-areas: "crest name" "crest ovr";
+
+    &[data-mine="false"] {
+      grid-template-rows: auto auto auto;
+      grid-template-areas: "name crest" "ovr crest" "bonus crest";
+    }
+
+    .team-crest {
+      zoom: 1.4;
+    }
   }
 
   .bc-team__full {
@@ -486,7 +558,7 @@
     grid-template-areas:
       ". arena ."
       "mine arena theirs"
-      "legend arena .";
+      "legend arena feed";
     grid-template-columns: minmax(180px, 228px) minmax(0, 420px) minmax(180px, 228px);
     grid-template-rows: 1fr auto 1fr;
     min-height: 370px;
@@ -506,14 +578,37 @@
   .bc-roster {
     font-stretch: 100%;
 
+    .bc-roster__head {
+      min-height: 28px;
+      border-bottom: 1px solid color-mix(in srgb, var(--side) 45%, var(--hairline));
+    }
+
     li {
+      grid-template-columns: 30px 12px 2.4rem minmax(0, 1fr) auto;
+      column-gap: 5px;
       min-height: 44px;
       border-bottom: 1px solid var(--hairline);
+      background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 13%, transparent), transparent 45%);
+    }
+
+    .bc-roster__role {
+      font-stretch: 75%;
+    }
+
+    .bc-roster__name {
+      font-weight: 700;
+      font-stretch: 88%;
+    }
+
+    .player-face {
+      display: inline-flex;
+      grid-row: span 2;
     }
   }
 
   .bc-roster__kda {
     display: block;
+    grid-column: 4 / -1;
   }
 
   .bc-side {
@@ -530,5 +625,25 @@
     grid-column: 1 / -1;
     justify-content: center;
     min-height: 40px;
+  }
+}
+
+/* A narrow column or enlarged text: the name needs the room of the medallion. */
+@media (min-width: 1024px) {
+  @container (max-width: 45rem) {
+    .bc-match > .bc-roster {
+      li {
+        grid-template-columns: 12px 2.4rem minmax(0, 1fr) auto;
+        column-gap: 3px;
+      }
+
+      .player-face {
+        display: none;
+      }
+
+      .bc-roster__kda {
+        grid-column: 3 / -1;
+      }
+    }
   }
 }

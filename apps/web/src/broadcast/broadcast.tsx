@@ -5,6 +5,7 @@ import { seriesWithin } from "../copy/id/stages.ts"
 import { Button } from "../ui/button.tsx"
 import { TabBar, type TabItem, tabIds } from "../ui/tab-bar.tsx"
 import { commentary } from "./commentary.ts"
+import { KillFeed } from "./kill-feed.tsx"
 import { MatchMap } from "./match-map.tsx"
 import { Detail, Statistics } from "./match-panels.tsx"
 import { type BroadcastProps, mySide, playerName, type Side, teamName } from "./model.ts"
@@ -13,7 +14,7 @@ import { ResultCard } from "./result-card.tsx"
 import { FormLegend, Roster } from "./rosters.tsx"
 import { Controls, Scoreboard } from "./scoreboard.tsx"
 import { OtherResults, Standings } from "./table-panels.tsx"
-import { Banner, type BannerItem, Ticker } from "./ticker.tsx"
+import { Banner, type BannerItem, ObjectiveBanner, Ticker } from "./ticker.tsx"
 import { useMedia } from "./use-media.ts"
 import { usePlayback } from "./use-playback.ts"
 import "./broadcast.css"
@@ -122,6 +123,9 @@ function Match(props: BroadcastProps) {
     "aria-labelledby": tabIds(idBase, id).tab,
   })
   const [banner] = banners
+  const objectiveIndex = events.findLastIndex(({ k }) => k === "turtle" || k === "lord")
+  const objective = cursor.kind === "game" ? events[objectiveIndex] : undefined
+  const killFeed = <KillFeed names={names} result={result} mine={mine} events={events} />
 
   return (
     <section className="bc" aria-label={copy.screen} data-kind={cursor.kind} data-series={cursor.series}>
@@ -169,8 +173,18 @@ function Match(props: BroadcastProps) {
       <div className="bc-body">
         <div className="bc-match" hidden={!isWide && tab !== "map"} {...(isWide ? {} : panelProps("map"))}>
           <div className="bc-arena">
+            {!isWide && killFeed}
             <MatchMap mine={mine} nodes={playback.nodes} />
             {banner && <Banner key={banner.id} item={banner} onDone={() => setBanners((queue) => queue.slice(1))} />}
+            {(objective?.k === "turtle" || objective?.k === "lord") && (
+              <ObjectiveBanner
+                key={`${cursor.series}.${cursor.game}.${objectiveIndex}`}
+                objective={objective.k}
+                teamId={result.teamIds[objective.side]}
+                names={names}
+                isMine={objective.side === mine}
+              />
+            )}
             {cursor.kind !== "game" && (
               <ResultCard series={result} cursor={cursor} names={names} onNext={playback.advanceStep} />
             )}
@@ -178,6 +192,7 @@ function Match(props: BroadcastProps) {
           <Roster names={names} series={current} side={mine} isMine stats={live[mine]} />
           <FormLegend />
           <Roster names={names} series={current} side={theirs} isMine={false} stats={live[theirs]} />
+          {isWide && killFeed}
         </div>
         {(isWide || tab !== "map") && (
           <div className="bc-side">

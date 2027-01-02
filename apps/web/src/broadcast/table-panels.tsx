@@ -2,6 +2,8 @@ import { PLAYOFF_TEAMS, type SeriesResult, type Standing } from "@moonrise/engin
 import { Fragment } from "react"
 import { broadcastCopy as copy } from "../copy/id/broadcast.ts"
 import { ui } from "../copy/id/ui.ts"
+import { SeasonCrest } from "../season/season-crest.tsx"
+import { RankBadge } from "../ui/verdict-badge.tsx"
 import { aheadReason, type BeforeAfter, type BroadcastNames, teamName } from "./model.ts"
 import { seriesScore } from "./progress.ts"
 
@@ -37,13 +39,19 @@ export function Standings({ table, names, isStageShown }: StandingsProps) {
             return (
               <Fragment key={teamId}>
                 <tr data-mine={teamId === "me" || undefined}>
-                  <td className="num">{i + 1}</td>
+                  <td className="bc-table__rank">
+                    <span className="visually-hidden">{i + 1}</span>
+                    <RankBadge rank={i + 1} size={24} />
+                  </td>
                   <th scope="row" className="bc-table__name">
-                    {teamName(names, teamId).name}
+                    <span className="bc-table__team">
+                      <SeasonCrest teamId={teamId} names={names} size={24} />
+                      {teamName(names, teamId).name}
+                    </span>
                     {teamId === "me" && <span className="bc-tag">{copy.you}</span>}
                     {reason && <span className="bc-table__reason">{copy.ahead(reason)}</span>}
                   </th>
-                  <td>
+                  <td className="bc-table__record">
                     {won}–{lost}
                   </td>
                   <td>{gameDiff === 0 ? 0 : ui.signed(gameDiff)}</td>
@@ -73,7 +81,8 @@ export function OtherResults({ results, names }: { results: readonly SeriesResul
           <li key={series.id}>
             {([0, 1] as const).map((side) => (
               <span key={side} className="bc-results__team" data-won={series.winner === side}>
-                <span>{teamName(names, series.teamIds[side]).name}</span>
+                <SeasonCrest teamId={series.teamIds[side]} names={names} size={24} />
+                <span className="bc-results__name">{teamName(names, series.teamIds[side]).name}</span>
                 <span className="num">{score[side]}</span>
               </span>
             ))}

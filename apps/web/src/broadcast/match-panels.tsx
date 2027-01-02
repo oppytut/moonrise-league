@@ -10,7 +10,10 @@ import {
 import { broadcastCopy as copy } from "../copy/id/broadcast.ts"
 import { ui } from "../copy/id/ui.ts"
 import { ovrText } from "../format.ts"
+import { SeasonCrest } from "../season/season-crest.tsx"
+import { accentStyle } from "../ui/player-row.tsx"
 import { RoleGlyph } from "../ui/role-glyph.tsx"
+import { MvpBadge } from "../ui/verdict-badge.tsx"
 import { commentary } from "./commentary.ts"
 import {
   type BeforeAfter,
@@ -36,11 +39,13 @@ const BIG_MOMENTS: ReadonlySet<GameEvent["k"]> = new Set(["lord", "base"])
 
 type StatRows = Readonly<Record<Role, RoleStats>>
 
-function KdaTable({ names, series, side, stats }: MatchPanelProps & { side: Side; stats: StatRows }) {
+function KdaTable({ names, series, mine, side, stats }: MatchPanelProps & { side: Side; stats: StatRows }) {
   const { teamIds, lineups } = series.result
   return (
-    <table className="bc-table">
-      <caption>{teamName(names, teamIds[side]).name}</caption>
+    <table className="bc-table bc-table--side" data-mine={side === mine}>
+      <caption>
+        <SeasonCrest teamId={teamIds[side]} names={names} size={24} /> {teamName(names, teamIds[side]).name}
+      </caption>
       <thead>
         <tr>
           <th scope="col" className="bc-table__name">
@@ -51,7 +56,7 @@ function KdaTable({ names, series, side, stats }: MatchPanelProps & { side: Side
       </thead>
       <tbody>
         {ROLES.map((role) => (
-          <tr key={role}>
+          <tr key={role} style={accentStyle(role)}>
             <th scope="row" className="bc-table__name">
               <RoleGlyph roleId={role} size={12} label={ui.slotName[role]} />
               {playerName(names, lineups[side][role])}
@@ -93,9 +98,10 @@ function SeasonStats({
             </tr>
           </thead>
           <tbody>
-            {mine.map(({ playerId, games, kills, deaths, assists, mvps }) => (
-              <tr key={playerId}>
+            {mine.map(({ playerId, role, games, kills, deaths, assists, mvps }) => (
+              <tr key={playerId} style={accentStyle(role)}>
                 <th scope="row" className="bc-table__name">
+                  <RoleGlyph roleId={role} size={12} label={ui.slotName[role]} />
                   {playerName(names, playerId)}
                 </th>
                 <td>{games}</td>
@@ -143,7 +149,7 @@ export function Detail({ names, series, mine, events, decided }: MatchPanelProps
             <li key={no}>
               {copy.gameRow(no, teamName(names, teamIds[winner]).short, minutesText(seconds))}
               {" · "}
-              {copy.mvp} {playerName(names, lineups[winner][mvp])}
+              <MvpBadge size={18} /> {copy.mvp} {playerName(names, lineups[winner][mvp])}
             </li>
           ))}
         </ol>
@@ -169,6 +175,7 @@ export function Detail({ names, series, mine, events, decided }: MatchPanelProps
       <ul className="bc-strength">
         {([mine, mine === 0 ? 1 : 0] as const).map((side) => (
           <li key={side}>
+            <SeasonCrest teamId={teamIds[side]} names={names} size={24} />
             <span>
               {teamName(names, teamIds[side]).name}: {copy.ovr(ovrText(ovr10[side]))}
             </span>
@@ -181,7 +188,7 @@ export function Detail({ names, series, mine, events, decided }: MatchPanelProps
       <p className="bc-note">{copy.mapShapes}</p>
       <ul className="bc-legend">
         {ROLES.map((role) => (
-          <li key={role}>
+          <li key={role} style={accentStyle(role)}>
             <RoleGlyph roleId={role} size={14} />
             {ui.slotName[role]}
           </li>

@@ -1,6 +1,9 @@
 import type { Highlight } from "@moonrise/engine"
 import { useEffect, useLayoutEffect, useRef, useState } from "react"
 import { broadcastCopy as copy } from "../copy/id/broadcast.ts"
+import { SeasonCrest } from "../season/season-crest.tsx"
+import { type BroadcastNames, teamName } from "./model.ts"
+import { type Objective, ObjectiveGlyph } from "./objective-glyph.tsx"
 
 const ANNOUNCE_GAP_MS = 3000
 const BANNER_MS = 1200
@@ -58,6 +61,32 @@ export function Banner({ item, onDone }: { item: BannerItem; onDone: () => void 
     <p className="bc-banner" data-mine={item.isMine} data-testid="banner">
       <strong>{copy.multi[item.moment.count]}</strong>
       <span>{item.player}</span>
+    </p>
+  )
+}
+
+export interface ObjectiveBannerProps {
+  readonly objective: Objective
+  readonly teamId: string
+  readonly names: BroadcastNames
+  readonly isMine: boolean
+}
+
+/** Mount with a new `key` for each objective; it takes itself away. */
+export function ObjectiveBanner({ objective, teamId, names, isMine }: ObjectiveBannerProps) {
+  const [isShown, setShown] = useState(true)
+  useEffect(() => {
+    const timer = setTimeout(() => setShown(false), BANNER_MS)
+    return () => clearTimeout(timer)
+  }, [])
+  if (!isShown) return null
+  return (
+    <p className="bc-objective" data-mine={isMine} data-testid="objective-banner">
+      <ObjectiveGlyph objective={objective} />
+      <strong>{copy[objective]}</strong>
+      <span className="bc-objective__team">
+        <SeasonCrest teamId={teamId} names={names} size={20} /> {teamName(names, teamId).short}
+      </span>
     </p>
   )
 }

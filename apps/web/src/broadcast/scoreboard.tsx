@@ -2,6 +2,7 @@ import { Pause, Play, SkipForward } from "lucide-react"
 import type { RefObject } from "react"
 import { broadcastCopy as copy } from "../copy/id/broadcast.ts"
 import { ovrText } from "../format.ts"
+import { SeasonCrest } from "../season/season-crest.tsx"
 import { Button } from "../ui/button.tsx"
 import { type BroadcastNames, type BroadcastSettings, type Side, type Speed, teamName } from "./model.ts"
 
@@ -21,8 +22,8 @@ function TeamBlock({ side, isMine, names, teamIds, ovr10 }: ScoreboardProps & { 
   const { name, short } = teamName(names, teamId)
   return (
     <div className="bc-team" data-mine={isMine}>
+      <SeasonCrest teamId={teamId} names={names} size={36} />
       <p className="bc-team__name">
-        <span className="bc-shape" aria-hidden="true" />
         <abbr title={name}>{short}</abbr>
         <span className="bc-team__full">{name}</span>
         <span className="visually-hidden">{isMine ? copy.you : copy.opponent}</span>

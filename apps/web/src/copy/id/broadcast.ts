@@ -57,6 +57,8 @@ export const broadcastCopy = {
   seriesScore: "Skor seri",
   killScore: "Skor kill",
   clock: "Waktu game",
+  killFeed: "Kill terakhir",
+  killed: "menumbangkan",
   scoreboard: "Papan skor",
   you: "Timmu",
   opponent: "Lawan",

@@ -2,7 +2,9 @@ import { ROLES, type Role, type RoleStats } from "@moonrise/engine"
 import { ArrowDown, ArrowUp, Minus } from "lucide-react"
 import { broadcastCopy as copy } from "../copy/id/broadcast.ts"
 import { ui } from "../copy/id/ui.ts"
+import { SeasonCrest } from "../season/season-crest.tsx"
 import { FormArrow } from "../ui/form-arrow.tsx"
+import { accentStyle, PlayerFace } from "../ui/player-row.tsx"
 import { RoleGlyph } from "../ui/role-glyph.tsx"
 import { type BroadcastNames, type BroadcastSeries, playerName, type Side, teamName } from "./model.ts"
 
@@ -45,13 +47,17 @@ export function Roster({ names, series, side, isMine, stats }: RosterProps) {
     <section className="bc-roster" data-mine={isMine} aria-label={copy.roster(short)}>
       <h2 className="bc-roster__head">
         <span className="bc-shape" aria-hidden="true" />
-        {isMine ? copy.you : copy.opponent} · {short}
+        <SeasonCrest teamId={teamIds[side]} names={names} size={18} />
+        <span>
+          {isMine ? copy.you : copy.opponent} · {short}
+        </span>
       </h2>
       <ul>
         {ROLES.map((role) => {
           const { kills, deaths, assists } = stats[role]
           return (
-            <li key={role}>
+            <li key={role} style={accentStyle(role)}>
+              <PlayerFace name={playerName(names, lineups[side][role])} accent={role} size={30} />
               <RoleGlyph roleId={role} size={12} />
               <span className="bc-roster__role">{ui.slotShort[role]}</span>
               <span className="bc-roster__name">{playerName(names, lineups[side][role])}</span>

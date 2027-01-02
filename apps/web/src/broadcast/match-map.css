@@ -1,7 +1,12 @@
+/* The feed of kills stands beside the map, so it never covers a marker; the map gives up width only when it has to. */
 .bc-arena {
+  --feed: 92px;
+  --map: min(100cqw - var(--feed), 100cqh, 300px);
+
   position: relative;
   display: grid;
   grid-area: arena;
+  grid-template-columns: minmax(var(--feed), 1fr) auto minmax(0, 1fr);
   place-items: center;
   min-width: 0;
   min-height: 232px;
@@ -29,8 +34,9 @@
   --map-night: #08100c;
 
   position: relative;
-  width: min(100cqw, 100cqh, 300px);
-  height: min(100cqw, 100cqh, 300px);
+  grid-column: 2;
+  width: var(--map);
+  height: var(--map);
   container-type: size;
   transition: opacity var(--motion);
 
@@ -352,8 +358,8 @@
 }
 
 @media (min-width: 1024px) {
-  .bc-map {
-    width: min(100cqw, 100cqh, 420px);
-    height: min(100cqw, 100cqh, 420px);
+  .bc-arena {
+    --feed: 0px;
+    --map: min(100cqw, 100cqh, 420px);
   }
 }
