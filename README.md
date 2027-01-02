@@ -11,6 +11,10 @@ Moonrise League adalah game web tentang satu musim esports. Putar roda, pilih li
 
 Moonrise League adalah proyek komunitas, tidak berafiliasi dengan Moonton, MPL, atau EVOS.
 
+## Main di browser
+
+Buka [https://oppytut.github.io/moonrise-league/](https://oppytut.github.io/moonrise-league/) di HP atau komputer. Tanpa akun, tanpa pasang apa pun.
+
 ## Menjalankan di komputermu
 
 Kamu butuh [Node.js](https://nodejs.org) 24 dan [pnpm](https://pnpm.io/installation) 11.
@@ -76,6 +80,8 @@ Singkatnya: kamu bebas memakai, mengubah, dan membagikan game ini. Kalau versi u
 ## English
 
 Moonrise League is an open-source browser game about one esports season: spin the wheel, draft five players, a reserve and a coach, and take them through the league, the playoffs and an international event. The interface is in Indonesian. Every player, coach and club in the sample data is invented. This is a community project, not affiliated with Moonton, MPL or EVOS.
+
+Play at [https://oppytut.github.io/moonrise-league/](https://oppytut.github.io/moonrise-league/) in your browser.
 
 With Node.js 24 and pnpm 11, run `pnpm install`, `pnpm test` and `pnpm dev`. To change teams or players, edit `packages/data/catalogs/sample.json` and check it with `pnpm --filter @moonrise/data validate catalogs/sample.json`.
 
