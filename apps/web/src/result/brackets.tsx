@@ -3,7 +3,10 @@ import { type BroadcastNames, teamName } from "../broadcast/model.ts"
 import { seriesScore } from "../broadcast/progress.ts"
 import { result as copy } from "../copy/id/result.ts"
 import { seriesName, stageName } from "../copy/id/stages.ts"
+import { RankMark, SideCrest } from "./marks.tsx"
 import type { SeasonReport } from "./model.ts"
+
+const MEDALS = 3
 
 export interface BracketPanelProps {
   readonly series: readonly SeriesResult[]
@@ -20,8 +23,13 @@ export function BracketPanel({ series, places, title, names }: BracketPanelProps
       <ol className="places">
         {places.map(([teamId, place]) => (
           <li key={teamId} data-mine={teamId === "me" || undefined} data-champion={place[1] === 1 || undefined}>
-            <span className="places__rank num">{copy.span(place)}</span>
-            <span>{teamName(names, teamId).name}</span>
+            <span className="places__rank num">
+              {place[0] === place[1] && place[0] <= MEDALS ? <RankMark rank={place[0]} /> : copy.span(place)}
+            </span>
+            <span className="places__team">
+              <SideCrest names={names} teamId={teamId} />
+              {teamName(names, teamId).name}
+            </span>
           </li>
         ))}
       </ol>
@@ -53,7 +61,10 @@ function BracketSeries({ series, names }: { series: SeriesResult; names: Broadca
         return (
           <span key={side} data-won={won} data-mine={teamId === "me" || undefined}>
             <span>
-              {teamName(names, teamId).name}
+              <span className="bracket__team">
+                <SideCrest names={names} teamId={teamId} />
+                {teamName(names, teamId).name}
+              </span>
               {won && <span className="visually-hidden"> ({copy.won})</span>}
             </span>
             <span className="num">{score[side]}</span>

@@ -4,7 +4,10 @@ import { aheadReason, playerName, teamName } from "../broadcast/model.ts"
 import { broadcastCopy } from "../copy/id/broadcast.ts"
 import { result as copy } from "../copy/id/result.ts"
 import { ui } from "../copy/id/ui.ts"
+import { accentStyle } from "../ui/player-row.tsx"
 import { RoleGlyph } from "../ui/role-glyph.tsx"
+import { MvpBadge } from "../ui/verdict-badge.tsx"
+import { RankMark, SideCrest } from "./marks.tsx"
 import type { SeasonReport } from "./model.ts"
 
 const LEADERS = 5
@@ -33,10 +36,15 @@ export function StandingsPanel({ report }: { report: SeasonReport }) {
             return (
               <Fragment key={teamId}>
                 <tr data-mine={teamId === "me" || undefined}>
-                  <td className="num">{i + 1}</td>
+                  <td className="num">{i < PLAYOFF_TEAMS ? <RankMark rank={i + 1} /> : i + 1}</td>
                   <th scope="row" className="sheet-table__name">
-                    {teamName(names, teamId).name}
-                    {reason && <span className="sheet-table__reason">{broadcastCopy.ahead(reason)}</span>}
+                    <span className="sheet-table__team">
+                      <SideCrest names={names} teamId={teamId} />
+                      <span>
+                        {teamName(names, teamId).name}
+                        {reason && <span className="sheet-table__reason">{broadcastCopy.ahead(reason)}</span>}
+                      </span>
+                    </span>
                   </th>
                   <td>{copy.history.score(won, lost)}</td>
                   <td>{gameDiff === 0 ? 0 : ui.signed(gameDiff)}</td>
@@ -90,11 +98,16 @@ function StatTable({ title, rows, report: { names }, showTeam = false }: StatTab
         </tr>
       </thead>
       <tbody>
-        {rows.map(({ teamId, playerId, role, games, kills, deaths, assists, mvps }) => (
-          <tr key={`${teamId}/${playerId}`} data-mine={(showTeam && teamId === "me") || undefined}>
+        {rows.map(({ teamId, playerId, role, games, kills, deaths, assists, mvps }, i) => (
+          <tr
+            key={`${teamId}/${playerId}`}
+            data-mine={(showTeam && teamId === "me") || undefined}
+            style={accentStyle(role)}
+          >
             <th scope="row" className="sheet-table__name">
               <RoleGlyph roleId={role} size={16} label={ui.slotName[role]} />
               {playerName(names, playerId)}
+              {i === 0 && mvps > 0 && <MvpBadge size={20} />}
               {showTeam && <span className="sheet-table__reason">{teamName(names, teamId).name}</span>}
             </th>
             <td>{games}</td>

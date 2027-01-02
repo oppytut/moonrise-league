@@ -78,11 +78,64 @@
   min-width: 0;
 }
 
+/* The recap card of a broadcast: the metal of the verdict lights the panel from the side of its badge. */
 .verdict {
+  --metal: var(--control);
+
   display: flex;
   flex-direction: column;
-  gap: var(--space-1);
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4) var(--space-4);
+  border: 1px solid color-mix(in srgb, var(--metal) 45%, var(--hairline));
+  border-radius: var(--radius-l);
+  background:
+    radial-gradient(circle at 100% 30%, color-mix(in srgb, var(--metal) 20%, transparent), transparent 60%),
+    linear-gradient(155deg, color-mix(in srgb, var(--dusk) 38%, var(--surface)), var(--surface) 65%);
+  box-shadow: var(--edge-light);
+  corner-shape: round bevel;
   container-type: inline-size;
+}
+
+.verdict:is(
+  [data-verdict="perfect"],
+  [data-verdict="double"],
+  [data-verdict="eventChampion"],
+  [data-verdict="champion"]
+) {
+  --metal: var(--you);
+}
+
+.verdict[data-verdict="finalist"] {
+  --metal: var(--silver);
+}
+
+.verdict[data-verdict="playoffs"] {
+  --metal: var(--bronze);
+}
+
+.verdict__team {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.verdict__main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+
+.verdict__titles {
+  display: flex;
+  flex: 1 1 9rem;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.verdict__badge {
+  filter: drop-shadow(0 4px 14px color-mix(in srgb, var(--metal) 35%, transparent));
 }
 
 .verdict__meta {
@@ -109,7 +162,6 @@
 }
 
 .verdict__line {
-  margin-top: var(--space-2);
   text-wrap: balance;
   color: var(--muted);
 }
@@ -125,7 +177,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
-  margin-top: var(--space-3);
+  margin-top: var(--space-1);
 }
 
 .verdict__record {
@@ -191,10 +243,19 @@
 }
 
 .facts__value {
+  min-width: 0;
   font-size: var(--text-xl);
-  font-weight: 800;
-  font-stretch: 125%;
+  font-weight: 850;
+  font-stretch: var(--display-stretch);
   line-height: 1.15;
+}
+
+.facts__lead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  min-height: 40px;
 }
 
 .facts__hint,
@@ -213,6 +274,7 @@
 }
 
 .roster {
+  container-type: inline-size;
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
@@ -237,20 +299,24 @@
 }
 
 .roster ul {
+  overflow: hidden;
   margin: 0;
   padding: 0;
   border: 1px solid var(--hairline);
   border-radius: var(--radius-m);
   background: var(--surface);
+  box-shadow: var(--edge-light);
+  corner-shape: round bevel;
   list-style: none;
 }
 
 .roster li {
   display: grid;
-  grid-template-columns: 2.25rem minmax(0, 1fr) auto;
+  grid-template-columns: 2.25rem auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: var(--space-3);
-  padding: var(--space-2) var(--space-3);
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3) var(--space-2) var(--space-2);
+  background: linear-gradient(100deg, color-mix(in srgb, var(--accent) 14%, transparent), transparent 45%);
 }
 
 .roster li + li {
@@ -268,6 +334,10 @@
   line-height: 1;
 }
 
+.roster__slot svg {
+  color: var(--accent);
+}
+
 .roster__who {
   display: flex;
   flex-direction: column;
@@ -277,6 +347,17 @@
 .roster__who span {
   color: var(--muted);
   font-size: var(--text-s);
+}
+
+/* As in the rows of the draft: with enlarged text the name needs the room of the medallion. */
+@container (max-width: 17rem) {
+  .roster li {
+    grid-template-columns: 2.25rem minmax(0, 1fr) auto;
+  }
+
+  .roster .player-face {
+    display: none;
+  }
 }
 
 .roster__rating {

@@ -2,7 +2,9 @@ import { teamName } from "../broadcast/model.ts"
 import { result as copy } from "../copy/id/result.ts"
 import { ui } from "../copy/id/ui.ts"
 import { ovrText } from "../format.ts"
+import { accentStyle, PlayerFace } from "../ui/player-row.tsx"
 import { RoleGlyph } from "../ui/role-glyph.tsx"
+import { SideCrest } from "./marks.tsx"
 import type { SeasonReport } from "./model.ts"
 
 export function TeamsPanel({ report: { teams, names, eventName } }: { report: SeasonReport }) {
@@ -11,6 +13,7 @@ export function TeamsPanel({ report: { teams, names, eventName } }: { report: Se
       {teams.map(({ teamId, invited, ovr10, league, event, starters }) => (
         <li key={teamId} className="team" data-mine={teamId === "me" || undefined}>
           <div className="team__head">
+            <SideCrest names={names} teamId={teamId} size={32} />
             <h3>{teamName(names, teamId).name}</h3>
             <span className="team__ovr">
               {copy.teams.ovr} <strong className="num">{ovrText(ovr10)}</strong>
@@ -29,11 +32,12 @@ export function TeamsPanel({ report: { teams, names, eventName } }: { report: Se
           </p>
           <ul className="team__starters">
             {starters.map(({ role, name }) => (
-              <li key={role}>
-                <RoleGlyph roleId={role} label={ui.slotName[role]} />
-                <span>
-                  <span className="team__role dense" aria-hidden="true">
-                    {ui.slotShort[role]}
+              <li key={role} style={accentStyle(role)}>
+                <PlayerFace name={name} accent={role} size={30} />
+                <span className="team__player">
+                  <span className="team__role dense">
+                    <RoleGlyph roleId={role} size={12} label={ui.slotName[role]} />
+                    <span aria-hidden="true">{ui.slotShort[role]}</span>
                   </span>
                   {name}
                 </span>

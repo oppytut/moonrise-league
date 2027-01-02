@@ -77,6 +77,7 @@ export default function Result() {
 
       {report && (
         <SeasonView
+          myName={run?.name ?? copy.myTeam}
           summary={report.summary}
           report={report}
           actions={

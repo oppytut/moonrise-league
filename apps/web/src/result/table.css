@@ -42,7 +42,18 @@
 .sheet-table__name [data-glyph] {
   margin-right: 6px;
   vertical-align: -1px;
-  color: var(--muted);
+  color: var(--accent, var(--muted));
+}
+
+.sheet-table__name .badge {
+  margin-left: 6px;
+}
+
+.sheet-table__team {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  line-height: 1.25;
 }
 
 .sheet-table__reason {

@@ -8,8 +8,11 @@ import type { HistoryEntry, SavedRun } from "../store/records.ts"
 import { Button } from "../ui/button.tsx"
 import { MoonRow } from "../ui/moon-row.tsx"
 import { Notice } from "../ui/notice.tsx"
+import { TeamCrest } from "../ui/team-crest.tsx"
+import { VerdictBadge } from "../ui/verdict-badge.tsx"
 import { openEntry } from "./model.ts"
 import { SeasonView } from "./season-view.tsx"
+import { verdictOf } from "./verdict.ts"
 
 export interface HistoryProps {
   readonly entries: readonly HistoryEntry[]
@@ -63,10 +66,14 @@ interface EntryProps {
   readonly children: ReactNode
 }
 
-function Entry({ entry: { summary, finishedAt }, isCurrent, isOpen, onToggle, children }: EntryProps) {
+function Entry({ entry: { name, summary, finishedAt }, isCurrent, isOpen, onToggle, children }: EntryProps) {
   const panelId = useId()
   const head = (
     <>
+      <span className="entry__art">
+        <VerdictBadge verdict={verdictOf(summary)} size={52} />
+        <TeamCrest short={name} tone="you" size={26} className="entry__crest" />
+      </span>
       <span className="entry__top">
         <strong className="entry__place" data-champion={summary.place[1] === 1 || undefined}>
           {copy.leagueHeadline(summary.place)}
@@ -122,7 +129,8 @@ function EntryDetails({ entry, catalog, onPractice }: EntryDetailsProps) {
 
 function Replayed({ entry, catalog, onPractice }: EntryDetailsProps & { catalog: ReadyCatalog }) {
   const detail = useMemo(() => openEntry(entry, catalog, copy.myTeam), [entry, catalog])
-  if (detail.kind === "full") return <SeasonView summary={detail.report.summary} report={detail.report} />
+  if (detail.kind === "full")
+    return <SeasonView myName={entry.name} summary={detail.report.summary} report={detail.report} />
   const team = practiceActions(entry.actions, catalog)
   return (
     <>
@@ -133,7 +141,7 @@ function Replayed({ entry, catalog, onPractice }: EntryDetailsProps & { catalog:
         {copy.history[detail.reason]}
         {!team && ` ${copy.history.noTeam}`}
       </Notice>
-      <SeasonView summary={entry.summary} />
+      <SeasonView myName={entry.name} summary={entry.summary} />
     </>
   )
 }

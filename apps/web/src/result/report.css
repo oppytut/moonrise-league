@@ -59,8 +59,10 @@
 
 .places li {
   display: grid;
-  grid-template-columns: 3.5rem minmax(0, 1fr);
-  padding: 6px var(--space-1);
+  grid-template-columns: 3rem minmax(0, 1fr);
+  align-items: center;
+  min-height: 40px;
+  padding: var(--space-1);
   border-bottom: 1px solid var(--hairline);
 }
 
@@ -72,6 +74,13 @@
   background: color-mix(in srgb, var(--you) 12%, transparent);
   color: var(--you);
   font-weight: 800;
+}
+
+.places__team,
+.bracket__team {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
 }
 
 .bracket__stage {
@@ -89,14 +98,17 @@
 .bracket__series {
   display: flex;
   flex-direction: column;
-  padding: var(--space-1) var(--space-3);
+  padding: var(--space-1) var(--space-3) var(--space-2);
   border: 1px solid var(--hairline);
   border-radius: var(--radius-m);
   background: var(--surface);
+  box-shadow: var(--edge-light);
+  corner-shape: round bevel;
 }
 
 .bracket__series > span {
   display: flex;
+  align-items: center;
   justify-content: space-between;
   gap: var(--space-2);
   padding-block: 2px;
@@ -104,6 +116,10 @@
 
 .bracket__series > span[data-won="false"] {
   color: var(--muted);
+
+  .team-crest {
+    opacity: 0.55;
+  }
 }
 
 .bracket__series > span[data-won="true"] {
@@ -122,7 +138,7 @@
 
 .report__panel .matches {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
   gap: var(--space-2);
 }
 
@@ -135,6 +151,13 @@
   border: 1px solid var(--hairline);
   border-radius: var(--radius-m);
   background: var(--surface);
+  box-shadow: var(--edge-light);
+  corner-shape: round bevel;
+}
+
+.match[data-won="true"] {
+  border-color: color-mix(in srgb, var(--you) 35%, var(--hairline));
+  background: linear-gradient(155deg, color-mix(in srgb, var(--you) 10%, var(--surface)), var(--surface) 55%);
 }
 
 .match__stage {
@@ -166,8 +189,9 @@
 }
 
 .report__panel .match__games {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 11.5rem), 1fr));
+  column-gap: var(--space-2);
   font-size: var(--text-s);
 }
 
@@ -206,9 +230,12 @@
   border: 1px solid var(--hairline);
   border-radius: var(--radius-m);
   background: var(--surface);
+  box-shadow: var(--edge-light);
+  corner-shape: round bevel;
 }
 
 .team[data-mine] {
+  border-color: color-mix(in srgb, var(--you) 45%, var(--hairline));
   background: color-mix(in srgb, var(--you) 12%, var(--surface));
 }
 
@@ -219,7 +246,7 @@
 .team__head {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   gap: var(--space-2);
 }
 
@@ -246,27 +273,33 @@
 
 .report__panel .team__starters {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-2);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, max(6rem, 30%)), 1fr));
+  gap: var(--space-2) var(--space-1);
   margin-top: var(--space-1);
   font-size: var(--text-s);
 }
 
 .team__starters li {
   display: grid;
-  grid-template-columns: 16px minmax(0, 1fr);
+  grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
   column-gap: 6px;
   line-height: 1.2;
 }
 
+.team__player {
+  font-stretch: 75%;
+}
+
 .team__role {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 3px;
   color: var(--muted);
   font-size: var(--text-xs);
   font-weight: 700;
 }
 
 .team__starters [data-glyph] {
-  color: var(--muted);
+  color: var(--accent);
 }
