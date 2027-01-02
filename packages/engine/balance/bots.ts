@@ -198,7 +198,7 @@ const drafts = (style: DraftStyle): Bot => makeBot((state, catalog) => pickByVal
 export const bots: Readonly<Record<BotName, Bot>> = {
   random: makeBot(pickRandom, "midSkip"),
   blind: drafts({ rating: () => UNKNOWN_RATING, rerollBelow: 83 }),
-  clue: drafts({ rating: ({ label }) => LABEL_RATING[known(label, "strength label")], rerollBelow: 83 }),
+  clue: drafts({ rating: ({ label }) => LABEL_RATING[known(label, "strength label")], rerollBelow: 84 }),
   sharp: drafts({
     rating: ({ rating, price }) =>
       known(rating, "visible rating") - VALUE_PER_CREDIT * known(price, "price outside Hard"),
