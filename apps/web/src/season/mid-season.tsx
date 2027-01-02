@@ -11,6 +11,7 @@ import { ovrText } from "../format.ts"
 import { StoreNotices } from "../store-notices.tsx"
 import { ActionBar } from "../ui/action-bar.tsx"
 import { Button } from "../ui/button.tsx"
+import { PlayerFace } from "../ui/player-row.tsx"
 import { Sheet } from "../ui/sheet.tsx"
 import { SeasonHeader } from "./header.tsx"
 import { Lineup } from "./lineup.tsx"
@@ -19,7 +20,7 @@ import type { SeasonViewProps } from "./season-flow.tsx"
 import "../draft/panels.css"
 import "./sheets.css"
 
-export function MidSeason({ state, legal, catalog, dispatch }: SeasonViewProps) {
+export function MidSeason({ state, legal, run, catalog, dispatch }: SeasonViewProps) {
   const still = useMedia("(prefers-reduced-motion: reduce)")
   // Local on purpose: after a reload the offered team is already there and nothing spins again.
   const [revealing, setRevealing] = useState(false)
@@ -88,7 +89,7 @@ export function MidSeason({ state, legal, catalog, dispatch }: SeasonViewProps) 
 
   return (
     <div ref={root} className="musim" data-view="mid" data-phase={state.phase}>
-      <SeasonHeader title={copy.mid.title} state={state} catalog={catalog} />
+      <SeasonHeader title={copy.mid.title} owner={run.name} state={state} catalog={catalog} />
       <StoreNotices />
       <div className="musim__body musim__body--mid">
         <div className="musim-mid">{panel()}</div>
@@ -166,6 +167,7 @@ function ReplaceSheet({ option, state, catalog, onClose, onReplace }: ReplaceShe
             const outgoing = findPlayer(catalog, outId)
             return (
               <Button key={slot} block data-slot={slot} onClick={() => onReplace(option.playerId, slot)}>
+                <PlayerFace name={outgoing.name} accent={slot} />
                 <span className="musim-replace__who">
                   <strong>{outgoing.name}</strong>
                   <span className="musim-note">

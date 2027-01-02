@@ -1,0 +1,90 @@
+.musim-standings {
+  width: 100%;
+  margin-block-end: var(--space-2);
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+
+  th,
+  td {
+    padding: var(--space-1);
+    border-bottom: 1px solid var(--hairline);
+    white-space: nowrap;
+  }
+
+  thead th {
+    color: var(--muted);
+    font-size: var(--text-xs);
+    font-weight: 700;
+  }
+
+  :is(th, td):nth-child(-n + 2) {
+    text-align: start;
+  }
+
+  :is(th, td):nth-child(2) {
+    width: 100%;
+    white-space: normal;
+  }
+
+  tbody th {
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  td:nth-child(n + 3) {
+    font-weight: 800;
+    font-stretch: var(--display-stretch);
+  }
+
+  td:nth-child(4) {
+    color: var(--muted);
+  }
+
+  .musim-standings__cut td {
+    padding-block: var(--space-2);
+    border-bottom: 0;
+    background:
+      repeating-linear-gradient(90deg, var(--control) 0 6px, transparent 6px 10px) bottom / 100% 2px no-repeat;
+    font-size: var(--text-xs);
+    font-weight: 700;
+    text-align: center;
+  }
+
+  tr[data-mine] {
+    background: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--you) 20%, transparent),
+      color-mix(in srgb, var(--you) 7%, transparent)
+    );
+
+    th,
+    td {
+      color: var(--you);
+    }
+  }
+}
+
+.musim-standings__team {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+
+  > span:last-child {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+.musim-standings__tag {
+  margin-inline-start: var(--space-2);
+  font-size: var(--text-xs);
+  font-weight: 800;
+}
+
+.musim-standings__reason {
+  display: block;
+  color: var(--muted);
+  font-size: var(--text-xs);
+  font-weight: 450;
+}

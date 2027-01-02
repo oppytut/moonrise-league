@@ -1,6 +1,7 @@
 import {
   type Catalog,
   findPlayer,
+  findTeam,
   type OvrPart,
   type PlayerEntry,
   penalty,
@@ -13,10 +14,10 @@ import { coachSkills } from "../copy/id/coach.ts"
 import { season as copy } from "../copy/id/season.ts"
 import { ui } from "../copy/id/ui.ts"
 import { SLOTS } from "../draft/team.ts"
+import { accentStyle, PlayerFace } from "../ui/player-row.tsx"
 import { SlotGlyph } from "../ui/slot-glyph.tsx"
 import { formOf } from "./model.ts"
 import { Score } from "./score.tsx"
-import "../ui/player-row.css"
 
 export interface LineupProps {
   readonly state: RunState
@@ -43,15 +44,22 @@ export function Lineup({ state, catalog, parts, reserveForm, arePricesShown = fa
           const form = slot === "SUB" ? (reserveForm ?? 0) : formOf(parts, playerId)
           return (
             <li key={slot} data-slot={slot}>
-              <LineupRow slot={slot} player={player} form={form} isPriceShown={arePricesShown} />
+              <LineupRow
+                slot={slot}
+                player={player}
+                team={findTeam(catalog, player.teamId)}
+                form={form}
+                isPriceShown={arePricesShown}
+              />
             </li>
           )
         })}
       </ul>
       <div className="musim-lineup__notes">
         {coach && (
-          <p className="musim-lineup__coach">
+          <p className="musim-lineup__coach" style={accentStyle("COACH")}>
             <SlotGlyph slot="COACH" />
+            <PlayerFace name={coach.name} accent="COACH" size={26} />
             <span>
               {copy.lineup.coach(coach.name, coach.skill ? coachSkills[coach.skill].name : copy.lineup.noSkill)}
             </span>
@@ -67,24 +75,27 @@ export function Lineup({ state, catalog, parts, reserveForm, arePricesShown = fa
 interface LineupRowProps {
   readonly slot: Slot
   readonly player: PlayerEntry
+  readonly team: Catalog["teams"][number]
   readonly form: number
   readonly isPriceShown: boolean
 }
 
 /** The player row of the kit, led by the slot instead of the role: the reserve has a slot of its own. */
-function LineupRow({ slot, player, form, isPriceShown }: LineupRowProps) {
+function LineupRow({ slot, player, team, form, isPriceShown }: LineupRowProps) {
   const lost = penalty(player, slot)
   return (
     <div className="player-row">
-      <span className="player-row__grid">
+      <span className="player-row__grid" data-face style={accentStyle(slot)}>
         <span className="player-row__role">
           <SlotGlyph slot={slot} />
           <span className="dense">{ui.slotShort[slot]}</span>
         </span>
+        <PlayerFace name={player.name} accent={slot} team={team.short} />
         <span className="player-row__main">
           <span className="player-row__name">{player.name}</span>
           <span className="player-row__meta">
             <span>{slot === "SUB" ? copy.lineup.reserve(ui.slotName[player.role]) : ui.slotName[slot]}</span>
+            <span className="visually-hidden">{copy.from(team.name)}</span>
             {lost !== 0 && <span className="player-row__penalty">{ui.penalty(lost)}</span>}
           </span>
         </span>

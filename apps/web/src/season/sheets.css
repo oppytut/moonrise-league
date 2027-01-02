@@ -25,8 +25,11 @@
   flex-direction: column;
   gap: var(--space-2);
   padding: var(--space-3);
-  border: 1px solid var(--hairline);
+  border: 1px solid color-mix(in srgb, var(--accent) 50%, var(--control));
   border-radius: var(--radius-m);
+  background: linear-gradient(100deg, color-mix(in srgb, var(--accent) 16%, transparent), transparent 55%);
+  box-shadow: var(--edge-light);
+  corner-shape: round bevel;
 
   > .button {
     margin-block-start: var(--space-2);
@@ -35,18 +38,25 @@
 
 .musim-swap__head {
   display: flex;
-  justify-content: space-between;
+  align-items: center;
   gap: var(--space-2);
-  font-weight: 700;
+  font-weight: 800;
+  font-stretch: var(--display-stretch);
+  word-spacing: var(--display-word-gap);
+
+  svg {
+    color: var(--accent);
+  }
 
   .num {
+    margin-inline-start: auto;
     color: var(--up);
   }
 }
 
 .musim-swap__player {
   display: grid;
-  grid-template-columns: 3.5rem minmax(0, 1fr) auto;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   column-gap: var(--space-2);
 
@@ -58,14 +68,49 @@
 
   .musim-swap__way {
     color: var(--muted);
-    font-size: var(--text-s);
+    font-size: var(--text-xs);
+    font-weight: 700;
+  }
+
+  &[data-way="in"] .musim-swap__way {
+    color: var(--up);
+  }
+
+  &[data-way="out"] .player-avatar {
+    filter: saturate(0.4) brightness(0.85);
   }
 }
 
+.musim-swap__who {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.25;
+}
+
 .musim-replace .button {
-  justify-content: space-between;
-  gap: var(--space-3);
+  gap: var(--space-2);
+  padding-inline: var(--space-3);
   text-align: start;
+}
+
+.musim-replace__who {
+  flex: 1;
+}
+
+.musim-ovr .breakdown__line {
+  align-items: center;
+
+  dt:has(> .player-face) {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  dd {
+    font-weight: 800;
+    font-stretch: var(--display-stretch);
+  }
 }
 
 .musim-replace__who,
@@ -89,6 +134,7 @@
   align-items: flex-end;
 
   .num {
-    font-size: var(--text-s);
+    font-stretch: var(--display-stretch);
+    word-spacing: var(--display-word-gap);
   }
 }

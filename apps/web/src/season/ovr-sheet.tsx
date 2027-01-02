@@ -2,6 +2,7 @@ import { type Catalog, findPlayer, type OvrPart, ROLES, type RunState } from "@m
 import { season as copy } from "../copy/id/season.ts"
 import { ui } from "../copy/id/ui.ts"
 import { ovrText, signed10 } from "../format.ts"
+import { PlayerFace } from "../ui/player-row.tsx"
 import { Sheet } from "../ui/sheet.tsx"
 import "./sheets.css"
 
@@ -30,11 +31,12 @@ export function OvrSheet({ open, ovr10, parts, state, catalog, onClose }: OvrShe
           {ROLES.map((role) => {
             const playerId = state.slots[role]
             if (playerId === null) return null
+            const { name, rating } = findPlayer(catalog, playerId)
             const total = parts
               .filter((part) => part.playerId === playerId)
               .reduce((all, part) => all + part.value10, 0)
             const notes = [
-              String(findPlayer(catalog, playerId).rating),
+              String(rating),
               sum("penalty", playerId) !== 0 && copy.ovr.penalty(points("penalty", playerId)),
               sum("form", playerId) !== 0 && copy.ovr.form(points("form", playerId)),
               sum("coach", playerId) !== 0 && copy.ovr.coachNote(points("coach", playerId)),
@@ -43,7 +45,10 @@ export function OvrSheet({ open, ovr10, parts, state, catalog, onClose }: OvrShe
             return (
               <div key={role} className="breakdown__line">
                 <dt>
-                  {findPlayer(catalog, playerId).name} <span className="musim-note">{notes.join(", ")}</span>
+                  <PlayerFace name={name} accent={role} size={32} />
+                  <span>
+                    {name} <span className="musim-note">{notes.join(", ")}</span>
+                  </span>
                 </dt>
                 <dd>{total / 2}</dd>
               </div>

@@ -18,6 +18,8 @@ export const season = {
   context: (league: string, number: number, mode: Mode) => `${league} ${number} \u00b7 ${modes[mode]}`,
   saved: "Tersimpan. Bisa dilanjutkan sampai 7 hari.",
   moons: "Pekan liga",
+  /** Spoken only: on screen the crest on the medallion says it. */
+  from: (team: string) => `dari ${team}`,
   stats: {
     position: "Peringkat",
     positionValue: (rank: number, teams: number) => `${rank} dari ${teams}`,

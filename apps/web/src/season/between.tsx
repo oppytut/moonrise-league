@@ -1,7 +1,7 @@
 import { findTeam, ME, type RunState } from "@moonrise/engine"
 import { Play } from "lucide-react"
 import { useId, useMemo, useState } from "react"
-import { Standings } from "../broadcast/table-panels.tsx"
+import type { BroadcastNames } from "../broadcast/model.ts"
 import { useMedia } from "../broadcast/use-media.ts"
 import { broadcastCopy } from "../copy/id/broadcast.ts"
 import { season as copy } from "../copy/id/season.ts"
@@ -12,6 +12,7 @@ import { ActionBar } from "../ui/action-bar.tsx"
 import { Button } from "../ui/button.tsx"
 import { MoonRow } from "../ui/moon-row.tsx"
 import { TabBar, type TabItem, tabIds } from "../ui/tab-bar.tsx"
+import { VerdictBadge, type VerdictBadgeProps } from "../ui/verdict-badge.tsx"
 import { Bracket } from "./bracket-view.tsx"
 import { CheckpointSheet } from "./checkpoint.tsx"
 import { SeasonHeader } from "./header.tsx"
@@ -32,7 +33,9 @@ import {
 } from "./model.ts"
 import { seasonNames } from "./names.ts"
 import { OvrSheet } from "./ovr-sheet.tsx"
+import { SeasonCrest } from "./season-crest.tsx"
 import type { SeasonViewProps } from "./season-flow.tsx"
+import { SeasonStandings } from "./standings.tsx"
 
 type Tab = "lineup" | "table" | "bracket"
 
@@ -84,10 +87,12 @@ export function Between(props: SeasonViewProps) {
       <p className="musim-note musim-table">{copy.table.empty}</p>
     ) : (
       <section className="musim-table" aria-label={copy.table.title}>
-        <Standings table={{ before: state.table, after: state.table }} names={names} isStageShown />
+        <SeasonStandings table={state.table} names={names} />
       </section>
     )
-  const bracket = kind !== "week" && <Bracket kind={kind} state={state} next={next.series} catalog={catalog} />
+  const bracket = kind !== "week" && (
+    <Bracket kind={kind} state={state} next={next.series} catalog={catalog} names={names} />
+  )
   const status = (
     <section className="musim__status">
       <div className="musim__moons">
@@ -120,7 +125,11 @@ export function Between(props: SeasonViewProps) {
           </dd>
         </div>
       </dl>
-      {view.exit ? <OutCard exit={view.exit} /> : <NextCard next={next} state={state} catalog={catalog} />}
+      {view.exit ? (
+        <OutCard exit={view.exit} medal={medalOf(view.exit, state)} />
+      ) : (
+        <NextCard next={next} state={state} catalog={catalog} names={names} />
+      )}
     </section>
   )
 
@@ -128,6 +137,7 @@ export function Between(props: SeasonViewProps) {
     <div className="musim" data-view="between" data-kind={kind} data-stage={stageId} data-out={isOut || undefined}>
       <SeasonHeader
         title={broadcastCopy.stage(stageId)}
+        owner={run.name}
         state={state}
         catalog={catalog}
         status={view.exit ? copy.out.status[view.exit.kind] : undefined}
@@ -212,7 +222,12 @@ function playLabel(kind: StageKind, stageId: string, next: NextStage): string {
   }
 }
 
-function NextCard({ next, state, catalog }: { next: NextStage; state: RunState; catalog: SeasonViewProps["catalog"] }) {
+interface NextCardProps extends Pick<SeasonViewProps, "state" | "catalog"> {
+  readonly next: NextStage
+  readonly names: BroadcastNames
+}
+
+function NextCard({ next, state, catalog, names }: NextCardProps) {
   const season = catalog.seasons.find(({ id }) => id === state.seasonId)
   return (
     <section className="musim-next">
@@ -233,7 +248,7 @@ function NextCard({ next, state, catalog }: { next: NextStage; state: RunState; 
             ].filter(Boolean)
             return (
               <li key={seriesId}>
-                <span className="musim-next__shape" aria-hidden="true" />
+                <SeasonCrest teamId={opponentId} names={names} size={34} />
                 <strong>{team.name}</strong>
                 <span>{details.join(" \u00b7 ")}</span>
               </li>
@@ -245,9 +260,18 @@ function NextCard({ next, state, catalog }: { next: NextStage; state: RunState; 
   )
 }
 
-function OutCard({ exit }: { exit: Exit }) {
+type Medal = VerdictBadgeProps["verdict"]
+
+/** The medal of the league, as on the result screen: only its two finalists reach the event. */
+function medalOf({ kind }: Exit, state: RunState): Medal {
+  if (kind !== "event") return kind
+  return state.league[ME]?.[0] === 1 ? "champion" : "finalist"
+}
+
+function OutCard({ exit, medal }: { exit: Exit; medal: Medal }) {
   return (
     <section className="musim-out">
+      <VerdictBadge verdict={medal} size={44} />
       <h2>{copy.out.title}</h2>
       <p>{copy.out[exit.kind](exit.place)}</p>
       <p className="musim-note">{copy.out.rest}</p>

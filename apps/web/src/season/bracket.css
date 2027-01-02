@@ -32,18 +32,27 @@
   padding: var(--space-1) var(--space-2);
   border: 1px solid var(--hairline);
   border-radius: var(--radius-m);
-  background: var(--surface);
+  background: linear-gradient(var(--raised), var(--surface));
+  box-shadow: var(--edge-light);
+  corner-shape: round bevel;
 
   &[data-status="next"] {
     border-color: var(--control);
   }
 
   &[data-mine] {
-    background: color-mix(in srgb, var(--you) 12%, var(--surface));
+    border-color: color-mix(in srgb, var(--you) 45%, var(--control));
+    background: linear-gradient(
+      100deg,
+      color-mix(in srgb, var(--you) 22%, var(--surface)),
+      color-mix(in srgb, var(--you) 7%, var(--surface)) 70%
+    );
   }
 
   &[data-status="later"] {
+    border-style: dashed;
     background: transparent;
+    box-shadow: none;
   }
 }
 
@@ -57,13 +66,35 @@
   font-weight: 700;
 }
 
+.musim-match__next {
+  color: var(--text);
+}
+
 .musim-match__side {
   display: flex;
-  justify-content: space-between;
+  align-items: center;
   gap: var(--space-2);
+  padding-block: 2px;
   color: var(--muted);
   font-size: var(--text-s);
-  line-height: 1.5;
+  line-height: 1.25;
+
+  .musim-match__name {
+    flex: 1;
+    min-width: 0;
+    font-stretch: 90%;
+  }
+
+  .num {
+    flex: none;
+    font-size: var(--text-m);
+    font-stretch: var(--display-stretch);
+  }
+
+  /* The side that lost steps back; its name stays as readable as before. */
+  .musim-match[data-status="played"] &:not([data-won], [data-me]) .team-crest {
+    filter: saturate(0.45) brightness(0.8);
+  }
 
   small {
     margin-inline-start: var(--space-2);
@@ -73,7 +104,6 @@
   }
 
   &[data-unknown] {
-    padding-block: 2px;
     font-size: var(--text-xs);
     line-height: 1.4;
     text-wrap: balance;
@@ -96,6 +126,14 @@
 }
 
 @media (min-width: 1024px) {
+  .musim-match__side {
+    gap: 6px;
+
+    .musim-match__name {
+      font-stretch: 75%;
+    }
+  }
+
   .musim .musim-bracket__rounds {
     display: grid;
     grid-auto-columns: minmax(0, 1fr);
