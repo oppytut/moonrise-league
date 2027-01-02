@@ -362,7 +362,7 @@ test("the chips and the league choice explain themselves", async ({ page }) => {
   await capture(page, "chemistry")
   await page.keyboard.press("Escape")
 
-  await page.getByRole("button", { name: /^Ganti tim yang digantikan/ }).click()
+  await page.getByRole("button", { name: /^Ganti: .*tim yang digantikan/ }).click()
   const sheet = page.getByRole("dialog", { name: "Liga dan tim" })
   await expect(sheet).toContainText("usulan")
   await expect(sheet.getByRole("listitem").filter({ hasText: copy.league.current })).toHaveCount(1)
@@ -381,7 +381,7 @@ test("the chips and the league choice explain themselves", async ({ page }) => {
 test("the league sheet compares the weight of every season without showing ratings", async ({ page }) => {
   await startDraft(page, "Normal")
   const strengths = seasonStrengths(catalog)
-  await page.getByRole("button", { name: /^Ganti tim yang digantikan/ }).click()
+  await page.getByRole("button", { name: /^Ganti: .*tim yang digantikan/ }).click()
   const sheet = page.getByRole("dialog", { name: "Liga dan tim" })
   const currentId = (await stateOf(page)).seasonId
   await expect(sheet.getByTestId("league-strength")).toHaveText(

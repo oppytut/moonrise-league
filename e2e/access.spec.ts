@@ -282,7 +282,7 @@ const DIALOGS: readonly DialogCase[] = [
     name: "league and team",
     hash: "#/draft",
     run: () => reach("normal", "clue", ({ phase }) => phase === "spin"),
-    opener: (page) => button(page, /^Ganti tim yang digantikan/),
+    opener: (page) => button(page, /^Ganti: .*tim yang digantikan/),
   },
   {
     name: "the slot of a drafted player",

@@ -60,7 +60,8 @@ export function MidSeason({ state, legal, catalog, dispatch }: SeasonViewProps) 
     if (state.phase === "midPick" && offered)
       return <TeamList catalog={catalog} teamId={offered.id} options={legal.options} onPick={setChosen} />
     return (
-      <div className="musim-offer">
+      // biome-ignore lint/a11y/noNoninteractiveTabindex: a scrolling region must be reachable by keyboard
+      <section className="musim-offer" tabIndex={0} aria-label={copy.mid.title}>
         <div className="musim-offer__text">
           <dl className="musim-stats">
             {position && (
@@ -81,7 +82,7 @@ export function MidSeason({ state, legal, catalog, dispatch }: SeasonViewProps) 
           {isHard && <p className="musim-note">{copy.mid.hard}</p>}
         </div>
         <Lineup state={state} catalog={catalog} parts={[]} reserveForm={null} arePricesShown={isHard} />
-      </div>
+      </section>
     )
   }
 

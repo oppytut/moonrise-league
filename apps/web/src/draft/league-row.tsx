@@ -45,7 +45,7 @@ export function LeagueRow({ catalog, draftSeed, seasonId, teamId, disabled, onCh
         className="draft__replaced"
         disabled={disabled}
         aria-haspopup="dialog"
-        aria-label={draft.league.change(team.name)}
+        aria-label={draft.league.change(team.short, team.name)}
         onClick={() => setOpen(true)}
       >
         <span>{draft.league.replaced(team.short)}</span>

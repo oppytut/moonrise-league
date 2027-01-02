@@ -21,7 +21,7 @@ export const draft = {
     seasons: "Musim liga",
     teams: "Tim yang digantikan",
     proposal: "Usulan undian",
-    change: (team: string) => `Ganti tim yang digantikan, sekarang ${team}`,
+    change: (code: string, team: string) => `Ganti: ${code} \u2014 tim yang digantikan sekarang ${team}`,
     replaced: (code: string) => `Ganti: ${code}`,
     current: "\u00b7 dipilih",
     done: "Selesai",

@@ -16,6 +16,7 @@
     "test:balance": "vitest run -c packages/engine/balance/vitest.config.ts"
   },
   "devDependencies": {
+    "@axe-core/playwright": "catalog:",
     "@biomejs/biome": "catalog:",
     "@moonrise/engine": "workspace:*",
     "@playwright/test": "catalog:",
