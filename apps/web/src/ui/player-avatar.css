@@ -1,0 +1,80 @@
+.player-avatar {
+  --avatar-accent: var(--silver);
+  --avatar-field: color-mix(in srgb, var(--avatar-accent) 20%, var(--ink));
+  --avatar-pattern: color-mix(in srgb, var(--avatar-accent) 42%, var(--ink));
+
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: var(--avatar-size);
+  height: var(--avatar-size);
+  vertical-align: middle;
+}
+
+.player-avatar svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Generated, so the initials never become part of the name that stands next to them. */
+.player-avatar::after {
+  content: attr(data-initials);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--text);
+  font-size: calc(var(--avatar-size) * 0.42);
+  font-weight: 850;
+  font-stretch: 75%;
+  line-height: 1;
+  letter-spacing: 0;
+  text-shadow: 0 0.05em 0.12em rgb(0 0 0 / 0.8);
+}
+
+.player-avatar[data-accent="EXP"] {
+  --avatar-accent: var(--role-exp);
+}
+
+.player-avatar[data-accent="JGL"] {
+  --avatar-accent: var(--role-jgl);
+}
+
+.player-avatar[data-accent="MID"] {
+  --avatar-accent: var(--role-mid);
+}
+
+.player-avatar[data-accent="GOLD"] {
+  --avatar-accent: var(--role-gold);
+}
+
+.player-avatar[data-accent="ROAM"] {
+  --avatar-accent: var(--role-roam);
+}
+
+.player-avatar[data-accent="SUB"] {
+  --avatar-accent: var(--role-sub);
+}
+
+.player-avatar[data-accent="COACH"] {
+  --avatar-accent: var(--role-coach);
+}
+
+.player-avatar__face {
+  clip-path: circle(20px at 24px 24px);
+}
+
+.player-avatar__field {
+  fill: var(--avatar-field);
+}
+
+.player-avatar__pattern {
+  fill: var(--avatar-pattern);
+}
+
+.player-avatar__rim,
+.player-avatar__stud {
+  fill: var(--avatar-accent);
+}

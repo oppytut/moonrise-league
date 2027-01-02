@@ -1,0 +1,37 @@
+.brand-mark {
+  display: block;
+  flex: none;
+}
+
+.brand-mark__gold-light {
+  stop-color: var(--gold-light);
+}
+
+.brand-mark__gold {
+  stop-color: var(--you);
+}
+
+.brand-mark__gold-deep {
+  stop-color: var(--gold-deep);
+}
+
+.brand-mark__ink {
+  stop-color: var(--ink);
+}
+
+.brand-mark__night {
+  stop-color: var(--dusk);
+}
+
+.brand-mark__halo {
+  fill: var(--dusk);
+  opacity: 0.55;
+}
+
+.brand-mark__ridge {
+  fill: var(--night);
+}
+
+.brand-mark__star {
+  fill: var(--text);
+}

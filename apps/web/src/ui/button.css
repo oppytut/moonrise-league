@@ -14,7 +14,15 @@
   text-align: center;
   transition:
     background-color var(--motion),
+    filter var(--motion),
     transform var(--motion);
+}
+
+/* A cut corner that the border, the shadow and the focus ring all follow; without support it stays round. */
+@supports (corner-shape: bevel) {
+  .button {
+    corner-shape: round bevel;
+  }
 }
 
 .button[data-block] {
@@ -23,8 +31,10 @@
 
 .button[data-variant="primary"] {
   border-color: var(--you);
-  background: var(--you);
+  background: var(--you) var(--gradient-gold);
+  box-shadow: var(--edge-gold);
   color: var(--on-you);
+  font-weight: 800;
 }
 
 .button[data-variant="quiet"] {
@@ -59,12 +69,17 @@
 .button:disabled {
   border-color: var(--hairline);
   background: var(--surface);
+  box-shadow: none;
   color: var(--muted);
 }
 
 @media (hover: hover) {
   .button:not([data-variant="primary"]):hover:enabled {
     background: var(--raised);
+  }
+
+  .button[data-variant="primary"]:hover:enabled {
+    filter: brightness(1.06);
   }
 }
 

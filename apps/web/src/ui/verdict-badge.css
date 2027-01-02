@@ -1,0 +1,153 @@
+.badge {
+  --badge-light: var(--gold-light);
+  --badge-main: var(--you);
+  --badge-deep: var(--gold-deep);
+  --badge-shade: var(--gold-shade);
+
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  width: var(--badge-size);
+  height: var(--badge-size);
+  vertical-align: middle;
+}
+
+.badge[data-metal="silver"] {
+  --badge-light: var(--silver-light);
+  --badge-main: var(--silver);
+  --badge-deep: var(--silver-deep);
+  --badge-shade: var(--silver-shade);
+}
+
+.badge[data-metal="bronze"] {
+  --badge-light: var(--bronze-light);
+  --badge-main: var(--bronze);
+  --badge-deep: var(--bronze-deep);
+  --badge-shade: var(--bronze-shade);
+}
+
+.badge[data-metal="steel"] {
+  --badge-light: var(--muted);
+  --badge-main: var(--control);
+  --badge-deep: color-mix(in srgb, var(--control) 70%, var(--ink));
+  --badge-shade: var(--hairline);
+}
+
+.badge svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.badge__stop-light {
+  stop-color: var(--badge-light);
+}
+
+.badge__stop {
+  stop-color: var(--badge-main);
+}
+
+.badge__stop-deep {
+  stop-color: var(--badge-deep);
+}
+
+.badge__field {
+  fill: var(--night);
+}
+
+.badge[data-metal="steel"] .badge__field {
+  fill: var(--raised);
+}
+
+.badge__shade {
+  fill: var(--badge-shade);
+  opacity: 0.32;
+}
+
+.badge__mark {
+  fill: var(--badge-shade);
+}
+
+.badge__light {
+  fill: var(--text);
+}
+
+.badge__line {
+  fill: none;
+  stroke: var(--badge-deep);
+  stroke-width: 2;
+}
+
+/* A seam in the color of the page, which keeps two pieces of the same metal apart. */
+.badge__gap {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+
+.badge__raised {
+  stroke: var(--night);
+  stroke-width: 3;
+  paint-order: stroke;
+}
+
+.badge__ribbon {
+  fill: color-mix(in srgb, var(--role-mid) 45%, var(--ink));
+}
+
+.badge__ribbon--near {
+  fill: color-mix(in srgb, var(--role-mid) 70%, var(--ink));
+}
+
+.badge__groove {
+  fill: none;
+  stroke: var(--badge-shade);
+  stroke-width: 1.75;
+  opacity: 0.55;
+}
+
+.badge__plain {
+  fill: var(--raised);
+  stroke: var(--hairline);
+  stroke-width: 2.5;
+}
+
+.badge__rank {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--text);
+  line-height: 1;
+}
+
+/* Generated, so a rank that is already written in its row is not in the page twice. */
+.badge__rank::before {
+  content: attr(data-rank);
+  font-size: calc(var(--badge-size) * 0.5);
+  font-weight: 900;
+  font-stretch: 80%;
+  font-variant-numeric: tabular-nums;
+}
+
+.badge__rank[data-total]::before {
+  font-size: calc(var(--badge-size) * 0.42);
+}
+
+.badge__rank[data-total]::after {
+  content: attr(data-total);
+  font-size: calc(var(--badge-size) * 0.2);
+  font-weight: 800;
+  font-stretch: 80%;
+}
+
+.badge[data-badge="podium"] .badge__rank {
+  color: var(--on-you);
+}
+
+.badge[data-badge="rank"] .badge__rank {
+  color: var(--muted);
+}

@@ -2,17 +2,21 @@ import { expect, type Page, test } from "@playwright/test"
 
 const demos = [
   "action-bar",
+  "brand-mark",
   "button",
   "form-arrow",
   "moon-row",
   "notice",
   "pill",
+  "player-avatar",
   "player-row",
   "role-glyph",
   "sheet",
   "slot-card",
   "stat-chip",
   "tab-bar",
+  "team-crest",
+  "verdict-badge",
 ]
 
 async function open(page: Page, hash: string) {

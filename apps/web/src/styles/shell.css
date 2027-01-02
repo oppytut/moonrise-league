@@ -45,3 +45,14 @@
   gap: var(--space-3);
   padding: var(--space-6) var(--space-4);
 }
+
+/* The cards that carry one message on a screen: lit from above, with two cut corners where the browser can draw them. */
+.resume,
+.coach__card,
+.unwatched,
+.musim-out,
+.history__empty,
+.bc-card {
+  box-shadow: var(--edge-light);
+  corner-shape: round bevel;
+}

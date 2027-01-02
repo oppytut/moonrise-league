@@ -1,0 +1,102 @@
+.team-crest {
+  --crest-accent: #2b5bd0;
+  --crest-rim: var(--silver);
+
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: var(--crest-size);
+  height: var(--crest-size);
+  vertical-align: middle;
+}
+
+.team-crest svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Generated, so the code of the team is not in the page twice: it already stands next to the crest as text. */
+.team-crest::after {
+  content: attr(data-monogram);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--text);
+  font-size: calc(var(--crest-size) * 0.42);
+  font-weight: 900;
+  font-stretch: 62%;
+  line-height: 1;
+  letter-spacing: 0;
+  text-shadow:
+    0 0.06em 0 rgb(0 0 0 / 0.75),
+    0 0 0.16em rgb(0 0 0 / 0.6);
+}
+
+.team-crest:is([data-letters="1"], [data-letters="2"])::after {
+  font-size: calc(var(--crest-size) * 0.5);
+  font-stretch: 75%;
+}
+
+.team-crest[data-letters="4"]::after {
+  font-size: calc(var(--crest-size) * 0.35);
+}
+
+.team-crest[data-accent="1"] {
+  --crest-accent: #b3263e;
+}
+
+.team-crest[data-accent="2"] {
+  --crest-accent: #157a55;
+}
+
+.team-crest[data-accent="3"] {
+  --crest-accent: #7038c0;
+}
+
+.team-crest[data-accent="4"] {
+  --crest-accent: #0f7486;
+}
+
+.team-crest[data-accent="5"] {
+  --crest-accent: #a34a12;
+}
+
+.team-crest[data-tone="opponent"] {
+  --crest-rim: var(--opponent);
+}
+
+.team-crest__field {
+  fill: var(--crest-accent);
+}
+
+.team-crest__pattern {
+  fill: color-mix(in srgb, var(--crest-accent) 48%, var(--ink));
+}
+
+.team-crest__rim {
+  fill: none;
+  stroke: var(--crest-rim);
+  stroke-width: 3;
+}
+
+.team-crest[data-tone="you"] {
+  --crest-rim: var(--gold-deep);
+}
+
+.team-crest[data-tone="you"]::after {
+  color: var(--on-you);
+  text-shadow: 0 0.05em 0 rgb(255 255 255 / 0.55);
+}
+
+.team-crest__moon {
+  fill: var(--you);
+}
+
+.team-crest__dusk,
+.team-crest__crater {
+  fill: var(--gold-deep);
+  opacity: 0.55;
+}

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Moonrise League</title>
+  <linearGradient id="gold" x1="0" y1="0" x2=".35" y2="1">
+    <stop offset="0" stop-color="#ffedb0"/>
+    <stop offset=".45" stop-color="#f5d67b"/>
+    <stop offset="1" stop-color="#dba544"/>
+  </linearGradient>
+  <linearGradient id="night" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#0f0d13"/>
+    <stop offset="1" stop-color="#533a86"/>
+  </linearGradient>
+  <clipPath id="clip">
+    <path d="M32 3 58 11V31C58 45 48.5 55.5 32 61 15.5 55.5 6 45 6 31V11Z"/>
+  </clipPath>
+  <rect width="64" height="64" rx="14" fill="#0f0d13"/>
+  <g transform="translate(4.48 4.48) scale(0.86)">
+    <g clip-path="url(#clip)">
+      <path fill="url(#night)" d="M32 3 58 11V31C58 45 48.5 55.5 32 61 15.5 55.5 6 45 6 31V11Z"/>
+      <path fill="#533a86" opacity=".55" d="M31 13A18.5 18.5 0 1 1 31 50 18.5 18.5 0 0 1 31 13Z"/>
+      <path fill="url(#gold)" d="M36 13.7A18.5 18.5 0 1 0 48 38.5 15.4 15.4 0 1 1 36 13.7Z"/>
+      <path fill="#2a2140" d="M4 36 19 46.5 25.5 40.5 32 46.5 38.5 40.5 45 46.5 60 36V64H4Z"/>
+      <path fill="url(#gold)" d="M4 34 19 44.5 25.5 38.5 32 44.5 38.5 38.5 45 44.5 60 34V39L45 49.5 38.5 43.5 32 49.5 25.5 43.5 19 49.5 4 39Z"/>
+      <path fill="#f3efe6" d="M43.5 13.5 45.9 20.6 53 23 45.9 25.4 43.5 32.5 41.1 25.4 34 23 41.1 20.6Z"/>
+    </g>
+    <path fill="url(#gold)" fill-rule="evenodd" d="M32 1 60 9.5V31C60 46.5 49.5 57 32 63 14.5 57 4 46.5 4 31V9.5ZM32 6.4 9.1 13.3V31C9.1 43.3 17.3 52.2 32 57.6 46.7 52.2 54.9 43.3 54.9 31V13.3Z"/>
+  </g>
+</svg>

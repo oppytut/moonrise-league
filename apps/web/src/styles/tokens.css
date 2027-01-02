@@ -10,9 +10,36 @@
   --muted: #b5adbf;
   --you: #f5d67b;
   --on-you: #17130a;
-  --opponent: #9db2ff;
+  --opponent: #ff6a2b;
   --up: #6fdb9a;
   --down: #ff8a80;
+
+  --role-exp: #74aaff;
+  --role-jgl: #a8d65c;
+  --role-mid: #c49aff;
+  --role-gold: #f0b24a;
+  --role-roam: #4fd6cf;
+  --role-sub: #b9c0d0;
+  --role-coach: #f19cc6;
+
+  --gold-light: #ffedb0;
+  --gold-deep: #dba544;
+  --gold-shade: #7d5518;
+  --silver-light: #f1f3fa;
+  --silver: #c3c9da;
+  --silver-deep: #868ea8;
+  --silver-shade: #464c62;
+  --bronze-light: #f8cfa6;
+  --bronze: #d99660;
+  --bronze-deep: #b87443;
+  --bronze-shade: #5a3217;
+  --night: #2a2140;
+  --dusk: #533a86;
+  --gradient-gold: linear-gradient(var(--gold-light), var(--you) 42%, var(--gold-deep));
+
+  /* One light from above: a hairline of light on top of raised surfaces, a soft drop under them. */
+  --edge-light: inset 0 1px 0 rgb(255 255 255 / 0.07);
+  --edge-gold: inset 0 1px 0 rgb(255 255 255 / 0.7), inset 0 -2px 0 rgb(125 85 24 / 0.45);
 
   --space-1: 4px;
   --space-2: 8px;
@@ -31,6 +58,11 @@
   --text-m: 1rem;
   --text-l: 1.25rem;
   --text-xl: 1.75rem;
+  --text-display: 1.875rem;
+
+  --display-stretch: 82%;
+  --display-tracking: 0.01em;
+  --display-word-gap: 0.1em;
 
   --touch: 44px;
   --motion: 180ms;
