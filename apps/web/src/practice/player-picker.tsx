@@ -1,10 +1,29 @@
 import { type PlayerOption, ROLES, type Role, type Slot } from "@moonrise/engine"
-import { memo, useDeferredValue, useMemo, useState } from "react"
+import { memo, useDeferredValue, useEffect, useMemo, useState } from "react"
 import { practice } from "../copy/id/practice.ts"
 import { ui } from "../copy/id/ui.ts"
 import { PlayerRow } from "../ui/player-row.tsx"
 import { Results, SearchField, SeasonField, SelectField } from "./picker-shell.tsx"
 import { availability, type PlayerCard, type Pool, presetRole, searchPlayers } from "./pool.ts"
+
+/** More rows than a phone shows at once. */
+const FIRST_ROWS = 16
+
+/** The first screen of a new list at once and the rest a frame later: drawing every row in one go is too slow. */
+function useGradual<Item>(list: readonly Item[]): readonly Item[] {
+  const [drawn, setDrawn] = useState(list)
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout> | undefined
+    const frame = requestAnimationFrame(() => {
+      timer = setTimeout(() => setDrawn(list))
+    })
+    return () => {
+      cancelAnimationFrame(frame)
+      clearTimeout(timer)
+    }
+  }, [list])
+  return drawn === list ? list : list.slice(0, FIRST_ROWS)
+}
 
 export interface PlayerPickerProps {
   slot: Slot
@@ -24,7 +43,8 @@ export function PlayerPicker({ slot, pool, options, selectedId, onPick }: Player
     () => searchPlayers(pool.players, { query: deferredQuery, seasonId, role }),
     [pool, deferredQuery, seasonId, role],
   )
-  const shown = useMemo(() => new Set(found.map(({ player }) => player.id)), [found])
+  const drawn = useGradual(found)
+  const shown = useMemo(() => new Set(drawn.map(({ player }) => player.id)), [drawn])
   const reset = () => {
     setQuery("")
     setSeasonId(null)
@@ -92,6 +112,7 @@ const Option = memo(function Option({ slot, card, option, selected, onPick }: Op
     <PlayerRow
       roleId={player.role}
       name={player.name}
+      team={team.short}
       meta={origin}
       rating={option?.rating ?? null}
       strength={option?.label}

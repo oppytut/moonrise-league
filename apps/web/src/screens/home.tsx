@@ -10,6 +10,7 @@ import { useRun } from "../run.ts"
 import { SampleBadge } from "../sample-badge.tsx"
 import { type HistoryEntry, type SavedRun, stagesPlayed } from "../store/records.ts"
 import { useStore } from "../store/use-store.ts"
+import { BrandMark } from "../ui/brand-mark.tsx"
 import { Button } from "../ui/button.tsx"
 import { MoonRow } from "../ui/moon-row.tsx"
 import { Notice } from "../ui/notice.tsx"
@@ -18,6 +19,12 @@ import "./home.css"
 
 const MODES: readonly Mode[] = ["normal", "hard", "practice"]
 const MODE_ICONS: Readonly<Record<Mode, LucideIcon>> = { normal: Moon, hard: Star, practice: Dumbbell }
+/* One emblem per mode: a moon disc with points, a shield for the hard way, a plain hexagon for training. */
+const MODE_EMBLEMS: Readonly<Record<Mode, string>> = {
+  normal: "M24 1 31 7 41 7 41 17 47 24 41 31 41 41 31 41 24 47 17 41 7 41 7 31 1 24 7 17 7 7 17 7Z",
+  hard: "M24 1 44 7V26C44 36 36 43 24 47 12 43 4 36 4 26V7Z",
+  practice: "M24 1 44 12.5V35.5L24 47 4 35.5V12.5Z",
+}
 const EMPTY_SEASON_MOONS = 16
 const DAY_MS = 24 * 60 * 60 * 1000
 
@@ -53,11 +60,14 @@ export default function Home() {
   return (
     <div className="screen home">
       <header className="home__hero">
-        <h1 className="wordmark">
-          {PRODUCT_NAME.split(" ").map((word) => (
-            <span key={word}>{word} </span>
-          ))}
-        </h1>
+        <div className="home__brand">
+          <BrandMark size={88} className="home__mark" />
+          <h1 className="wordmark">
+            {PRODUCT_NAME.split(" ").map((word) => (
+              <span key={word}>{word} </span>
+            ))}
+          </h1>
+        </div>
         <p className="home__tagline">{home.tagline}</p>
         <SampleBadge />
         <BestSeason entry={bestSeason(history)} />
@@ -237,7 +247,10 @@ function ModeMark({ mode }: { mode: Mode }) {
   const Icon = MODE_ICONS[mode]
   return (
     <span className="mode__mark">
-      <Icon aria-hidden size={24} />
+      <svg className="mode__emblem" viewBox="0 0 48 48" aria-hidden="true">
+        <path d={MODE_EMBLEMS[mode]} />
+      </svg>
+      <Icon className="mode__icon" aria-hidden size={22} />
     </span>
   )
 }

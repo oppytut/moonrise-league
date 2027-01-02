@@ -6,6 +6,7 @@ import { seasonStrengths } from "../league-strength.ts"
 import { Button } from "../ui/button.tsx"
 import { Pill } from "../ui/pill.tsx"
 import { Sheet } from "../ui/sheet.tsx"
+import { TeamCrest } from "../ui/team-crest.tsx"
 import { seasonName } from "./team.ts"
 
 export interface LeagueRowProps {
@@ -48,7 +49,10 @@ export function LeagueRow({ catalog, draftSeed, seasonId, teamId, disabled, onCh
         aria-label={draft.league.change(team.short, team.name)}
         onClick={() => setOpen(true)}
       >
-        <span>{draft.league.replaced(team.short)}</span>
+        <span>
+          <TeamCrest short={team.short} tone="opponent" size={22} />
+          {draft.league.replaced(team.short)}
+        </span>
       </button>
 
       <Sheet
@@ -85,6 +89,7 @@ export function LeagueRow({ catalog, draftSeed, seasonId, teamId, disabled, onCh
           <div className="league-sheet__pills">
             {season?.teamIds.map((id) => (
               <Pill key={id} selected={id === teamId} disabled={disabled} onSelect={() => onChange(seasonId, id)}>
+                <TeamCrest short={findTeam(catalog, id).short} tone="opponent" size={22} />
                 {findTeam(catalog, id).name}
                 {id === drawnTeamId(draftSeed, season) && (
                   <span className="league-sheet__proposal">{draft.league.proposal}</span>

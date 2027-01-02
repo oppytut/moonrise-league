@@ -37,13 +37,16 @@ export function SearchField({ value, onChange }: SearchFieldProps) {
 
 export interface SelectFieldProps extends ComponentProps<"select"> {
   label: string
+  /** Art of the chosen option, drawn inside the field. */
+  art?: ReactNode | undefined
 }
 
-export function SelectField({ label, ...rest }: SelectFieldProps) {
+export function SelectField({ label, art, ...rest }: SelectFieldProps) {
   return (
     <label className="picker__field">
       <span>{label}</span>
-      <span className="picker__select">
+      <span className="picker__select" data-art={art !== undefined || undefined}>
+        {art}
         <select {...rest} />
         <ChevronDown aria-hidden size={18} />
       </span>

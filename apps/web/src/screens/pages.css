@@ -17,6 +17,12 @@
   text-decoration: none;
 }
 
+.page__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
 .page__intro {
   color: var(--muted);
   text-wrap: balance;

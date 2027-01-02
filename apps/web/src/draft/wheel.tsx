@@ -1,4 +1,5 @@
 import { useEffect, useId, useState } from "react"
+import { TeamCrest } from "../ui/team-crest.tsx"
 import { LAND_HOLD_MS, SPIN_DELAYS_MS } from "./spin.ts"
 import "./wheel.css"
 
@@ -110,7 +111,14 @@ export function Wheel({ codes, result, spinningLabel, onDone }: WheelProps) {
         sweep={landed ? undefined : { key: step, ms: delay }}
       />
       <span className="wheel__caption" data-landed={landed || undefined}>
-        {landed ? result.name : codes[step % codes.length]}
+        {landed ? (
+          <>
+            <TeamCrest short={result.code} tone="opponent" size={32} />
+            {result.name}
+          </>
+        ) : (
+          codes[step % codes.length]
+        )}
       </span>
       <span className="wheel__hint">{landed ? "\u00a0" : spinningLabel}</span>
     </button>

@@ -63,7 +63,7 @@
 }
 
 .draft__strip .slot-card {
-  gap: 0;
+  gap: 0 var(--space-1);
   min-height: 54px;
   padding: 2px 6px;
   line-height: 1.15;
@@ -87,6 +87,17 @@
 
 .draft__strip .slot-card__foot .rating {
   font-size: var(--text-s);
+}
+
+/* Beside the hidden rating a narrow card has room for the chevrons only; the word stays for screen readers. */
+@media (max-width: 1023px) {
+  .draft__strip .tier__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
 }
 
 .draft__league {
@@ -127,19 +138,26 @@
   background: none;
 }
 
-.draft__replaced span {
+.draft__replaced > span {
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
   min-height: 32px;
-  padding: var(--space-1) var(--space-2);
+  padding: 0 var(--space-2);
   border: 1px solid var(--control);
   border-radius: var(--radius-m);
   font-size: var(--text-s);
   font-weight: 700;
 }
 
-.draft__replaced:disabled span {
+/* On the smallest phones the crest would push the button to a second line; the sheet behind it shows the crest. */
+@media (max-width: 379px) {
+  .draft__replaced .team-crest {
+    display: none;
+  }
+}
+
+.draft__replaced:disabled > span {
   border-color: var(--hairline);
   color: var(--muted);
 }
@@ -220,7 +238,7 @@
   }
 
   .draft__strip .slot-card {
-    gap: 2px;
+    gap: 2px var(--space-1);
     min-height: 64px;
     padding-block: var(--space-1);
   }
@@ -259,9 +277,25 @@
   }
 
   .draft__strip .slot-card {
-    gap: var(--space-1);
+    gap: var(--space-1) var(--space-2);
     min-height: 88px;
     padding: var(--space-2) var(--space-3);
+  }
+
+  .draft__strip .slot-card[data-filled] {
+    grid-template-areas: "face head" "face name" "foot foot";
+  }
+
+  .draft__strip .slot-card[data-filled] .slot-card__head svg {
+    display: inline;
+  }
+
+  .draft__strip .slot-card__face {
+    zoom: 1.9;
+  }
+
+  .draft__strip .slot-card__mark {
+    zoom: 1.5;
   }
 
   .draft__strip .slot-card__name {

@@ -18,29 +18,46 @@ button.player-row:focus-visible {
 
 @media (hover: hover) {
   button.player-row:hover:enabled {
-    background: var(--surface);
+    background-color: var(--surface);
   }
 }
 
 button.player-row:active:enabled,
 button.player-row[aria-pressed="true"] {
-  background: var(--raised);
+  background-color: var(--raised);
 }
 
 .player-row__grid {
   display: grid;
-  grid-template: "role main check stat" / 2.25rem minmax(0, 1fr) auto auto;
+  grid-template: "role main check stat" / var(--lead, 2.25rem) minmax(0, 1fr) auto auto;
   align-items: center;
   column-gap: var(--space-2);
 }
 
 .player-row__grid:has(> .player-row__action) {
-  grid-template: "role main stat action" / 2.25rem minmax(0, 1fr) auto 1.25rem;
+  grid-template: "role main stat action" / var(--lead, 2.25rem) minmax(0, 1fr) auto 1.25rem;
+}
+
+.player-face {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+}
+
+/* The medallion shares the first column with the emblem, so a row without one keeps its columns. */
+.player-row__grid[data-face] {
+  --lead: calc(2.25rem + var(--space-2) + 36px);
+}
+
+.player-row__grid > .player-face {
+  grid-area: role;
+  justify-self: end;
 }
 
 .player-row__role {
   grid-area: role;
   display: flex;
+  width: 2.25rem;
   flex-direction: column;
   align-items: center;
   gap: 2px;
@@ -48,6 +65,43 @@ button.player-row[aria-pressed="true"] {
   font-size: var(--text-xs);
   font-weight: 700;
   line-height: 1;
+}
+
+.player-row__role svg {
+  color: var(--accent, currentColor);
+}
+
+.player-face[data-team] {
+  margin-inline-end: 8px;
+}
+
+.player-face .player-face__team {
+  position: absolute;
+  right: -9px;
+  bottom: -5px;
+}
+
+.tier {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--silver);
+  font-weight: 700;
+}
+
+.tier svg {
+  flex: none;
+  width: 0.85em;
+  height: 0.85em;
+  fill: currentColor;
+}
+
+.tier[data-tier="top"] {
+  color: var(--you);
+}
+
+.tier[data-tier="base"] {
+  color: var(--bronze);
 }
 
 .player-row__main {
@@ -147,7 +201,9 @@ button.player-row[aria-pressed="true"] {
 
 .player-row:disabled .player-row__name,
 .player-row:disabled .player-row__score,
-.player-row:disabled .player-row__role {
+.player-row:disabled .player-row__role,
+.player-row:disabled .player-row__role svg,
+.player-row:disabled .tier {
   color: var(--muted);
   font-weight: 450;
 }
@@ -156,20 +212,33 @@ button.player-row[aria-pressed="true"] {
   font-weight: 450;
 }
 
+.player-row:disabled .player-face {
+  filter: grayscale(1);
+  opacity: 0.6;
+}
+
 /* rem in a container query follows the root size, so enlarged text moves the numbers under the name. */
 @container (max-width: 18rem) {
+  .player-row__grid[data-face] {
+    --lead: 2.25rem;
+  }
+
+  .player-row__grid > .player-face {
+    display: none;
+  }
+
   .player-row__grid {
     grid-template:
       "role main check"
       "role stat stat"
-      / 2.25rem minmax(0, 1fr) auto;
+      / var(--lead, 2.25rem) minmax(0, 1fr) auto;
   }
 
   .player-row__grid:has(> .player-row__action) {
     grid-template:
       "role main action"
       "role stat action"
-      / 2.25rem minmax(0, 1fr) 1.25rem;
+      / var(--lead, 2.25rem) minmax(0, 1fr) 1.25rem;
   }
 
   .player-row__stat {

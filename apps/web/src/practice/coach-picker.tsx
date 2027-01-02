@@ -1,6 +1,7 @@
 import { Check } from "lucide-react"
 import { useMemo, useState } from "react"
 import { practice } from "../copy/id/practice.ts"
+import { PlayerFace } from "../ui/player-row.tsx"
 import { Results, SearchField, SeasonField } from "./picker-shell.tsx"
 import { type Pool, searchCards } from "./pool.ts"
 
@@ -40,6 +41,7 @@ export function CoachPicker({ pool, selectedId, onPick }: CoachPickerProps) {
               aria-pressed={coach.id === selectedId}
               onClick={() => onPick(coach.id)}
             >
+              <PlayerFace name={coach.name} accent="COACH" team={team.short} size={40} />
               <span className="coach-row__main">
                 <span className="coach-row__name">{coach.name}</span>
                 <span className="coach-row__team">{`${team.name} \u00b7 ${seasonName}`}</span>

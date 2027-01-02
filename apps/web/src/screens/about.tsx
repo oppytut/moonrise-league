@@ -5,6 +5,7 @@ import { catalogFileUrl, retryCatalog, useCatalog } from "../catalog.ts"
 import { about } from "../copy/id/about.ts"
 import { home } from "../copy/id/home.ts"
 import { shell } from "../copy/id/shell.ts"
+import { BrandMark } from "../ui/brand-mark.tsx"
 import { Button } from "../ui/button.tsx"
 import { Notice } from "../ui/notice.tsx"
 import "./pages.css"
@@ -18,7 +19,10 @@ export default function About() {
         <ArrowLeft aria-hidden size={20} />
         {home.back}
       </a>
-      <h1>{about.title}</h1>
+      <div className="page__brand">
+        <BrandMark size={56} />
+        <h1>{about.title}</h1>
+      </div>
       <p className="page__intro">
         {PRODUCT_NAME} {about.intro}
       </p>

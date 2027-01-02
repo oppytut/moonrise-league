@@ -1,7 +1,10 @@
 import { type Catalog, findTeam, HARD_BUDGET, ME, PLAYOFF_TEAMS } from "@moonrise/engine"
 import { Fragment } from "react"
+import { appStore } from "../app-store.ts"
 import { draft } from "../copy/id/draft.ts"
 import { ovrText } from "../format.ts"
+import { useStore } from "../store/use-store.ts"
+import { TeamCrest } from "../ui/team-crest.tsx"
 
 export interface ReadyPanelProps {
   readonly catalog: Catalog
@@ -10,6 +13,7 @@ export interface ReadyPanelProps {
 }
 
 export function ReadyPanel({ catalog, table, budget }: ReadyPanelProps) {
+  const myName = useStore(appStore).run?.name ?? draft.ready.mine
   const rank = table.findIndex(({ teamId }) => teamId === ME) + 1
 
   return (
@@ -19,10 +23,13 @@ export function ReadyPanel({ catalog, table, budget }: ReadyPanelProps) {
           {draft.ready.title}
         </h2>
       </div>
-      <dl className="ready__numbers">
-        <dt>{draft.ready.rank}</dt>
-        <dd className="num">{draft.ready.of(rank, table.length)}</dd>
-      </dl>
+      <div className="ready__me">
+        <TeamCrest short={myName} tone="you" size={48} />
+        <dl className="ready__numbers">
+          <dt>{draft.ready.rank}</dt>
+          <dd className="num">{draft.ready.of(rank, table.length)}</dd>
+        </dl>
+      </div>
       <div className="ready__more">
         {budget !== null && <p>{draft.ready.cost(HARD_BUDGET - budget, HARD_BUDGET)}</p>}
         <h3>{draft.ready.table}</h3>
@@ -31,6 +38,11 @@ export function ReadyPanel({ catalog, table, budget }: ReadyPanelProps) {
             <Fragment key={teamId}>
               <li data-me={teamId === ME || undefined}>
                 <span className="num">{index + 1}</span>
+                {teamId === ME ? (
+                  <TeamCrest short={myName} tone="you" size={24} />
+                ) : (
+                  <TeamCrest short={findTeam(catalog, teamId).short} tone="opponent" size={24} />
+                )}
                 <span>{teamId === ME ? draft.ready.mine : findTeam(catalog, teamId).name}</span>
                 <span className="num">{ovrText(ovr10)}</span>
               </li>

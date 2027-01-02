@@ -3,6 +3,7 @@ import { ChevronRight, Plus } from "lucide-react"
 import type { ReactNode } from "react"
 import { practice } from "../copy/id/practice.ts"
 import { ui } from "../copy/id/ui.ts"
+import { accentStyle, PlayerFace, TierMedal } from "../ui/player-row.tsx"
 import { Rating } from "../ui/rating.tsx"
 import { SlotGlyph } from "../ui/slot-glyph.tsx"
 import { availability, type CoachCard, type PlayerCard } from "./pool.ts"
@@ -34,7 +35,12 @@ export function TeamSlots({ players, options, coach, onOpen }: TeamSlotsProps) {
           </li>
         ))}
         <li className="practice-slots__coach">
-          <SlotButton target="COACH" name={coach?.coach.name ?? null} onOpen={() => onOpen("COACH")}>
+          <SlotButton
+            target="COACH"
+            name={coach?.coach.name ?? null}
+            team={coach?.team.short}
+            onOpen={() => onOpen("COACH")}
+          >
             {coach && (
               <>
                 <span className="practice-slot__meta">
@@ -73,11 +79,12 @@ function PlayerSlot({ slot, card, option, onOpen }: PlayerSlotProps) {
     <SlotButton
       target={slot}
       name={card?.player.name ?? null}
+      team={card?.team.short}
       onOpen={onOpen}
       stat={
         option && (
           <>
-            {option.label && <span className="practice-slot__label">{ui.strength[option.label]}</span>}
+            {option.label && <TierMedal strength={option.label} />}
             <Rating value={option.rating} />
           </>
         )
@@ -103,12 +110,13 @@ function PlayerSlot({ slot, card, option, onOpen }: PlayerSlotProps) {
 interface SlotButtonProps {
   target: Target
   name: string | null
+  team: string | undefined
   stat?: ReactNode | undefined
   children: ReactNode
   onOpen: () => void
 }
 
-function SlotButton({ target, name, stat, children, onOpen }: SlotButtonProps) {
+function SlotButton({ target, name, team, stat, children, onOpen }: SlotButtonProps) {
   const filled = name !== null
   return (
     <button
@@ -116,8 +124,12 @@ function SlotButton({ target, name, stat, children, onOpen }: SlotButtonProps) {
       className="practice-slot"
       data-slot={target}
       data-filled={filled || undefined}
+      style={accentStyle(target)}
       onClick={onOpen}
     >
+      <span className="practice-slot__mark">
+        <SlotGlyph slot={target} size={88} />
+      </span>
       <span className="practice-slot__role">
         <SlotGlyph slot={target} />
         <span className="dense" aria-hidden="true">
@@ -125,6 +137,7 @@ function SlotButton({ target, name, stat, children, onOpen }: SlotButtonProps) {
         </span>
         <span className="visually-hidden">{ui.slotName[target]}</span>
       </span>
+      {filled && <PlayerFace name={name} accent={target} team={team} size={40} />}
       <span className="practice-slot__main">
         <span className="practice-slot__name">{filled ? name : practice.pickFor(target)}</span>
         {children}

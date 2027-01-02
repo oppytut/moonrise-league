@@ -11,11 +11,33 @@
 }
 
 .home__hero {
+  position: relative;
+  isolation: isolate;
   gap: var(--space-2);
+}
+
+/* A soft night glow behind the crest and the name. */
+.home__hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: calc(-1 * var(--space-4)) 0;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--dusk) 45%, transparent), transparent);
+  pointer-events: none;
 }
 
 .home__play {
   gap: var(--space-6);
+}
+
+.home__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.home__mark {
+  filter: drop-shadow(0 4px 16px color-mix(in srgb, var(--you) 30%, transparent));
 }
 
 .wordmark {
@@ -120,21 +142,35 @@
   justify-content: flex-start;
   gap: var(--space-3);
   padding: var(--space-3) var(--space-4);
-  background: var(--surface);
+  border-color: color-mix(in srgb, var(--mode-accent) 45%, var(--control));
+  background-color: var(--surface);
+  background-image: linear-gradient(100deg, color-mix(in srgb, var(--mode-accent) 14%, transparent), transparent 60%);
+  box-shadow: var(--edge-light);
   text-align: left;
+
+  --mode-accent: var(--silver);
+  --mode-deep: var(--silver-shade);
+}
+
+.button.mode[data-mode="normal"] {
+  --mode-accent: var(--you);
+  --mode-deep: var(--gold-shade);
+}
+
+.button.mode[data-mode="hard"] {
+  --mode-accent: var(--opponent);
+  --mode-deep: color-mix(in srgb, var(--opponent) 45%, var(--ink));
 }
 
 @media (hover: hover) {
   .button.mode:hover:enabled {
-    background: var(--raised);
-  }
-
-  .button.mode[data-mode="normal"]:hover:enabled {
-    background: var(--hairline);
+    background-color: var(--raised);
   }
 }
 
 .button.mode:disabled {
+  border-color: var(--hairline);
+  background-image: none;
   color: var(--muted);
 }
 
@@ -142,31 +178,43 @@
   display: grid;
   flex: none;
   place-items: center;
-  width: var(--touch);
-  height: var(--touch);
-  border-radius: var(--radius-m);
-  background: var(--hairline);
+  width: 52px;
+  height: 52px;
 }
 
-.mode__mark svg {
+.mode__mark > * {
+  grid-area: 1 / 1;
+}
+
+.mode__emblem {
+  width: 100%;
+  height: 100%;
+  fill: var(--mode-deep);
+  stroke: var(--mode-accent);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+.mode__icon {
+  color: var(--text);
   fill: currentColor;
 }
 
 .mode__go {
   flex: none;
-  color: var(--muted);
+  color: var(--mode-accent);
 }
 
 .mode[data-mode="normal"]:enabled {
-  background: var(--raised);
+  background-color: var(--raised);
 
-  .mode__mark {
-    background: var(--you);
-    color: var(--on-you);
+  .mode__emblem {
+    fill: var(--you);
+    stroke: var(--gold-deep);
   }
 
-  .mode__go {
-    color: var(--you);
+  .mode__icon {
+    color: var(--on-you);
   }
 }
 
@@ -185,7 +233,7 @@
 .mode__name {
   font-size: var(--text-l);
   font-weight: 800;
-  font-stretch: 125%;
+  font-stretch: var(--display-stretch);
 }
 
 .mode__line {
@@ -245,6 +293,15 @@
 
   .home__hero {
     gap: var(--space-4);
+  }
+
+  .home__brand {
+    gap: var(--space-4);
+  }
+
+  .home__mark {
+    width: 136px;
+    height: 136px;
   }
 
   .wordmark {

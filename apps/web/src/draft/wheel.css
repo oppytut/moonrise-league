@@ -91,7 +91,7 @@
   fill: var(--on-you);
   font-size: 2.25rem;
   font-weight: 800;
-  font-stretch: 125%;
+  font-stretch: var(--display-stretch);
   text-anchor: middle;
   dominant-baseline: central;
 }
@@ -111,11 +111,14 @@
 }
 
 .wheel__caption {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
   min-height: 2rem;
   color: var(--muted);
   font-size: var(--text-xl);
   font-weight: 800;
-  font-stretch: 125%;
+  font-stretch: var(--display-stretch);
   font-variant-numeric: tabular-nums;
   line-height: 1.15;
 }

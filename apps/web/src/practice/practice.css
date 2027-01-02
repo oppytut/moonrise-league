@@ -117,8 +117,9 @@
 }
 
 .practice-slot {
+  position: relative;
   display: grid;
-  grid-template-columns: 3rem minmax(0, 1fr) auto 1.25rem;
+  grid-template-columns: var(--lead) minmax(0, 1fr) auto 1.25rem;
   grid-template-areas: "role main stat action";
   align-items: center;
   column-gap: var(--space-2);
@@ -130,27 +131,57 @@
   background: transparent;
   line-height: 1.25;
   text-align: start;
+  overflow: hidden;
   transition: background-color var(--motion);
+  corner-shape: round bevel;
+
+  --lead: 3rem;
 }
 
 .practice-slot[data-filled] {
   padding-block: var(--space-3);
   border-style: solid;
-  background: var(--surface);
+  border-color: color-mix(in srgb, var(--accent) 50%, var(--control));
+  background-color: var(--surface);
+  background-image: linear-gradient(100deg, color-mix(in srgb, var(--accent) 18%, transparent), transparent 55%);
+  box-shadow: var(--edge-light);
+
+  --lead: calc(3rem + var(--space-2) + 46px);
+}
+
+/* The emblem of the lane, struck into the card behind its text. */
+.practice-slot__mark {
+  position: absolute;
+  top: calc(50% - 44px);
+  right: 18%;
+  color: var(--accent);
+  opacity: 0.07;
+  pointer-events: none;
+}
+
+.practice-slot[data-filled] .practice-slot__mark {
+  opacity: 0.12;
+}
+
+/* The medallion shares the first column with the emblem, as in the rows of the picker. */
+.practice-slot > .player-face {
+  grid-area: role;
+  justify-self: end;
 }
 
 @media (hover: hover) {
   .practice-slot:hover {
-    background: var(--raised);
+    background-color: var(--raised);
   }
 }
 
 .practice-slot:active {
-  background: var(--raised);
+  background-color: var(--raised);
 }
 
 .practice-slot__role {
   grid-area: role;
+  width: 3rem;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -159,6 +190,10 @@
   font-size: var(--text-xs);
   font-weight: 700;
   line-height: 1;
+}
+
+.practice-slot__role svg {
+  color: var(--accent);
 }
 
 .practice-slot__main {
@@ -204,9 +239,8 @@
   font-weight: 700;
 }
 
-.practice-slot__label {
+.practice-slot .tier {
   font-size: var(--text-s);
-  font-weight: 700;
 }
 
 .practice-slot__action {
@@ -214,10 +248,35 @@
   color: var(--muted);
 }
 
+/* On a phone the code stands under the medallion, so that the team and the season keep one line. */
+@container (max-width: 24rem) {
+  .practice-slot[data-filled] {
+    --lead: max(50px, 2.5rem);
+  }
+
+  .practice-slot[data-filled] .practice-slot__role {
+    width: 2.5rem;
+    padding-block-start: 46px;
+  }
+
+  .practice-slot[data-filled] .practice-slot__role svg {
+    display: none;
+  }
+
+  .practice-slot__meta {
+    font-stretch: 90%;
+  }
+
+  .practice-slot > .player-face {
+    align-self: start;
+    justify-self: start;
+  }
+}
+
 /* rem in a container query follows the root size, so enlarged text moves the numbers under the name. */
 @container (max-width: 18rem) {
   .practice-slot {
-    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-columns: var(--lead) minmax(0, 1fr) auto;
     grid-template-areas:
       "role main action"
       "role stat action";
@@ -301,7 +360,18 @@
   text-overflow: ellipsis;
 }
 
-.picker__select svg {
+.picker__select[data-art] select {
+  padding-inline-start: calc(28px + 2 * var(--space-3));
+}
+
+.picker__select .team-crest {
+  position: absolute;
+  top: calc(50% - 14px);
+  left: var(--space-3);
+  pointer-events: none;
+}
+
+.picker__select > svg {
   position: absolute;
   top: calc(50% - 9px);
   right: var(--space-3);
@@ -426,6 +496,7 @@
 
 /* A disabled row puts the reason and the team on separate lines. */
 .picker__list .player-row__meta {
+  font-stretch: 90%;
   white-space: pre-line;
 }
 

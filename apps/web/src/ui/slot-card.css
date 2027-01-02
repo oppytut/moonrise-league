@@ -1,8 +1,9 @@
 .slot-card {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 2px;
+  position: relative;
+  display: grid;
+  grid-template: "head head" "name name" "foot foot" 1fr / auto minmax(0, 1fr);
+  gap: 2px var(--space-1);
+  overflow: hidden;
   min-width: 0;
   min-height: 52px;
   padding: var(--space-1) 6px;
@@ -10,23 +11,54 @@
   border-radius: var(--radius-m);
   background: transparent;
   color: var(--muted);
+  corner-shape: round bevel;
   font-size: var(--text-s);
   text-align: start;
   line-height: 1.2;
 }
 
 .slot-card[data-filled] {
+  grid-template-areas: "face head" "name name" "foot foot";
   border-style: solid;
-  border-color: var(--hairline);
-  background: var(--surface);
+  border-color: color-mix(in srgb, var(--accent) 50%, var(--hairline));
+  background: linear-gradient(155deg, color-mix(in srgb, var(--accent) 20%, var(--surface)), var(--surface) 65%);
+  box-shadow: var(--edge-light);
   color: var(--text);
 }
 
+/* The emblem of the lane, struck into the card behind its text. */
+.slot-card__mark {
+  position: absolute;
+  right: 0;
+  bottom: -8px;
+  color: var(--accent);
+  opacity: 0.09;
+  pointer-events: none;
+}
+
+.slot-card[data-filled] .slot-card__mark {
+  opacity: 0.16;
+}
+
+.slot-card__face {
+  grid-area: face;
+}
+
 .slot-card__head {
+  grid-area: head;
   display: flex;
   align-items: center;
   gap: var(--space-1);
   color: var(--muted);
+}
+
+.slot-card__head svg {
+  color: var(--accent);
+}
+
+/* The medallion and the watermark already say the lane, and a phone has no room to say it three times. */
+.slot-card[data-filled] .slot-card__head svg {
+  display: none;
 }
 
 .slot-card__code {
@@ -35,6 +67,7 @@
 }
 
 .slot-card__name {
+  grid-area: name;
   overflow-wrap: anywhere;
   font-weight: 700;
 }
@@ -44,11 +77,12 @@
 }
 
 .slot-card__foot {
+  grid-area: foot;
+  align-self: end;
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   column-gap: var(--space-1);
-  margin-block-start: auto;
 }
 
 .slot-card__foot .rating {

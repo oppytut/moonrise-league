@@ -2,6 +2,7 @@ import { type Catalog, findPlayer, findTeam, type PlayerOption } from "@moonrise
 import { draft } from "../copy/id/draft.ts"
 import { ui } from "../copy/id/ui.ts"
 import { PlayerRow } from "../ui/player-row.tsx"
+import { TeamCrest } from "../ui/team-crest.tsx"
 import { sortOptions } from "./model.ts"
 import { seasonNumber } from "./team.ts"
 
@@ -19,12 +20,15 @@ export function TeamList({ catalog, teamId, options, onPick }: TeamListProps) {
   return (
     <div className="panel team-list">
       <div className="panel__head">
-        <h2 tabIndex={-1} data-focus>
-          {team.name}
-        </h2>
-        <p>
-          {draft.season(seasonNumber(catalog, team.seasonId))} · {draft.pick.instruction}
-        </p>
+        <TeamCrest short={team.short} tone="opponent" size={36} />
+        <div className="panel__title">
+          <h2 tabIndex={-1} data-focus>
+            {team.name}
+          </h2>
+          <p>
+            {draft.season(seasonNumber(catalog, team.seasonId))} · {draft.pick.instruction}
+          </p>
+        </div>
       </div>
       <ul className="draft__list">
         {sorted.map((option) => {

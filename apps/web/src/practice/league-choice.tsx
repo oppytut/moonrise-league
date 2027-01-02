@@ -4,6 +4,7 @@ import { practice } from "../copy/id/practice.ts"
 import { ui } from "../copy/id/ui.ts"
 import { seasonStrengths } from "../league-strength.ts"
 import { Pill } from "../ui/pill.tsx"
+import { TeamCrest } from "../ui/team-crest.tsx"
 import { SelectField } from "./picker-shell.tsx"
 import type { Pool } from "./pool.ts"
 
@@ -49,6 +50,7 @@ export function LeagueChoice({ catalog, seasons, state, disabled, onChoose }: Le
       </div>
       <SelectField
         label={practice.replaced}
+        art={<TeamCrest short={findTeam(catalog, state.replacedTeamId).short} tone="opponent" />}
         value={state.replacedTeamId}
         disabled={disabled}
         aria-describedby={`${id}-hint`}
