@@ -415,6 +415,11 @@
   contain-intrinsic-block-size: auto 52px;
 }
 
+/* Coach rows are taller than the estimate, and the shift moves keyboard focus out of view. */
+.picker__list li:has(.coach-row) {
+  content-visibility: visible;
+}
+
 .picker__list .player-row {
   padding-inline: var(--space-4);
 }
