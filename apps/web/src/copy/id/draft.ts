@@ -68,7 +68,7 @@ export const draft = {
     table: "Perkiraan klasemen reguler",
     mine: "Timmu",
     cut: (teams: number) => `Batas playoff: ${teams} besar lolos`,
-    cohesion: "OVR tim lawan sudah termasuk Kekompakan +1,0. Enam teratas klasemen lolos playoff.",
+    cohesion: "OVR tim lawan sudah termasuk bonus Kekompakan +1,0. Enam teratas klasemen lolos playoff.",
     cost: (spent: number, budget: number) => `Belanja ${spent} dari ${budget} poin.`,
     start: "Mulai musim",
   },
