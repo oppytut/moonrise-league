@@ -9,6 +9,25 @@
 }
 
 .bc-map {
+  --map-grass: #24402c;
+  --map-meadow: #345539;
+  --map-trail: #57633f;
+  --map-leaf-dark: #132a1c;
+  --map-leaf: #1f4429;
+  --map-leaf-light: #37653b;
+  --map-bush: #4a7a41;
+  --map-sand-dark: #4b4231;
+  --map-sand: #94815c;
+  --map-sand-light: #ab966d;
+  --map-bank: #6f7453;
+  --map-water: #2b6f7c;
+  --map-water-deep: #1d5565;
+  --map-foam: #8fc4c4;
+  --map-rock-dark: #2c2c33;
+  --map-rock: #5d5c62;
+  --map-rock-light: #85828a;
+  --map-night: #08100c;
+
   position: relative;
   width: min(100cqw, 100cqh, 300px);
   height: min(100cqw, 100cqh, 300px);
@@ -29,69 +48,254 @@
 }
 
 .bc-map__ground {
-  fill: var(--surface);
-  stroke: var(--hairline);
-  stroke-width: 0.6;
+  fill: var(--map-grass);
 }
 
-.bc-map__crater {
-  stroke: var(--hairline);
-  stroke-width: 0.6;
+.bc-map__meadow {
+  fill: var(--map-meadow);
+  opacity: 0.6;
 }
 
-.bc-map__river {
-  stroke: var(--raised);
-  stroke-width: 7;
+.bc-map__trail {
+  stroke: var(--map-trail);
+  stroke-width: 3;
+  stroke-linejoin: round;
+  opacity: 0.75;
+}
+
+.bc-map__bank {
+  stroke: var(--map-bank);
+  stroke-width: 11.4;
+}
+
+.bc-map__water,
+.bc-map__ford {
+  stroke: var(--map-water);
+  stroke-width: 9.4;
+}
+
+.bc-map__ford {
+  opacity: 0.62;
+}
+
+.bc-map__deep {
+  stroke: var(--map-water-deep);
+  stroke-width: 4.6;
+  opacity: 0.7;
+}
+
+.bc-map__wave {
+  stroke: var(--map-foam);
+  stroke-width: 0.5;
+  opacity: 0.7;
+}
+
+.bc-map__lane-edge {
+  stroke: var(--map-sand-dark);
+  stroke-width: 8.4;
 }
 
 .bc-map__lane {
-  stroke: var(--raised);
-  stroke-width: 4;
+  stroke: var(--map-sand);
+  stroke-width: 6.8;
+}
+
+.bc-map__lane-light {
+  stroke: var(--map-sand-light);
+  stroke-width: 3.8;
 }
 
 .bc-map__track {
-  stroke: var(--control);
-  stroke-width: 0.9;
+  stroke: var(--map-sand-dark);
+  stroke-width: 0.7;
   stroke-dasharray: 0.1 2.8;
 }
 
-.bc-map__pit {
-  fill: var(--ink);
-  stroke: var(--control);
+.bc-map__shade {
+  fill: var(--map-night);
+  opacity: 0.45;
+}
+
+.bc-map__wall-side {
+  fill: var(--map-rock-dark);
+  stroke: var(--map-rock-dark);
+  stroke-width: 0.8;
+  stroke-linejoin: round;
+}
+
+.bc-map__wall {
+  fill: var(--map-rock);
+  stroke: var(--map-rock-light);
+  stroke-width: 0.5;
+  stroke-linejoin: round;
+}
+
+.bc-map__tree {
+  fill: var(--map-leaf-dark);
+}
+
+.bc-map__tree-top {
+  fill: var(--map-leaf);
+}
+
+.bc-map__tree-light {
+  fill: var(--map-leaf-light);
+}
+
+.bc-map__bush {
+  fill: var(--map-bush);
+}
+
+.bc-map__camp {
+  fill: var(--map-trail);
+  stroke: var(--map-sand-dark);
   stroke-width: 0.6;
 }
 
+.bc-map__camp-fire {
+  fill: var(--map-sand-light);
+}
+
+.bc-map__pit-shade {
+  fill: var(--map-night);
+  opacity: 0.6;
+}
+
+.bc-map__pit {
+  fill: color-mix(in srgb, var(--map-water-deep) 35%, var(--ink));
+}
+
+.bc-map__pit-stones {
+  stroke: color-mix(in srgb, var(--map-rock) 55%, var(--map-rock-light));
+  stroke-width: 1.8;
+  stroke-linecap: butt;
+  stroke-dasharray: 5.2 0.3 3.1 0.3 6.4 0.3 4 0.3;
+}
+
 .bc-map__pit-rim {
-  stroke: var(--hairline);
-  stroke-width: 0.8;
-  stroke-dasharray: 1 2;
+  stroke: var(--map-water);
+  stroke-width: 0.5;
+}
+
+.bc-map__glyph {
+  fill: var(--muted);
 }
 
 .bc-map__label {
-  fill: var(--muted);
-  font-size: 3.6px;
+  fill: var(--text);
+  stroke: var(--ink);
+  stroke-width: 0.9;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  font-size: 3.8px;
   font-weight: 800;
   font-stretch: 75%;
   text-anchor: middle;
   dominant-baseline: central;
 }
 
-.bc-map__home {
-  fill: var(--you);
+.bc-map__clear {
+  stop-color: var(--map-night);
+  stop-opacity: 0;
 }
 
-.bc-map__mare {
-  fill: color-mix(in srgb, var(--you) 78%, var(--ink));
+.bc-map__dark {
+  stop-color: var(--map-night);
+  stop-opacity: 0.7;
 }
 
-.bc-map__away {
-  fill: var(--ink);
-  stroke: var(--opponent);
+.bc-map__vignette {
+  fill: url("#bc-map-vignette");
+}
+
+.bc-map__frame {
+  stroke: var(--map-rock-dark);
+  stroke-width: 1.8;
+}
+
+.bc-map__frame-light {
+  stroke: var(--map-rock-light);
+  stroke-width: 0.4;
+  opacity: 0.7;
+}
+
+.bc-map__glow-core {
+  stop-color: var(--side);
+  stop-opacity: 0.5;
+}
+
+.bc-map__glow-edge {
+  stop-color: var(--side);
+  stop-opacity: 0;
+}
+
+.bc-map__base[data-mine="true"] .bc-map__glow {
+  fill: url("#bc-map-glow-mine");
+}
+
+.bc-map__base[data-mine="false"] .bc-map__glow {
+  fill: url("#bc-map-glow-theirs");
+}
+
+.bc-map__yard-shade {
+  fill: var(--map-night);
+  opacity: 0.55;
+}
+
+.bc-map__yard {
+  fill: color-mix(in srgb, var(--side) 22%, var(--map-rock-dark));
+  stroke: color-mix(in srgb, var(--side) 55%, var(--map-rock-dark));
   stroke-width: 0.8;
 }
 
-.bc-map__crescent {
-  fill: var(--opponent);
+.bc-map__yard-ring {
+  stroke: color-mix(in srgb, var(--side) 40%, var(--map-rock-dark));
+  stroke-width: 0.5;
+  stroke-dasharray: 2.4 1.2;
+}
+
+.bc-map__dais {
+  fill: color-mix(in srgb, var(--side) 10%, var(--ink));
+  stroke: color-mix(in srgb, var(--side) 70%, var(--ink));
+  stroke-width: 0.6;
+}
+
+.bc-map__moon {
+  fill: var(--side);
+}
+
+.bc-map__mare {
+  fill: color-mix(in srgb, var(--side) 78%, var(--ink));
+}
+
+.bc-map__rampart-shade,
+.bc-map__rampart,
+.bc-map__rampart-light {
+  stroke-linecap: butt;
+}
+
+.bc-map__rampart-shade {
+  stroke: var(--map-night);
+  stroke-width: 4.2;
+}
+
+.bc-map__rampart {
+  stroke: var(--map-rock-light);
+  stroke-width: 3;
+}
+
+.bc-map__rampart-light {
+  stroke: color-mix(in srgb, var(--side) 70%, var(--map-rock-dark));
+  stroke-width: 1.4;
+  stroke-dasharray: 1 0.35;
+}
+
+.bc-map__tower {
+  fill: color-mix(in srgb, var(--side) 80%, var(--map-rock-dark));
+  stroke: var(--ink);
+  stroke-width: 0.9;
+  stroke-linejoin: round;
+  paint-order: stroke;
 }
 
 .bc-marker {
@@ -114,6 +318,9 @@
   place-items: center;
   width: 100%;
   height: 100%;
+  box-shadow:
+    0 0 0 0.6cqw var(--ink),
+    0 0.8cqw 2cqw 0.6cqw rgb(0 0 0 / 0.6);
   transition: opacity var(--motion);
 
   svg {
@@ -133,9 +340,9 @@
 }
 
 .bc-marker[data-mine="false"] .bc-marker__face {
-  border: 1.5px solid var(--opponent);
+  border: max(1.5px, 0.6cqw) solid var(--opponent);
   border-radius: 2px;
-  background: var(--ink);
+  background: color-mix(in srgb, var(--opponent) 16%, var(--ink));
   color: var(--opponent);
 
   svg {

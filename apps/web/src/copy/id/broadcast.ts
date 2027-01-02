@@ -79,7 +79,7 @@ export const broadcastCopy = {
   tabStats: "Statistik",
   tabDetail: "Detail",
   map: "Peta pertandingan",
-  mapShapes: "Bulat: timmu. Kotak: lawan.",
+  mapShapes: "Tiga lane, sungai, serta area Turtle dan Lord. Bulat: timmu. Kotak: lawan.",
   turtle: "TURTLE",
   lord: "LORD",
   roster: (team: string) => `Susunan ${team}`,
